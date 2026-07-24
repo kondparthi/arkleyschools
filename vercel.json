@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/connect",
+      "destination": "https://school-connect-ruddy.vercel.app/connect"
+    },
+    {
+      "source": "/connect/:path*",
+      "destination": "https://school-connect-ruddy.vercel.app/connect/:path*"
+    }
+  ]
+}
