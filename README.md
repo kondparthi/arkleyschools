@@ -42,14 +42,26 @@ src/
   styles/global.css           Design tokens + shared primitives
 ```
 
-## Photography (action needed before launch)
+## Photography
 
-Real school photography could not be sourced in the build environment, so every image
-slot currently uses on-brand editorial SVG artwork (`src/components/BrandArt.astro`).
-The layouts are designed to accept photography directly: replace `<BrandArt …/>`
-instances with `<img>`/`<Image>` elements (ideally warm, natural-light photos of the
-actual school) keeping the same aspect ratios (4:3). The hero, the Life at Arkley
-gallery, and the About story section will benefit most.
+The site uses the school's real photographs, currently still hosted on the previous
+thepaatashala.com website. They are **not hotlinked**: `scripts/fetch-photos.mjs`
+(run automatically via the npm `prebuild` hook) downloads them into
+`public/images/school/` during the build, so the deployed site serves them
+same-origin. `src/components/SchoolPhoto.astro` renders them in fixed-ratio frames
+(no layout shift, `object-fit: cover`, lazy-loaded except the hero).
+
+**Before the old site is decommissioned:** commit the seven image files into
+`public/images/school/` (remove that path from `.gitignore`). Files already present
+are never re-downloaded, and once committed the build no longer depends on
+thepaatashala.com being online. If a build runs while a photo is unreachable and not
+committed, it fails with a clear error rather than shipping broken images
+(`SKIP_PHOTO_FETCH=1` overrides). Also proofread the `alt` texts in the pages —
+they were written from photo context, not from viewing every image.
+
+Remaining editorial SVG artwork (`src/components/BrandArt.astro`) is used only where
+illustration is intentional (the home "Growing with purpose" spot and the About
+journey spot).
 
 ## Enquiry form (action needed before launch)
 

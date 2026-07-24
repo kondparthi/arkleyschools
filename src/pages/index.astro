@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandArt from '../components/BrandArt.astro';
+import SchoolPhoto from '../components/SchoolPhoto.astro';
 
 const trustSignals = [
   'Montessori-inspired learning',
@@ -45,10 +46,11 @@ const pillars = [
         </div>
       </div>
       <div class="hero__media">
-        <BrandArt
-          motif="morning-room"
-          label="Illustration of a sunlit Arkley classroom with an arched window and a plant on a wooden table"
-          class="hero__art"
+        <SchoolPhoto
+          src="/images/school/hero.png"
+          alt="Children learning together at Arkley Schools"
+          ratio="7 / 5"
+          eager
         />
       </div>
     </div>
@@ -137,9 +139,9 @@ const pillars = [
   <section class="section" aria-labelledby="life-heading">
     <div class="container life__grid">
       <div class="reveal life__media">
-        <BrandArt
-          motif="garden"
-          label="Illustration of a garden with a tree, sun, and planted beds where children play outdoors"
+        <SchoolPhoto
+          src="/images/school/classroom.jpg"
+          alt="A calm, light-filled classroom at Arkley Schools"
         />
       </div>
       <div class="reveal">
