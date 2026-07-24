@@ -1,0 +1,121 @@
+---
+/**
+ * Arkley Schools brand mark — quiet-luxury shield-and-leaf direction.
+ * `variant="light"` renders the ivory wordmark for use on navy surfaces.
+ */
+interface Props {
+  variant?: 'dark' | 'light';
+  showWordmark?: boolean;
+}
+
+const { variant = 'dark', showWordmark = true } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${variant}`]}>
+  <svg
+    class="logo__mark"
+    viewBox="0 0 76 76"
+    role="img"
+    aria-label="Arkley Schools crest"
+    fill="none"
+  >
+    <!-- Laurel branches -->
+    <g class="logo__laurel">
+      <path d="M20 62 C12 58 7 50 6.5 40" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M8 51 C5 49 3.5 45.5 4 42 C7.5 42.5 9.5 45 10 48.5 C9.5 49.8 8.9 50.6 8 51 Z" />
+      <path d="M12 57 C9 55.8 7 52.8 6.8 49.3 C10.3 49.4 12.7 51.6 13.6 55 C13.2 56 12.7 56.6 12 57 Z" />
+      <path d="M17.5 61.2 C14.4 60.6 11.9 58.2 11 54.8 C14.5 54.3 17.3 56 18.8 59.2 C18.6 60.2 18.2 60.8 17.5 61.2 Z" />
+      <path d="M56 62 C64 58 69 50 69.5 40" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M68 51 C71 49 72.5 45.5 72 42 C68.5 42.5 66.5 45 66 48.5 C66.5 49.8 67.1 50.6 68 51 Z" />
+      <path d="M64 57 C67 55.8 69 52.8 69.2 49.3 C65.7 49.4 63.3 51.6 62.4 55 C62.8 56 63.3 56.6 64 57 Z" />
+      <path d="M58.5 61.2 C61.6 60.6 64.1 58.2 65 54.8 C61.5 54.3 58.7 56 57.2 59.2 C57.4 60.2 57.8 60.8 58.5 61.2 Z" />
+    </g>
+    <!-- Shield -->
+    <path
+      class="logo__shield"
+      d="M17 10 Q17 6.5 20.5 6.5 H55.5 Q59 6.5 59 10 V36 Q59 55 38 64.5 Q17 55 17 36 Z"
+    />
+    <path
+      class="logo__shield-inner"
+      d="M20.5 12 Q20.5 10 22.5 10 H53.5 Q55.5 10 55.5 12 V35.5 Q55.5 52.5 38 60.8 Q20.5 52.5 20.5 35.5 Z"
+      stroke-width="1"
+    />
+    <!-- Leaf sprig -->
+    <g class="logo__leaf">
+      <path d="M38 54.5 C37.2 44 37.2 33 38 21.5 C38.8 33 38.8 44 38 54.5 Z" />
+      <path d="M37.6 47.5 C31.6 46.6 28 42.6 27.4 36.6 C33.4 37.5 37 41.5 37.6 47.5 Z" />
+      <path d="M38.4 47.5 C44.4 46.6 48 42.6 48.6 36.6 C42.6 37.5 39 41.5 38.4 47.5 Z" />
+      <path d="M37.6 38 C32.2 37.2 29 33.6 28.4 28.2 C33.8 29 37 32.6 37.6 38 Z" />
+      <path d="M38.4 38 C43.8 37.2 47 33.6 47.6 28.2 C42.2 29 39 32.6 38.4 38 Z" />
+      <path d="M38 28.5 C34.6 26.2 33.3 22.9 34 18.6 C37.4 20.9 38.7 24.2 38 28.5 Z" />
+      <path d="M38 28.5 C41.4 26.2 42.7 22.9 42 18.6 C38.6 20.9 37.3 24.2 38 28.5 Z" />
+    </g>
+  </svg>
+  {showWordmark && <span class="logo__wordmark">Arkley Schools</span>}
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .logo__mark {
+    width: 2.9rem;
+    height: 2.9rem;
+    flex-shrink: 0;
+  }
+
+  .logo__wordmark {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    color: var(--navy);
+    white-space: nowrap;
+    line-height: 1;
+    transform: translateY(-0.08em);
+  }
+
+  .logo--dark .logo__shield {
+    fill: var(--navy);
+  }
+
+  .logo--light .logo__shield {
+    fill: var(--ivory);
+  }
+
+  .logo--light .logo__leaf,
+  .logo--light .logo__shield-inner {
+    fill: var(--navy);
+  }
+
+  .logo--light .logo__shield-inner {
+    stroke: var(--navy);
+  }
+
+  .logo__shield-inner {
+    fill: none;
+    stroke: var(--gold-soft);
+    opacity: 0.85;
+  }
+
+  .logo__leaf,
+  .logo__laurel {
+    fill: var(--gold-soft);
+  }
+
+  .logo--light .logo__leaf {
+    fill: var(--gold-soft);
+  }
+
+  .logo__laurel path[stroke-width] {
+    fill: none;
+    stroke: var(--gold-soft);
+  }
+
+  .logo--light .logo__wordmark {
+    color: var(--ivory);
+  }
+</style>

@@ -1,0 +1,178 @@
+---
+/**
+ * Editorial brand artwork — warm, quiet illustrated compositions used where
+ * school photography will eventually live (see README: "Photography").
+ * Motifs share one palette: ivory grounds, navy line work, terracotta and
+ * gold accents. All pieces are decorative unless a `label` is provided.
+ */
+interface Props {
+  motif:
+    | 'morning-room'
+    | 'garden'
+    | 'blocks'
+    | 'storybook'
+    | 'atelier'
+    | 'sprout'
+    | 'doorway'
+    | 'path';
+  label?: string;
+  class?: string;
+}
+
+const { motif, label, class: className } = Astro.props;
+const a11y = label
+  ? { role: 'img', 'aria-label': label }
+  : { 'aria-hidden': 'true' };
+---
+
+<svg
+  class:list={['brand-art', className]}
+  viewBox="0 0 400 300"
+  fill="none"
+  {...a11y}
+>
+  <rect width="400" height="300" fill="#f2ead6"></rect>
+
+  {motif === 'morning-room' && (
+    <g>
+      <path d="M0 292 H400 V300 H0 Z" fill="#e5d9ba" />
+      <path d="M52 292 V128 A78 78 0 0 1 208 128 V292 Z" fill="#faf5ea" />
+      <path d="M52 292 V128 A78 78 0 0 1 208 128 V292" stroke="#1c2b4a" stroke-width="3" />
+      <circle cx="130" cy="146" r="27" fill="#c2a860" />
+      <path d="M56 168 C86 156 174 156 204 168" stroke="#c2a860" stroke-width="1.5" opacity="0.5" fill="none" />
+      <path d="M52 212 H208" stroke="#1c2b4a" stroke-width="1.5" opacity="0.4" />
+      <path d="M130 212 V128" stroke="#1c2b4a" stroke-width="1.5" opacity="0.4" />
+      <path d="M44 292 H216" stroke="#1c2b4a" stroke-width="3" stroke-linecap="round" />
+      <rect x="252" y="96" width="52" height="66" rx="2" fill="#faf5ea" stroke="#a3822f" stroke-width="2" />
+      <path d="M278 148 C270 140 267 130 270 118 C280 122 284 132 282 144 Z" fill="#a3822f" />
+      <path d="M278 148 C286 140 289 130 286 118 C276 122 272 132 274 144 Z" fill="#8a8547" />
+      <rect x="318" y="112" width="42" height="50" rx="2" fill="#faf5ea" stroke="#a3822f" stroke-width="2" />
+      <circle cx="339" cy="137" r="11" fill="#b95d3b" opacity="0.85" />
+      <rect x="240" y="196" width="132" height="9" rx="2.5" fill="#1c2b4a" />
+      <rect x="250" y="205" width="7" height="87" fill="#1c2b4a" />
+      <rect x="355" y="205" width="7" height="87" fill="#1c2b4a" />
+      <path d="M262 196 V190 H298 V196" fill="#b95d3b" />
+      <rect x="262" y="182" width="36" height="7" rx="1.5" fill="#b95d3b" />
+      <rect x="266" y="174" width="28" height="7" rx="1.5" fill="#1c2b4a" opacity="0.85" />
+      <path d="M322 196 H350 L346 172 H326 Z" fill="#b95d3b" />
+      <path d="M336 172 V138" stroke="#7f7a3f" stroke-width="2.5" />
+      <path d="M336 162 C324 160 317 153 315 141 C327 143 334 150 336 162 Z" fill="#8a8547" />
+      <path d="M336 162 C348 160 355 153 357 141 C345 143 338 150 336 162 Z" fill="#7f7a3f" />
+      <path d="M336 148 C328 144 324 137 325 127 C333 131 337 138 336 148 Z" fill="#a3822f" />
+      <path d="M336 148 C344 144 348 137 347 127 C339 131 335 138 336 148 Z" fill="#8a8547" />
+    </g>
+  )}
+
+  {motif === 'garden' && (
+    <g>
+      <circle cx="312" cy="84" r="34" fill="#c2a860" />
+      <path d="M0 258 C90 232 310 232 400 258 V300 H0 Z" fill="#d9cca4" opacity="0.6" />
+      <path d="M0 274 C120 252 280 252 400 274 V300 H0 Z" fill="#b95d3b" opacity="0.28" />
+      <path d="M118 252 V150" stroke="#1c2b4a" stroke-width="4" stroke-linecap="round" />
+      <path d="M118 196 C96 190 84 176 82 154 C104 160 116 174 118 196 Z" fill="#7f7a3f" />
+      <path d="M118 196 C140 190 152 176 154 154 C132 160 120 174 118 196 Z" fill="#7f7a3f" />
+      <circle cx="118" cy="128" r="42" fill="#8a8547" />
+      <circle cx="96" cy="146" r="26" fill="#7f7a3f" />
+      <circle cx="142" cy="148" r="24" fill="#948e50" />
+      <path d="M212 262 C212 240 224 228 244 226 C244 248 232 260 212 262 Z" fill="#a3822f" />
+      <path d="M258 268 C258 252 266 244 280 242 C280 258 272 266 258 268 Z" fill="#b95d3b" />
+    </g>
+  )}
+
+  {motif === 'blocks' && (
+    <g>
+      <path d="M0 300 C80 284 320 284 400 300 Z" fill="#e5d9ba" />
+      <rect x="70" y="196" width="88" height="88" rx="4" fill="#1c2b4a" />
+      <rect x="86" y="212" width="56" height="56" rx="2" stroke="#c2a860" stroke-width="2" />
+      <rect x="178" y="228" width="56" height="56" rx="4" fill="#b95d3b" />
+      <circle cx="206" cy="200" r="24" fill="#c2a860" />
+      <path d="M254 284 L292 214 L330 284 Z" fill="#a3822f" />
+      <path d="M292 152 A46 46 0 0 1 338 198 H292 Z" fill="#1c2b4a" />
+      <rect x="118" y="140" width="44" height="44" rx="4" fill="#faf5ea" stroke="#1c2b4a" stroke-width="2" />
+      <path d="M128 162 H152 M140 150 V174" stroke="#b95d3b" stroke-width="2.5" />
+    </g>
+  )}
+
+  {motif === 'storybook' && (
+    <g>
+      <circle cx="88" cy="76" r="26" fill="#c2a860" opacity="0.85" />
+      <path d="M60 236 C104 214 156 212 200 228 C244 212 296 214 340 236 V116 C296 94 244 92 200 108 C156 92 104 94 60 116 Z" fill="#faf5ea" />
+      <path d="M60 236 C104 214 156 212 200 228 C244 212 296 214 340 236 V116 C296 94 244 92 200 108 C156 92 104 94 60 116 Z" stroke="#1c2b4a" stroke-width="2.5" />
+      <path d="M200 108 V228" stroke="#1c2b4a" stroke-width="2" />
+      <path d="M86 138 C118 124 152 122 180 132 M86 160 C118 146 152 144 180 154 M86 182 C118 168 152 166 180 176" stroke="#33415e" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+      <path d="M220 132 C248 122 282 124 314 138 M220 154 C248 144 282 146 314 160" stroke="#33415e" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+      <path d="M252 196 C258 180 270 172 288 172 C286 190 274 199 252 196 Z" fill="#b95d3b" />
+      <path d="M0 300 C80 286 320 286 400 300 Z" fill="#e5d9ba" />
+    </g>
+  )}
+
+  {motif === 'atelier' && (
+    <g>
+      <path d="M0 300 C80 286 320 286 400 300 Z" fill="#e5d9ba" />
+      <path d="M130 90 H270 V210 H130 Z" fill="#faf5ea" stroke="#1c2b4a" stroke-width="2.5" />
+      <path d="M120 90 H280" stroke="#1c2b4a" stroke-width="3" stroke-linecap="round" />
+      <path d="M148 210 L120 286 M252 210 L280 286 M200 214 V286" stroke="#1c2b4a" stroke-width="3" stroke-linecap="round" />
+      <circle cx="176" cy="136" r="20" fill="#c2a860" />
+      <path d="M212 176 C224 152 244 140 252 142 C254 162 240 180 216 184 Z" fill="#b95d3b" />
+      <path d="M152 176 C164 168 180 168 190 176" stroke="#a3822f" stroke-width="3" stroke-linecap="round" />
+      <circle cx="316" cy="246" r="18" fill="#faf5ea" stroke="#1c2b4a" stroke-width="2" />
+      <circle cx="310" cy="240" r="3.5" fill="#b95d3b" />
+      <circle cx="322" cy="242" r="3.5" fill="#c2a860" />
+      <circle cx="316" cy="252" r="3.5" fill="#1c2b4a" />
+    </g>
+  )}
+
+  {motif === 'sprout' && (
+    <g>
+      <circle cx="200" cy="120" r="64" fill="#faf5ea" stroke="#c2a860" stroke-width="2" />
+      <path d="M200 236 V150" stroke="#1c2b4a" stroke-width="4" stroke-linecap="round" />
+      <path d="M200 192 C176 188 162 174 158 150 C182 154 196 168 200 192 Z" fill="#7f7a3f" />
+      <path d="M200 172 C222 168 234 156 238 134 C216 138 204 150 200 172 Z" fill="#8a8547" />
+      <path d="M200 150 C196 130 200 114 212 100 C220 116 216 134 200 150 Z" fill="#a3822f" />
+      <path d="M142 258 H258" stroke="#b95d3b" stroke-width="3" stroke-linecap="round" />
+      <path d="M156 258 C160 244 172 236 200 236 C228 236 240 244 244 258 Z" fill="#b95d3b" />
+      <path d="M0 300 C80 286 320 286 400 300 Z" fill="#e5d9ba" />
+    </g>
+  )}
+
+  {motif === 'doorway' && (
+    <g>
+      <path d="M0 292 H400 V300 H0 Z" fill="#e5d9ba" />
+      <circle cx="200" cy="52" r="11" fill="#c2a860" />
+      <path d="M128 292 V148 A72 72 0 0 1 272 148 V292 Z" fill="#1c2b4a" />
+      <path d="M140 292 V150 A60 60 0 0 1 260 150 V292 Z" fill="#faf5ea" />
+      <path d="M200 292 V152" stroke="#1c2b4a" stroke-width="2" opacity="0.5" />
+      <path d="M140 226 H260" stroke="#1c2b4a" stroke-width="1.5" opacity="0.3" />
+      <circle cx="191" cy="232" r="3.5" fill="#a3822f" />
+      <circle cx="209" cy="232" r="3.5" fill="#a3822f" />
+      <path d="M118 292 H282" stroke="#1c2b4a" stroke-width="3" stroke-linecap="round" />
+      <path d="M74 292 H110 L106 266 H78 Z" fill="#b95d3b" />
+      <path d="M92 266 V246" stroke="#1c2b4a" stroke-width="3" stroke-linecap="round" />
+      <circle cx="92" cy="232" r="17" fill="#8a8547" />
+      <path d="M290 292 H326 L322 266 H294 Z" fill="#b95d3b" />
+      <path d="M308 266 V246" stroke="#1c2b4a" stroke-width="3" stroke-linecap="round" />
+      <circle cx="308" cy="232" r="17" fill="#7f7a3f" />
+    </g>
+  )}
+
+  {motif === 'path' && (
+    <g>
+      <circle cx="318" cy="76" r="30" fill="#c2a860" />
+      <path d="M0 300 C60 282 340 282 400 300 Z" fill="#e5d9ba" />
+      <path d="M40 300 C120 260 130 220 118 176 C110 144 128 116 168 104 C216 90 300 96 356 120" stroke="#b95d3b" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 16" />
+      <path d="M84 232 V186" stroke="#1c2b4a" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="84" cy="168" r="22" fill="#8a8547" />
+      <path d="M258 190 V150" stroke="#1c2b4a" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="258" cy="132" r="20" fill="#7f7a3f" />
+      <path d="M348 120 L356 96 L376 110 Z" fill="#a3822f" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .brand-art {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+</style>
