@@ -63,6 +63,29 @@ at the bottom of `src/pages/contact.astro`. Good options:
 2. **Serverless function**: an Astro API route (switch to `output: 'server'` with an
    adapter) or a standalone function that relays to email (e.g. Resend, SES).
 
+## Arkley Connect proxy (`/connect`)
+
+`vercel.json` rewrites `/connect` and `/connect/*` to the separate Arkley Connect
+deployment (`https://school-connect-ruddy.vercel.app`). Vercel proxies these requests
+server-side, so the browser stays on `arkleyschools.com/connect` — cookies are set on
+the main domain, and client-side navigation, redirects, and Next.js assets keep
+working because the Connect app is built with a `/connect` base path (its own login
+page lives at `/connect/login`). Vercel serves the static site's files first, so the
+rewrite cannot shadow any Arkley Schools page or asset (the build output contains no
+`/connect` paths).
+
+Operational notes:
+
+- **Deployment protection** on the Connect Vercel project must be disabled (or a
+  protection bypass configured) — otherwise proxied requests will get a Vercel
+  authentication page instead of the app.
+- If a login redirect ever bounces to the `.vercel.app` domain, add
+  `https://arkleyschools.com/connect/**` to the Supabase project's allowed redirect
+  URLs (and set the app's site URL accordingly). The app code itself should not need
+  changes.
+- If Connect assets ever 404 through the proxy (only possible if its base path is
+  removed), add a `/_next/:path*` rewrite to the same destination.
+
 ## Deployment
 
 No hosting configuration existed in this repository. The site is fully static
