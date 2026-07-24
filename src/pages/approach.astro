@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import BrandArt from '../components/BrandArt.astro';
+
+const principles = [
+  {
+    title: 'Montessori-inspired learning',
+    body: 'Our classrooms draw on Montessori principles: beautiful, ordered environments, real materials, and freedom within clear limits. Children choose meaningful work and repeat it until mastery feels like their own.',
+  },
+  {
+    title: 'Learning through play',
+    body: 'Play is not a break from learning — it is how learning happens at this age. Blocks become early mathematics, pretend play becomes language and empathy, and sand and water become first science.',
+  },
+  {
+    title: 'Zero screen time',
+    body: 'There are no screens in our classrooms — no tablets, no televisions, no digital "learning apps". Young children grow through conversation, movement, and real materials in their hands, so that is what fills our days.',
+  },
+  {
+    title: 'Creativity & independence',
+    body: 'Children pour their own water, tidy their own work, and make real choices all day long. Art, music, and movement are daily practices, not occasional treats — because expressing an idea builds the confidence to have the next one.',
+  },
+  {
+    title: 'Social & emotional development',
+    body: 'We treat kindness, patience, and resilience as skills to be practised, not traits to be assumed. Educators narrate feelings, model repair after conflict, and give children the words for what is happening inside them.',
+  },
+  {
+    title: 'Safe, intentional spaces',
+    body: 'Every room and garden is designed for supervised, unhurried exploration — child-scaled furniture, natural materials, and clear sightlines for our educators. Safety here is quiet and constant, never anxious.',
+  },
+];
+---
+
+<BaseLayout
+  title="Our Approach — Arkley Schools"
+  description="Montessori-inspired, screen-free early education built on play, creativity, independence, and social-emotional growth in safe, intentional spaces."
+>
+  <PageHero
+    eyebrow="Our Approach"
+    title="Designed around how children actually learn."
+    lead="Six commitments shape every Arkley day. They are simple to state and demanding to live up to — and they are why children leave us confident, curious, and capable."
+  />
+
+  <section class="section" aria-label="Our six commitments">
+    <div class="container">
+      <ol class="principles">
+        {
+          principles.map((principle, index) => (
+            <li class="principle reveal">
+              <span class="principle__number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h2 class="principle__title">{principle.title}</h2>
+                <p>{principle.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="environment-heading">
+    <div class="container environment">
+      <div class="reveal">
+        <p class="eyebrow">The Prepared Environment</p>
+        <h2 id="environment-heading" class="title-lg">The room is the third teacher.</h2>
+        <p class="environment__body">
+          Walk into an Arkley classroom and you will notice what is missing:
+          clutter, noise, plastic, and screens. What remains is deliberate —
+          low shelves a child can reach, materials with a clear purpose, soft
+          natural light, and space to concentrate.
+        </p>
+        <p class="environment__body">
+          When the environment is calm and ordered, children become calm and
+          ordered. When it trusts them with real things, they rise to it.
+        </p>
+      </div>
+      <div class="reveal">
+        <BrandArt
+          motif="blocks"
+          label="Illustration of wooden geometric learning materials arranged on a shelf"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-strip" aria-labelledby="approach-cta">
+    <div class="container cta-strip__inner">
+      <h2 id="approach-cta" class="title-md">See the approach in person.</h2>
+      <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .principles {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0;
+    max-width: 54rem;
+    margin-inline: auto;
+  }
+
+  .principle {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1.5rem;
+    padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .principle:first-child {
+    padding-top: 0;
+  }
+
+  .principle__number {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+
+  .principle__title {
+    font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .principle p {
+    color: var(--ink-muted);
+    max-width: 40rem;
+  }
+
+  .environment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+
+  .environment .eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .environment h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  .environment__body {
+    color: var(--ink-muted);
+    max-width: 34rem;
+  }
+
+  .environment__body + .environment__body {
+    margin-top: 1rem;
+  }
+
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background: #fffdf6;
+  }
+
+  @media (max-width: 56rem) {
+    .principle {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    .environment {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import BrandArt from '../components/BrandArt.astro';
+
+const rhythms = [
+  {
+    time: 'Arrival & morning circle',
+    body: 'Children are welcomed by name, settle in at their own pace, and gather for songs, greetings, and the plan for the day. A calm start sets the tone for everything after.',
+  },
+  {
+    time: 'Focused work & play',
+    body: 'The long, unhurried heart of the morning. Children choose from Montessori-inspired materials, imaginative play, and small-group activities with an educator close by.',
+  },
+  {
+    time: 'Creative studio',
+    body: 'Paint, clay, collage, music, and movement. Our dedicated music and dance spaces let children explore rhythm and melody with their whole bodies.',
+  },
+  {
+    time: 'Outdoor play',
+    body: 'Safe, supervised time in the garden every day — climbing, digging, running, and noticing. Fresh air is part of the curriculum, not a reward.',
+  },
+  {
+    time: 'Stories & rest',
+    body: 'Read-alouds, storytelling, and quiet time. Children hear rich language daily and learn that books are places you can go.',
+  },
+  {
+    time: 'Practical life',
+    body: 'Watering plants, preparing snack, setting the table, tidying up. Real work with real purpose — the quiet engine of independence.',
+  },
+];
+
+const gallery = [
+  {
+    motif: 'atelier',
+    label: 'Illustration of the art studio with an easel, brushes, and paints',
+    caption: 'The studio, ready for small artists',
+  },
+  {
+    motif: 'garden',
+    label: 'Illustration of the school garden with a tree, sunshine, and planted beds',
+    caption: 'Daily outdoor play in the garden',
+  },
+  {
+    motif: 'storybook',
+    label: 'Illustration of an open storybook with a reading nook cushion',
+    caption: 'Storytelling and read-aloud time',
+  },
+  {
+    motif: 'blocks',
+    label: 'Illustration of wooden blocks and learning materials',
+    caption: 'Hands-on materials, chosen with care',
+  },
+  {
+    motif: 'morning-room',
+    label: 'Illustration of a sunlit classroom with an arched window and a plant on a table',
+    caption: 'Calm, light-filled classrooms',
+  },
+  {
+    motif: 'sprout',
+    label: 'Illustration of a seedling growing in a terracotta pot',
+    caption: 'Growing things, and growing with them',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Life at Arkley — Arkley Schools"
+  description="A day at Arkley Schools: unhurried mornings, creative studios, daily outdoor play, storytelling, and practical learning in calm, safe classrooms."
+>
+  <PageHero
+    eyebrow="Life at Arkley"
+    title="An unhurried day, full of real things."
+    lead="No two days are identical, but every day has the same reassuring rhythm — long stretches for deep play, daily time outdoors, and quiet moments to rest and listen."
+  />
+
+  <section class="section" aria-labelledby="rhythm-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The Daily Rhythm</p>
+        <h2 id="rhythm-heading" class="title-lg">How a morning unfolds.</h2>
+      </div>
+      <div class="rhythms">
+        {
+          rhythms.map((rhythm) => (
+            <article class="card rhythm reveal">
+              <h3 class="rhythm__time">{rhythm.time}</h3>
+              <p>{rhythm.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="gallery-heading">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">A Glimpse Inside</p>
+        <h2 id="gallery-heading" class="title-lg">Scenes from Arkley.</h2>
+        <p class="lead">
+          Corners of the school our children know best — from the studio to the
+          garden.
+        </p>
+      </div>
+      <ul class="gallery">
+        {
+          gallery.map((item) => (
+            <li class="gallery__item reveal">
+              <BrandArt motif={item.motif} label={item.label} />
+              <p class="gallery__caption">{item.caption}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--navy" aria-labelledby="life-cta">
+    <div class="container life-cta">
+      <h2 id="life-cta" class="title-md">The best way to feel it is to visit.</h2>
+      <p>Join us for a morning tour and watch a day unfold for yourself.</p>
+      <a href="/contact/" class="btn btn--ivory">Book a Visit</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rhythms {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .rhythm__time {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .rhythm p {
+    color: var(--ink-muted);
+    font-size: 1rem;
+  }
+
+  .gallery {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .gallery__caption {
+    margin-top: 0.85rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.125rem;
+    color: var(--navy-soft);
+    text-align: center;
+  }
+
+  .life-cta {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .life-cta p {
+    color: rgba(250, 245, 234, 0.8);
+    max-width: 32rem;
+  }
+
+  @media (max-width: 62rem) {
+    .rhythms,
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .rhythms,
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

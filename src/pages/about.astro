@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import BrandArt from '../components/BrandArt.astro';
+
+const horizons = [
+  {
+    stage: 'Today',
+    title: 'Early years, done beautifully',
+    body: 'Our whole focus is the preschool and kindergarten years — Montessori-inspired, screen-free, and deeply personal. Getting the beginning right is the work we care about most.',
+  },
+  {
+    stage: 'Next',
+    title: 'Into the primary years',
+    body: 'Arkley is designed to grow with its children. Our next chapter extends the same philosophy into the primary grades, so families who begin with us can continue with us.',
+  },
+  {
+    stage: 'The vision',
+    title: 'A school for the long arc',
+    body: 'Ultimately, Arkley aims to walk with children across their school years — one coherent community where confidence, curiosity, and character are built year after year.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Arkley — Arkley Schools"
+  description="Arkley Schools carries forward the warmth of The Paatashala under a new name and a long-term vision — from the early years into primary school and beyond."
+>
+  <PageHero
+    eyebrow="About Arkley"
+    title="A new name for a place families already trust."
+    lead="Arkley Schools is the next chapter of The Paatashala — the same nurturing community, carried forward with a renewed identity and a bigger ambition for what a school can be."
+  />
+
+  <section class="section" aria-labelledby="story-heading">
+    <div class="container story">
+      <div class="reveal">
+        <p class="eyebrow">Our Story</p>
+        <h2 id="story-heading" class="title-lg">From The Paatashala to Arkley.</h2>
+        <p class="story__body">
+          The Paatashala earned the trust of its families by doing the
+          fundamentals with love: joyful discovery, safe and supervised play,
+          creative activities every day, and genuine care for each child. That
+          spirit is the foundation everything at Arkley is built on.
+        </p>
+        <p class="story__body">
+          As our vision grew — toward a school that could accompany children
+          well beyond their earliest years — we chose a name to grow into.
+          Arkley Schools reflects that intention: a calm, confident place where
+          childhood is respected and the future is prepared for thoughtfully.
+        </p>
+        <p class="story__body">
+          For our families, the things that matter do not change: the same
+          warmth, the same standards of safety and care, and the same belief
+          that children flourish when they are known, trusted, and given real
+          things to do.
+        </p>
+      </div>
+      <div class="reveal story__media">
+        <BrandArt
+          motif="doorway"
+          label="Illustration of an open arched doorway framed by planted terracotta pots"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="vision-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Looking Ahead</p>
+        <h2 id="vision-heading" class="title-lg">Built for the long arc of childhood.</h2>
+      </div>
+      <ol class="horizons">
+        {
+          horizons.map((horizon) => (
+            <li class="card horizon reveal">
+              <p class="horizon__stage">{horizon.stage}</p>
+              <h3 class="horizon__title">{horizon.title}</h3>
+              <p class="horizon__body">{horizon.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="values-heading">
+    <div class="container values">
+      <div class="reveal values__media">
+        <BrandArt
+          motif="path"
+          label="Illustration of a winding path through trees toward the sun"
+        />
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">What Stays Constant</p>
+        <h2 id="values-heading" class="title-lg">The promises we keep.</h2>
+        <ul class="values__list">
+          <li>A safe, nurturing environment, every hour of every day</li>
+          <li>Child-centered development — each child seen and known</li>
+          <li>Screen-free classrooms filled with real materials</li>
+          <li>Open, personal communication with parents</li>
+          <li>Creativity, movement, and time outdoors, daily</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-strip" aria-labelledby="about-cta">
+    <div class="container cta-strip__inner">
+      <h2 id="about-cta" class="title-md">Meet the people behind the name.</h2>
+      <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .story,
+  .values {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+
+  .values {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+
+  .story .eyebrow,
+  .values .eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .story h2,
+  .values h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  .story__body {
+    color: var(--ink-muted);
+    max-width: 36rem;
+  }
+
+  .story__body + .story__body {
+    margin-top: 1rem;
+  }
+
+  .horizons {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .horizon__stage {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.9rem;
+  }
+
+  .horizon__title {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .horizon__body {
+    color: var(--ink-muted);
+    font-size: 1rem;
+  }
+
+  .values__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  .values__list li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: baseline;
+  }
+
+  .values__list li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    transform: translateY(-0.1rem);
+  }
+
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background: #fffdf6;
+  }
+
+  @media (max-width: 56rem) {
+    .story,
+    .values {
+      grid-template-columns: 1fr;
+    }
+
+    .values__media {
+      order: 1;
+    }
+
+    .horizons {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

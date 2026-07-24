@@ -1,0 +1,268 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const steps = [
+  {
+    title: 'Book a visit',
+    body: 'Come and see a morning at Arkley. You will tour the classrooms and garden, meet our educators, and have every question answered — with your child warmly welcome to join.',
+  },
+  {
+    title: 'Meet and talk',
+    body: 'After your visit, we sit down together to understand your child — their temperament, interests, and routines — and to make sure Arkley is the right fit for your family.',
+  },
+  {
+    title: 'Enrol and settle in',
+    body: 'Once you confirm a place, we plan a gentle, gradual settling-in period. Short first days, a familiar educator, and close contact with you until your child feels at home.',
+  },
+];
+
+const programs = [
+  {
+    name: 'Playgroup',
+    ages: 'Around 1.5 – 2.5 years',
+    body: 'First steps away from home, taken gently. Sensory play, songs, movement, and lots of individual attention in a small, calm group.',
+  },
+  {
+    name: 'Nursery',
+    ages: 'Around 2.5 – 3.5 years',
+    body: 'Language blossoms and independence takes root. Practical life work, early materials, storytelling, and daily time outdoors.',
+  },
+  {
+    name: 'Junior KG',
+    ages: 'Around 3.5 – 4.5 years',
+    body: 'Deeper concentration and early literacy and numeracy through hands-on materials, projects, and rich conversation.',
+  },
+  {
+    name: 'Senior KG',
+    ages: 'Around 4.5 – 5.5 years',
+    body: 'A confident bridge to formal school — reading, writing, and number work grounded in understanding, alongside leadership of the younger children.',
+  },
+];
+
+const expectations = [
+  'A personal tour, never a group sales pitch',
+  'Straight answers about our approach, fees, and daily care',
+  'A gradual settling-in plan shaped around your child',
+  'Regular updates and easy appointments once you join',
+  'A junk-food-free environment with safe, supervised premises',
+];
+---
+
+<BaseLayout
+  title="Admissions — Arkley Schools"
+  description="Admissions at Arkley Schools: a simple three-step process, programs from playgroup to senior kindergarten, and a gentle settling-in period for every child."
+>
+  <PageHero
+    eyebrow="Admissions"
+    title="Joining Arkley is simple and personal."
+    lead="No queues, no pressure, no mystery. Three steps, guided by people who will know your child's name from the first visit."
+  />
+
+  <section class="section" aria-labelledby="steps-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How It Works</p>
+        <h2 id="steps-heading" class="title-lg">Three steps to a good beginning.</h2>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((step, index) => (
+            <li class="steps__item card reveal">
+              <span class="steps__number" aria-hidden="true">{index + 1}</span>
+              <h3 class="steps__title">{step.title}</h3>
+              <p class="steps__body">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="programs-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Programs & Age Groups</p>
+        <h2 id="programs-heading" class="title-lg">A place for every stage.</h2>
+        <p class="lead">
+          Groups are kept small so each child is genuinely known. We will help
+          you find the right starting point during your visit.
+        </p>
+      </div>
+      <div class="programs">
+        {
+          programs.map((program) => (
+            <article class="card program reveal">
+              <div class="program__head">
+                <h3 class="program__name">{program.name}</h3>
+                <p class="program__ages">{program.ages}</p>
+              </div>
+              <p class="program__body">{program.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="expect-heading">
+    <div class="container expect">
+      <div class="reveal">
+        <p class="eyebrow">What Parents Can Expect</p>
+        <h2 id="expect-heading" class="title-lg">Honest, warm, and unhurried.</h2>
+        <ul class="expect__list">
+          {expectations.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <aside class="card expect__cta reveal" aria-labelledby="expect-cta-heading">
+        <h3 id="expect-cta-heading" class="expect__cta-title">Ready when you are.</h3>
+        <p>
+          Book a visit or send us an enquiry — we usually respond within one
+          working day.
+        </p>
+        <div class="expect__cta-actions">
+          <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+          <a href="/contact/" class="btn btn--outline">Send an Enquiry</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    counter-reset: step;
+  }
+
+  .steps__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    border: 1px solid var(--gold-soft);
+    color: var(--gold);
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .steps__title {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .steps__body {
+    color: var(--ink-muted);
+    font-size: 1rem;
+  }
+
+  .programs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .program__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .program__name {
+    font-size: 1.6rem;
+  }
+
+  .program__ages {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+
+  .program__body {
+    color: var(--ink-muted);
+    font-size: 1rem;
+  }
+
+  .expect {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .expect .eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .expect h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .expect__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+    color: var(--ink-muted);
+    max-width: 34rem;
+  }
+
+  .expect__list li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: baseline;
+  }
+
+  .expect__list li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    transform: translateY(-0.1rem);
+  }
+
+  .expect__cta-title {
+    font-size: 1.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .expect__cta p {
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .expect__cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  @media (max-width: 56rem) {
+    .steps,
+    .programs {
+      grid-template-columns: 1fr;
+    }
+
+    .expect {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
