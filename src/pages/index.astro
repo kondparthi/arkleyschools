@@ -91,7 +91,9 @@ const pillars = [
           </div>
           <p class="photo-carousel__hint">Swipe or scroll to explore our classrooms</p>
           <div class="photo-carousel__dots" aria-hidden="true">
-            {classroomPhotos.map((_, index) => <span class:list={{ 'photo-carousel__dot--active': index === 0 }} />)}
+            {classroomPhotos.map((_, index) => (
+              <span class:list={['photo-carousel__dot', { 'photo-carousel__dot--active': index === 0 }]} />
+            ))}
           </div>
         </div>
       </div>
