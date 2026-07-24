@@ -121,7 +121,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 
   .header.is-scrolled {
     border-bottom-color: var(--line-soft);
-    box-shadow: 0 6px 24px -18px rgba(28, 43, 74, 0.35);
+    box-shadow: 0 6px 24px -18px rgba(47, 58, 41, 0.35);
   }
 
   .header__inner {
@@ -147,7 +147,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
   .header__link {
     font-size: 0.9875rem;
     font-weight: 500;
-    color: var(--navy);
+    color: var(--pine);
     text-decoration: none;
     padding-block: 0.4rem;
     border-bottom: 1.5px solid transparent;
@@ -155,7 +155,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
   }
 
   .header__link:hover {
-    color: var(--terracotta);
+    color: var(--clay);
   }
 
   .header__link[aria-current='page'] {
@@ -178,7 +178,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
     left: 0.7rem;
     right: 0.7rem;
     height: 1.5px;
-    background: var(--navy);
+    background: var(--pine);
     transition: transform 250ms var(--ease-out), top 250ms var(--ease-out);
   }
 
@@ -239,13 +239,13 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
       font-family: var(--font-serif);
       font-size: 1.75rem;
       font-weight: 500;
-      color: var(--navy);
+      color: var(--pine);
       text-decoration: none;
       border-bottom: 1px solid var(--line-soft);
     }
 
     .mobile-menu__link[aria-current='page'] {
-      color: var(--terracotta);
+      color: var(--clay);
     }
 
     .mobile-menu__cta {
