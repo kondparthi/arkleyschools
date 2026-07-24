@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import BrandArt from '../components/BrandArt.astro';
+import SchoolPhoto from '../components/SchoolPhoto.astro';
 
 const rhythms = [
   {
@@ -32,34 +32,34 @@ const rhythms = [
 
 const gallery = [
   {
-    motif: 'atelier',
-    label: 'Illustration of the art studio with an easel, brushes, and paints',
-    caption: 'The studio, ready for small artists',
-  },
-  {
-    motif: 'garden',
-    label: 'Illustration of the school garden with a tree, sunshine, and planted beds',
-    caption: 'Daily outdoor play in the garden',
-  },
-  {
-    motif: 'storybook',
-    label: 'Illustration of an open storybook with a reading nook cushion',
-    caption: 'Storytelling and read-aloud time',
-  },
-  {
-    motif: 'blocks',
-    label: 'Illustration of wooden blocks and learning materials',
-    caption: 'Hands-on materials, chosen with care',
-  },
-  {
-    motif: 'morning-room',
-    label: 'Illustration of a sunlit classroom with an arched window and a plant on a table',
+    src: '/images/school/classroom.jpg',
+    alt: 'A calm, light-filled classroom at Arkley Schools',
     caption: 'Calm, light-filled classrooms',
   },
   {
-    motif: 'sprout',
-    label: 'Illustration of a seedling growing in a terracotta pot',
-    caption: 'Growing things, and growing with them',
+    src: '/images/school/play.jpg',
+    alt: 'Children during safe, supervised play at Arkley Schools',
+    caption: 'Safe, supervised play every day',
+  },
+  {
+    src: '/images/school/learning.jpeg',
+    alt: 'Children working with hands-on learning materials',
+    caption: 'Hands-on materials, chosen with care',
+  },
+  {
+    src: '/images/school/creative.jpg',
+    alt: 'Creative activities in the Arkley studio',
+    caption: 'The studio, ready for small artists',
+  },
+  {
+    src: '/images/school/library.jpeg',
+    alt: 'The reading corner at Arkley Schools',
+    caption: 'Storytelling and read-aloud time',
+  },
+  {
+    src: '/images/school/campus.jpg',
+    alt: 'The Arkley Schools campus',
+    caption: 'A campus built for childhood',
   },
 ] as const;
 ---
@@ -107,7 +107,7 @@ const gallery = [
         {
           gallery.map((item) => (
             <li class="gallery__item reveal">
-              <BrandArt motif={item.motif} label={item.label} />
+              <SchoolPhoto src={item.src} alt={item.alt} />
               <p class="gallery__caption">{item.caption}</p>
             </li>
           ))

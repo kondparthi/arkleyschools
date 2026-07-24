@@ -1,5 +1,9 @@
 node_modules/
 dist/
+
+# Fetched at build time by scripts/fetch-photos.mjs; commit real files here
+# to pin them permanently (see README → "Photography").
+public/images/school/
 .astro/
 npm-debug.log*
 .DS_Store
