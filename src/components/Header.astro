@@ -1,0 +1,259 @@
+---
+import Logo from './Logo.astro';
+
+const navItems = [
+  { href: '/approach/', label: 'Our Approach' },
+  { href: '/life-at-arkley/', label: 'Life at Arkley' },
+  { href: '/about/', label: 'About' },
+  { href: '/admissions/', label: 'Admissions' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="/" class="header__brand" aria-label="Arkley Schools — home">
+      <Logo />
+    </a>
+
+    <nav class="header__nav" aria-label="Primary">
+      <ul class="header__list">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="header__link"
+                aria-current={currentPath === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a href="/contact/" class="btn btn--primary header__cta">Book a Visit</a>
+
+    <button
+      class="header__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="visually-hidden">Open menu</span>
+      <span class="header__toggle-bar" aria-hidden="true"></span>
+      <span class="header__toggle-bar" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Primary, mobile">
+      <ul class="mobile-menu__list">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="mobile-menu__link"
+                aria-current={currentPath === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="mobile-menu__cta">
+          <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.header');
+  const toggle = document.querySelector<HTMLButtonElement>('.header__toggle');
+  const menu = document.getElementById('mobile-menu');
+  const label = toggle?.querySelector('.visually-hidden');
+
+  function setOpen(open: boolean) {
+    if (!toggle || !menu || !header) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    header.classList.toggle('is-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+  }
+
+  toggle?.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setOpen(false);
+  });
+
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--ivory);
+    border-bottom: 1px solid transparent;
+    transition: border-color 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
+  }
+
+  .header.is-scrolled {
+    border-bottom-color: var(--line-soft);
+    box-shadow: 0 6px 24px -18px rgba(28, 43, 74, 0.35);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 1rem;
+  }
+
+  .header__brand {
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  .header__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.5vw, 2.4rem);
+    list-style: none;
+    padding: 0;
+  }
+
+  .header__link {
+    font-size: 0.9875rem;
+    font-weight: 500;
+    color: var(--navy);
+    text-decoration: none;
+    padding-block: 0.4rem;
+    border-bottom: 1.5px solid transparent;
+    transition: color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+  }
+
+  .header__link:hover {
+    color: var(--terracotta);
+  }
+
+  .header__link[aria-current='page'] {
+    border-bottom-color: var(--gold-soft);
+  }
+
+  .header__toggle {
+    display: none;
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .header__toggle-bar {
+    position: absolute;
+    left: 0.7rem;
+    right: 0.7rem;
+    height: 1.5px;
+    background: var(--navy);
+    transition: transform 250ms var(--ease-out), top 250ms var(--ease-out);
+  }
+
+  .header__toggle-bar:nth-child(2) {
+    top: calc(50% - 4px);
+  }
+
+  .header__toggle-bar:nth-child(3) {
+    top: calc(50% + 3px);
+  }
+
+  .is-open .header__toggle-bar:nth-child(2) {
+    top: 50%;
+    transform: rotate(45deg);
+  }
+
+  .is-open .header__toggle-bar:nth-child(3) {
+    top: 50%;
+    transform: rotate(-45deg);
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  @media (max-width: 56rem) {
+    .header__nav,
+    .header__cta {
+      display: none;
+    }
+
+    .header__toggle {
+      display: block;
+    }
+
+    .mobile-menu {
+      display: block;
+      position: fixed;
+      inset: calc(4.9rem) 0 0 0;
+      background: var(--ivory);
+      border-top: 1px solid var(--line-soft);
+      overflow-y: auto;
+    }
+
+    .mobile-menu[hidden] {
+      display: none;
+    }
+
+    .mobile-menu__list {
+      list-style: none;
+      padding: 1.5rem var(--gutter) 3rem;
+      display: grid;
+    }
+
+    .mobile-menu__link {
+      display: block;
+      padding: 1.05rem 0.25rem;
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .mobile-menu__link[aria-current='page'] {
+      color: var(--terracotta);
+    }
+
+    .mobile-menu__cta {
+      padding-top: 1.75rem;
+    }
+
+    .mobile-menu__cta .btn {
+      width: 100%;
+    }
+  }
+</style>
