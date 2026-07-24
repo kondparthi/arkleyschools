@@ -1,0 +1,72 @@
+# Arkley Schools — Website
+
+The marketing website for **Arkley Schools** (formerly The Paatashala), built as a fast,
+fully static site with [Astro](https://astro.build).
+
+## Brand
+
+- **Palette:** ivory (`#faf5ea`), deep navy (`#1c2b4a`), muted terracotta (`#b95d3b`),
+  refined gold (`#a3822f` / `#c2a860`). All tokens live in `src/styles/global.css`.
+- **Typography:** Cormorant Garamond (editorial serif, headings) + Inter (sans, body/UI),
+  self-hosted via Fontsource — no external font requests.
+- **Logo:** the quiet-luxury shield-and-leaf crest, drawn as inline SVG in
+  `src/components/Logo.astro` (favicon variant in `public/favicon.svg`).
+
+## Commands
+
+| Command           | Action                                     |
+| ----------------- | ------------------------------------------ |
+| `npm install`     | Install dependencies                       |
+| `npm run dev`     | Start the dev server at `localhost:4321`   |
+| `npm run build`   | Build the production site to `dist/`       |
+| `npm run preview` | Preview the production build locally       |
+
+## Structure
+
+```
+src/
+  layouts/BaseLayout.astro    Shared shell: SEO meta, header, footer, reveal animation
+  components/
+    Logo.astro                Brand crest + wordmark (dark/light variants)
+    Header.astro              Sticky nav + polished mobile drawer
+    Footer.astro              Navy footer with visit CTA
+    PageHero.astro            Inner-page hero
+    BrandArt.astro            Editorial SVG artwork (see "Photography" below)
+  pages/
+    index.astro               Home
+    approach.astro            Our Approach
+    life-at-arkley.astro      Life at Arkley (daily rhythm + gallery)
+    about.astro               About / Paatashala → Arkley story + vision
+    admissions.astro          Admissions process, programs, expectations
+    contact.astro             Contact / Book a Visit enquiry form
+  styles/global.css           Design tokens + shared primitives
+```
+
+## Photography (action needed before launch)
+
+Real school photography could not be sourced in the build environment, so every image
+slot currently uses on-brand editorial SVG artwork (`src/components/BrandArt.astro`).
+The layouts are designed to accept photography directly: replace `<BrandArt …/>`
+instances with `<img>`/`<Image>` elements (ideally warm, natural-light photos of the
+actual school) keeping the same aspect ratios (4:3). The hero, the Life at Arkley
+gallery, and the About story section will benefit most.
+
+## Enquiry form (action needed before launch)
+
+The form on `/contact/` validates input and shows its success state entirely
+client-side — **no data is sent anywhere yet** because no email/backend service is
+configured. The hookup point is clearly marked (`BACKEND HOOKUP POINT`) in the script
+at the bottom of `src/pages/contact.astro`. Good options:
+
+1. **Form service** (fastest): Formspree, Basin, or Web3Forms — POST the form data to
+   the service URL from the marked handler.
+2. **Serverless function**: an Astro API route (switch to `output: 'server'` with an
+   adapter) or a standalone function that relays to email (e.g. Resend, SES).
+
+## Deployment
+
+No hosting configuration existed in this repository. The site is fully static
+(`npm run build` → `dist/`), so it deploys to Netlify, Vercel, Cloudflare Pages, or
+GitHub Pages without adapters. Before launch, update `site` in `astro.config.mjs`
+(and `public/robots.txt`) to the final production domain — it drives canonical URLs,
+Open Graph tags, and the sitemap.
