@@ -4,13 +4,18 @@ import BrandArt from '../components/BrandArt.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
 
 const trustSignals = [
-  'Montessori-inspired learning',
-  'Zero screen time',
-  'Safe, intentional spaces',
+  { label: 'Montessori-inspired learning', tone: 'sage' },
+  { label: 'Zero screen time', tone: 'clay' },
+  { label: 'Safe, intentional spaces', tone: 'pine' },
 ];
 
 
 const classroomPhotos = [
+  {
+    src: '/images/school/hero.png',
+    alt: 'Children learning together at Arkley Schools',
+    caption: 'A morning at Arkley',
+  },
   {
     src: '/images/school/classroom.jpg',
     alt: 'Children learning together in an Arkley classroom',
@@ -41,14 +46,17 @@ const classroomPhotos = [
 const pillars = [
   {
     title: 'Learning through play',
+    shape: 'circle',
     body: 'Purposeful, hands-on play is how young children make sense of the world. Every material in our rooms is chosen to invite curiosity and reward real effort.',
   },
   {
     title: 'Creativity & independence',
+    shape: 'triangle',
     body: 'Children paint, build, sing, and solve problems for themselves. We prepare the environment, then step back so confidence can grow from doing.',
   },
   {
     title: 'Social & emotional growth',
+    shape: 'square',
     body: 'Small groups and unhurried days give children room to practise kindness, patience, and friendship — guided gently by educators who know them well.',
   },
 ];
@@ -61,13 +69,15 @@ const pillars = [
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-heading">
     <div class="container hero__grid">
-      <div class="hero__copy">
+      <div class="hero__card">
+        <p class="chip chip--clay hero__kicker">Slow down. Grow strong.</p>
         <h1 id="hero-heading" class="display">
-          A thoughtful beginning for a confident future.
+          Childhood, at its own gentle pace.
         </h1>
         <p class="lead">
-          A warm, intentional environment where children learn through
-          curiosity, creativity, and meaningful connection.
+          A calm, nature-rooted school where children learn through curiosity,
+          creativity, and meaningful connection — free of screens, full of real
+          things.
         </p>
         <div class="hero__actions">
           <a href="/contact/" class="btn btn--primary">Book a Visit</a>
@@ -102,29 +112,19 @@ const pillars = [
 
   <!-- Trust bar -->
   <section class="trust" aria-label="What families can count on">
-    <div class="container trust__inner">
-      <svg class="trust__sprig" viewBox="0 0 28 32" aria-hidden="true" fill="#a3822f">
-        <path d="M14 30 C13.4 22 13.4 14 14 4 C14.6 14 14.6 22 14 30 Z" />
-        <path d="M13.6 24 C8.8 23.2 6 20 5.4 15.2 C10.2 16 13 19.2 13.6 24 Z" />
-        <path d="M14.4 24 C19.2 23.2 22 20 22.6 15.2 C17.8 16 15 19.2 14.4 24 Z" />
-        <path d="M13.6 15 C9.6 14.3 7.2 11.6 6.6 7.6 C10.6 8.3 13 11 13.6 15 Z" />
-        <path d="M14.4 15 C18.4 14.3 20.8 11.6 21.4 7.6 C17.4 8.3 15 11 14.4 15 Z" />
-      </svg>
+    <div class="container">
       <ul class="trust__list">
-        {trustSignals.map((signal) => <li>{signal}</li>)}
+        {
+          trustSignals.map((signal) => (
+            <li class={`trust__item trust__item--${signal.tone}`}>{signal.label}</li>
+          ))
+        }
       </ul>
-      <svg class="trust__sprig" viewBox="0 0 28 32" aria-hidden="true" fill="#a3822f">
-        <path d="M14 30 C13.4 22 13.4 14 14 4 C14.6 14 14.6 22 14 30 Z" />
-        <path d="M13.6 24 C8.8 23.2 6 20 5.4 15.2 C10.2 16 13 19.2 13.6 24 Z" />
-        <path d="M14.4 24 C19.2 23.2 22 20 22.6 15.2 C17.8 16 15 19.2 14.4 24 Z" />
-        <path d="M13.6 15 C9.6 14.3 7.2 11.6 6.6 7.6 C10.6 8.3 13 11 13.6 15 Z" />
-        <path d="M14.4 15 C18.4 14.3 20.8 11.6 21.4 7.6 C17.4 8.3 15 11 14.4 15 Z" />
-      </svg>
     </div>
   </section>
 
   <!-- Purpose -->
-  <section class="section" aria-labelledby="purpose-heading">
+  <section class="section section--leafy" aria-labelledby="purpose-heading">
     <div class="container purpose__grid">
       <div class="reveal">
         <p class="eyebrow">Why Arkley</p>
@@ -139,12 +139,17 @@ const pillars = [
           materials, play in safe and supervised spaces, and are known deeply by
           the adults who guide them. It is a childhood built with intention.
         </p>
+        <ul class="purpose__chips" aria-label="How our days are shaped">
+          <li class="chip">Screen-free days</li>
+          <li class="chip">Small groups</li>
+          <li class="chip chip--clay">Daily time outdoors</li>
+        </ul>
         <a href="/about/" class="purpose__link">Read our story</a>
       </div>
       <div class="reveal">
         <BrandArt
           motif="sprout"
-          label="Illustration of a young plant growing from a terracotta pot, framed by a golden circle"
+          label="Illustration of a young seedling growing from a clay pot, framed by a golden circle"
         />
       </div>
     </div>
@@ -167,6 +172,17 @@ const pillars = [
         {
           pillars.map((pillar) => (
             <article class="card pillar reveal">
+              <span class="shape-mark" aria-hidden="true">
+                {pillar.shape === 'circle' && (
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#b4632e" /></svg>
+                )}
+                {pillar.shape === 'triangle' && (
+                  <svg viewBox="0 0 24 24"><path d="M12 3 22 21 H2 Z" fill="#3d4a35" /></svg>
+                )}
+                {pillar.shape === 'square' && (
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="#8f7a33" /></svg>
+                )}
+              </span>
               <h3 class="pillar__title">{pillar.title}</h3>
               <p>{pillar.body}</p>
             </article>
@@ -180,13 +196,17 @@ const pillars = [
   </section>
 
   <!-- Life preview -->
-  <section class="section" aria-labelledby="life-heading">
+  <section class="section section--leafy" aria-labelledby="life-heading">
     <div class="container life__grid">
       <div class="reveal life__media">
         <SchoolPhoto
           src="/images/school/classroom.jpg"
           alt="A calm, light-filled classroom at Arkley Schools"
         />
+        <div class="life__badge card">
+          <p class="hero__badge-title">Every day</p>
+          <p class="hero__badge-text">Stories, music, gardens, and mud — never a rushed minute.</p>
+        </div>
       </div>
       <div class="reveal">
         <p class="eyebrow">Life at Arkley</p>
@@ -217,42 +237,86 @@ const pillars = [
     </div>
   </section>
 
-  <!-- CTA band -->
-  <section class="section section--navy cta-band" aria-labelledby="cta-heading">
-    <div class="container cta-band__inner">
-      <h2 id="cta-heading" class="title-md">
-        Come and see a morning at Arkley.
-      </h2>
-      <p class="cta-band__text">
-        A short visit tells you more than any website can. We would love to show
-        your family around.
-      </p>
-      <a href="/contact/" class="btn btn--ivory">Book a Visit</a>
+  <!-- CTA panel -->
+  <section class="section" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-panel reveal">
+        <div class="cta-panel__glow" aria-hidden="true"></div>
+        <h2 id="cta-heading" class="title-md">Come and see a morning at Arkley.</h2>
+        <p class="cta-panel__text">
+          A short visit tells you more than any website can. We would love to
+          show your family around.
+        </p>
+        <a href="/contact/" class="btn btn--ivory">Book a Visit</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
+<script>
+  // Keep the carousel dots in sync with the scrolled slide.
+  const track = document.querySelector<HTMLElement>('.photo-carousel__track');
+  const dots = document.querySelectorAll<HTMLElement>('.photo-carousel__dot');
+
+  if (track && dots.length) {
+    const slides = Array.from(track.children) as HTMLElement[];
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const position = track.scrollLeft + track.clientWidth * 0.25;
+      let active = 0;
+      slides.forEach((slide, index) => {
+        if (slide.offsetLeft <= position) active = index;
+      });
+      dots.forEach((dot, index) =>
+        dot.classList.toggle('photo-carousel__dot--active', index === active)
+      );
+    };
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+  }
+</script>
+
 <style>
   .hero {
-    padding-block: clamp(2.5rem, 6vw, 5.5rem);
+    padding-block: clamp(2rem, 5vw, 4rem);
     overflow: hidden;
   }
 
   .hero__grid {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: stretch;
   }
 
-  .hero__copy {
+  .hero__card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: clamp(2rem, 4.5vw, 3.75rem);
     display: grid;
-    gap: 1.75rem;
+    gap: 1.6rem;
+    align-content: center;
     justify-items: start;
+    box-shadow: var(--shadow-card);
   }
 
-  .hero__copy .lead {
-    max-width: 28rem;
+  .hero__kicker {
+    font-weight: 600;
+  }
+
+  .hero__card .lead {
+    max-width: 30rem;
   }
 
   .hero__actions {
@@ -263,6 +327,7 @@ const pillars = [
 
   .hero__media {
     position: relative;
+    display: grid;
   }
 
   .photo-carousel {
@@ -276,13 +341,13 @@ const pillars = [
     padding: 0.25rem 0.25rem 0.9rem;
     scroll-snap-type: x mandatory;
     overscroll-behavior-inline: contain;
-    scrollbar-color: var(--gold) transparent;
+    scrollbar-color: var(--sage) transparent;
     scrollbar-width: thin;
     -webkit-overflow-scrolling: touch;
   }
 
   .photo-carousel__track:focus-visible {
-    outline: 2px solid var(--terracotta);
+    outline: 2px solid var(--clay);
     outline-offset: 0.35rem;
     border-radius: var(--radius-lg);
   }
@@ -293,13 +358,13 @@ const pillars = [
     margin: 0;
   }
 
-  .photo-carousel__slide .school-photo {
-    box-shadow: 0 1rem 2.5rem rgba(24, 42, 58, 0.12);
+  .photo-carousel__slide :global(.school-photo) {
+    box-shadow: 0 1rem 2.5rem rgba(47, 58, 41, 0.14);
   }
 
   .photo-carousel__slide figcaption {
     margin-top: 0.7rem;
-    color: var(--navy-soft);
+    color: var(--pine-soft);
     font-family: var(--font-serif);
     font-size: 1.05rem;
     font-style: italic;
@@ -324,26 +389,50 @@ const pillars = [
     width: 0.42rem;
     height: 0.42rem;
     border-radius: 999px;
-    background: var(--gold-soft);
+    background: var(--sage);
+    transition: width 250ms var(--ease-out), background-color 250ms var(--ease-out);
   }
 
   .photo-carousel__dot--active {
     width: 1.4rem;
-    background: var(--terracotta);
+    background: var(--clay);
   }
 
-  .hero__media::after {
+  .hero__media::before {
     content: '';
     position: absolute;
-    inset: 1.25rem -1.25rem -1.25rem 1.25rem;
-    border: 1px solid var(--gold-soft);
-    border-radius: var(--radius-lg);
+    left: -3rem;
+    top: -3rem;
+    width: 11rem;
+    height: 11rem;
+    border-radius: 50%;
+    background: var(--sage-soft);
     z-index: -1;
-    opacity: 0.6;
+  }
+
+  .hero__badge,
+  .life__badge {
+    position: absolute;
+    right: clamp(-0.75rem, -1vw, -0.5rem);
+    bottom: 1.75rem;
+    max-width: 16rem;
+    padding: 1.2rem 1.4rem;
+  }
+
+  .hero__badge-title {
+    font-weight: 650;
+    color: var(--pine-deep);
+    margin-bottom: 0.2rem;
+  }
+
+  .hero__badge-text {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .hero__copy,
+    .hero__card,
     .hero__media {
       animation: hero-in 800ms var(--ease-out) both;
     }
@@ -367,19 +456,7 @@ const pillars = [
   .trust {
     background: var(--ivory-soft);
     border-block: 1px solid var(--line-soft);
-    padding-block: 1.4rem;
-  }
-
-  .trust__inner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(1.25rem, 4vw, 3rem);
-  }
-
-  .trust__sprig {
-    width: 1.4rem;
-    flex-shrink: 0;
+    padding-block: 1.3rem;
   }
 
   .trust__list {
@@ -387,28 +464,39 @@ const pillars = [
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 0.4rem clamp(1rem, 3vw, 2.25rem);
+    gap: 0.6rem clamp(1.75rem, 4vw, 3.5rem);
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .trust__list li {
+  .trust__item {
     font-family: var(--font-serif);
     font-size: clamp(1.125rem, 2vw, 1.3125rem);
     font-weight: 500;
-    color: var(--navy);
+    color: var(--pine-deep);
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 3vw, 2.25rem);
+    gap: 0.65rem;
   }
 
-  .trust__list li + li::before {
+  .trust__item::before {
     content: '';
-    width: 4px;
-    height: 4px;
+    width: 0.6rem;
+    height: 0.6rem;
     border-radius: 50%;
-    background: var(--terracotta);
+  }
+
+  .trust__item--sage::before {
+    background: var(--sage);
+  }
+
+  .trust__item--clay::before {
+    background: var(--clay);
+  }
+
+  .trust__item--pine::before {
+    background: var(--pine);
   }
 
   .purpose__grid,
@@ -438,19 +526,32 @@ const pillars = [
     margin-top: 1rem;
   }
 
+  .purpose__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+  }
+
   .purpose__link {
     display: inline-block;
-    margin-top: 1.75rem;
+    margin-top: 1.6rem;
     font-weight: 550;
-    color: var(--terracotta);
+    color: var(--clay);
     text-decoration: none;
     border-bottom: 1.5px solid var(--gold-soft);
     padding-bottom: 0.15rem;
   }
 
   .purpose__link:hover {
-    color: var(--terracotta-deep);
-    border-bottom-color: var(--terracotta);
+    color: var(--clay-deep);
+    border-bottom-color: var(--clay);
+  }
+
+  .life__media {
+    position: relative;
   }
 
   .pillars {
@@ -474,22 +575,43 @@ const pillars = [
     margin-top: clamp(2rem, 4vw, 3rem);
   }
 
-  .cta-band__inner {
+  .cta-panel {
+    position: relative;
+    overflow: hidden;
+    background: var(--pine);
+    border-radius: var(--radius-lg);
+    padding: clamp(3rem, 6vw, 5rem);
     display: grid;
     gap: 1.25rem;
     justify-items: center;
     text-align: center;
   }
 
-  .cta-band__text {
-    color: rgba(250, 245, 234, 0.8);
+  .cta-panel h2 {
+    color: var(--surface);
+  }
+
+  .cta-panel__glow {
+    position: absolute;
+    right: -8rem;
+    top: -8rem;
+    width: 22rem;
+    height: 22rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 177, 140, 0.35), transparent 68%);
+    pointer-events: none;
+  }
+
+  .cta-panel__text {
+    color: rgba(250, 249, 244, 0.82);
     max-width: 34rem;
   }
 
   @media (max-width: 56rem) {
     .hero__grid,
     .purpose__grid,
-    .life__grid {
+    .life__grid,
+    .pillars {
       grid-template-columns: 1fr;
     }
 
@@ -501,8 +623,10 @@ const pillars = [
       order: 0;
     }
 
-    .hero__media::after {
-      display: none;
+    .hero__badge,
+    .life__badge {
+      right: 0.75rem;
+      bottom: 0.75rem;
     }
   }
 </style>
