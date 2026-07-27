@@ -43,10 +43,10 @@ const principles = [
 
   <section class="section" aria-label="Our six commitments">
     <div class="container">
-      <ol class="principles">
+      <div class="principles">
         {
           principles.map((principle, index) => (
-            <li class="principle reveal">
+            <article class="principle reveal">
               <span class="principle__number" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
@@ -54,10 +54,10 @@ const principles = [
                 <h2 class="principle__title">{principle.title}</h2>
                 <p>{principle.body}</p>
               </div>
-            </li>
+            </article>
           ))
         }
-      </ol>
+      </div>
     </div>
   </section>
 
@@ -97,42 +97,38 @@ const principles = [
 
 <style>
   .principles {
-    list-style: none;
-    padding: 0;
-    margin: 0;
     display: grid;
-    gap: 0;
-    max-width: 54rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.25rem) clamp(2rem, 5vw, 5rem);
+    max-width: 68rem;
     margin-inline: auto;
   }
 
   .principle {
     display: grid;
-    grid-template-columns: 4.5rem 1fr;
-    gap: 1.5rem;
-    padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
-    border-bottom: 1px solid var(--line-soft);
-  }
-
-  .principle:first-child {
-    padding-top: 0;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem 1rem;
+    align-items: start;
   }
 
   .principle__number {
-    font-family: var(--font-serif);
-    font-size: 1.75rem;
-    color: var(--gold);
+    padding-top: 0.3rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    color: var(--clay);
     line-height: 1.2;
   }
 
   .principle__title {
-    font-size: clamp(1.5rem, 2.4vw, 1.875rem);
-    margin-bottom: 0.75rem;
+    font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+    margin-bottom: 0.5rem;
   }
 
   .principle p {
     color: var(--ink-muted);
-    max-width: 40rem;
+    max-width: 30rem;
   }
 
   .environment {
@@ -165,16 +161,20 @@ const principles = [
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    border: 1px solid var(--line);
+    border: 0;
     border-radius: var(--radius-lg);
-    padding: clamp(1.75rem, 4vw, 3rem);
-    background: var(--surface);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--ivory-soft);
   }
 
   @media (max-width: 56rem) {
-    .principle {
+    .principles {
       grid-template-columns: 1fr;
-      gap: 0.5rem;
+      gap: 2.25rem;
+    }
+
+    .principle {
+      grid-template-columns: auto 1fr;
     }
 
     .environment {
