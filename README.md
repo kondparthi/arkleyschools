@@ -1,4 +1,4 @@
-# Arkley Schools — Website
+# Arkley Schools Website
 
 The marketing website for **Arkley Schools**, built as a fast,
 fully static site with [Astro](https://astro.build).
@@ -8,7 +8,7 @@ fully static site with [Astro](https://astro.build).
 - **Palette:** ivory (`#faf5ea`), deep navy (`#1c2b4a`), muted terracotta (`#b95d3b`),
   refined gold (`#a3822f` / `#c2a860`). All tokens live in `src/styles/global.css`.
 - **Typography:** Cormorant Garamond (editorial serif, headings) + Inter (sans, body/UI),
-  self-hosted via Fontsource — no external font requests.
+  self-hosted via Fontsource, with no external font requests.
 - **Logo:** the quiet-luxury shield-and-leaf crest, drawn as inline SVG in
   `src/components/Logo.astro` (favicon variant in `public/favicon.svg`).
 
@@ -52,7 +52,7 @@ same-origin. `src/components/SchoolPhoto.astro` renders them in fixed-ratio fram
 (no layout shift, `object-fit: cover`, lazy-loaded except the hero).
 
 **Lead carousel asset (action needed):** the first homepage carousel slide expects a
-committed file at `public/images/school/child-reading.jpg` — a child (approx. 4–6)
+committed file at `public/images/school/child-reading.jpg`: a child (approx. 4–6)
 naturally absorbed in a picture book in a warm, daylight classroom; realistic
 photographic style, no text/branding/identifiable real child, optimized for web
 (≤ 250 KB, ~1400px wide). The slide renders automatically once the file exists
@@ -63,7 +63,7 @@ photographic style, no text/branding/identifiable real child, optimized for web
 are never re-downloaded, and once committed the build no longer depends on
 thepaatashala.com being online. If a build runs while a photo is unreachable and not
 committed, it fails with a clear error rather than shipping broken images
-(`SKIP_PHOTO_FETCH=1` overrides). Also proofread the `alt` texts in the pages —
+(`SKIP_PHOTO_FETCH=1` overrides). Also proofread the `alt` texts in the pages;
 they were written from photo context, not from viewing every image.
 
 Remaining editorial SVG artwork (`src/components/BrandArt.astro`) is used only where
@@ -73,11 +73,11 @@ journey spot).
 ## Enquiry form (action needed before launch)
 
 The form on `/contact/` validates input and shows its success state entirely
-client-side — **no data is sent anywhere yet** because no email/backend service is
+client-side: **no data is sent anywhere yet** because no email/backend service is
 configured. The hookup point is clearly marked (`BACKEND HOOKUP POINT`) in the script
 at the bottom of `src/pages/contact.astro`. Good options:
 
-1. **Form service** (fastest): Formspree, Basin, or Web3Forms — POST the form data to
+1. **Form service** (fastest): Formspree, Basin, or Web3Forms. POST the form data to
    the service URL from the marked handler.
 2. **Serverless function**: an Astro API route (switch to `output: 'server'` with an
    adapter) or a standalone function that relays to email (e.g. Resend, SES).
@@ -86,7 +86,7 @@ at the bottom of `src/pages/contact.astro`. Good options:
 
 `vercel.json` rewrites `/connect` and `/connect/*` to the separate Arkley Connect
 deployment (`https://school-connect-ruddy.vercel.app`). Vercel proxies these requests
-server-side, so the browser stays on `arkleyschools.com/connect` — cookies are set on
+server-side, so the browser stays on `arkleyschools.com/connect`: cookies are set on
 the main domain, and client-side navigation, redirects, and Next.js assets keep
 working because the Connect app is built with a `/connect` base path (its own login
 page lives at `/connect/login`). Vercel serves the static site's files first, so the
@@ -96,7 +96,7 @@ rewrite cannot shadow any Arkley Schools page or asset (the build output contain
 Operational notes:
 
 - **Deployment protection** on the Connect Vercel project must be disabled (or a
-  protection bypass configured) — otherwise proxied requests will get a Vercel
+  protection bypass configured); otherwise proxied requests will get a Vercel
   authentication page instead of the app.
 - If a login redirect ever bounces to the `.vercel.app` domain, add
   `https://arkleyschools.com/connect/**` to the Supabase project's allowed redirect
@@ -110,5 +110,5 @@ Operational notes:
 No hosting configuration existed in this repository. The site is fully static
 (`npm run build` → `dist/`), so it deploys to Netlify, Vercel, Cloudflare Pages, or
 GitHub Pages without adapters. Before launch, update `site` in `astro.config.mjs`
-(and `public/robots.txt`) to the final production domain — it drives canonical URLs,
+(and `public/robots.txt`) to the final production domain; it drives canonical URLs,
 Open Graph tags, and the sitemap.
