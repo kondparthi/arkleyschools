@@ -5,21 +5,16 @@ import SchoolPhoto from '../components/SchoolPhoto.astro';
 
 const trustSignals = [
   { label: 'Montessori-inspired learning', tone: 'sage' },
-  { label: 'Zero screen time', tone: 'clay' },
+  { label: 'No screens in classrooms', tone: 'clay' },
   { label: 'Safe, intentional spaces', tone: 'pine' },
 ];
 
 
 const classroomPhotos = [
   {
-    src: '/images/school/hero.png',
-    alt: 'Children learning together at Arkley Schools',
-    caption: 'A morning at Arkley',
-  },
-  {
     src: '/images/school/classroom.jpg',
-    alt: 'Children learning together in an Arkley classroom',
-    caption: 'Learning together',
+    alt: 'Children settling into a calm classroom at Arkley Schools',
+    caption: 'A calm start to the day',
   },
   {
     src: '/images/school/learning.jpeg',
@@ -64,7 +59,7 @@ const pillars = [
 
 <BaseLayout
   title="Arkley Schools — A thoughtful beginning for a confident future"
-  description="Arkley Schools is a warm, intentional early-years school offering Montessori-inspired, screen-free learning in safe, nurturing spaces. Book a visit today."
+  description="Arkley Schools is a warm early-years school where children learn through play, conversation, creativity, and hands-on discovery. Book a visit."
 >
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-heading">
@@ -72,12 +67,12 @@ const pillars = [
       <div class="hero__card">
         <p class="chip chip--clay hero__kicker">Slow down. Grow strong.</p>
         <h1 id="hero-heading" class="display">
-          Childhood, at its own gentle pace.
+          A thoughtful beginning for a confident future.
         </h1>
         <p class="lead">
-          A calm, nature-rooted school where children learn through curiosity,
-          creativity, and meaningful connection — free of screens, full of real
-          things.
+          A warm early-years school where children learn through play,
+          conversation, creativity, and hands-on discovery — while families stay
+          close to their child's day.
         </p>
         <div class="hero__actions">
           <a href="/contact/" class="btn btn--primary">Book a Visit</a>
@@ -128,19 +123,19 @@ const pillars = [
     <div class="container purpose__grid">
       <div class="reveal">
         <p class="eyebrow">Why Arkley</p>
-        <h2 id="purpose-heading" class="title-lg">Growing with purpose.</h2>
+        <h2 id="purpose-heading" class="title-lg">A strong start begins with being known.</h2>
         <p class="purpose__body">
-          Arkley Schools nurtures the whole child — intellectually, emotionally,
-          and socially — laying the foundation for a lifetime of learning and
-          leadership.
+          Arkley gives children the time, attention, and encouragement to become
+          confident learners. We care about the whole child — how they think,
+          feel, communicate, and take their next step.
         </p>
         <p class="purpose__body">
-          Our days are unhurried and screen-free. Children work with real
-          materials, play in safe and supervised spaces, and are known deeply by
-          the adults who guide them. It is a childhood built with intention.
+          Our days are unhurried and hands-on. Children work with real materials,
+          play in safe, supervised spaces, and are known by the adults who guide
+          them. It is a childhood built with intention.
         </p>
         <ul class="purpose__chips" aria-label="How our days are shaped">
-          <li class="chip">Screen-free days</li>
+          <li class="chip">Hands-on learning</li>
           <li class="chip">Small groups</li>
           <li class="chip chip--clay">Daily time outdoors</li>
         </ul>
@@ -161,11 +156,11 @@ const pillars = [
       <div class="section-head section-head--center">
         <p class="eyebrow">Our Approach</p>
         <h2 id="pillars-heading" class="title-lg">
-          Confident, curious, capable children.
+          A calm place to grow capable.
         </h2>
         <p class="lead">
-          Everything at Arkley — the rooms, the rhythm, the materials — is
-          designed around how young children genuinely learn.
+          We create the conditions for children to concentrate, make choices,
+          ask questions, and try again — with a caring educator close by.
         </p>
       </div>
       <div class="pillars">
@@ -210,12 +205,11 @@ const pillars = [
       </div>
       <div class="reveal">
         <p class="eyebrow">Life at Arkley</p>
-        <h2 id="life-heading" class="title-lg">Days worth remembering.</h2>
+        <h2 id="life-heading" class="title-lg">See how an Arkley day unfolds.</h2>
         <p class="purpose__body">
-          Morning circles and storytelling. Paint, clay, music, and movement.
-          Outdoor play in safe, supervised gardens. Practical work that lets
-          small hands do real things. Every day at Arkley is full — never
-          rushed.
+          From arrival and morning circle to creative work, outdoor play, stories,
+          and rest, the day has a reassuring rhythm. Children have time to become
+          absorbed in what they are doing.
         </p>
         <a href="/life-at-arkley/" class="purpose__link">See a day at Arkley</a>
       </div>
@@ -227,11 +221,11 @@ const pillars = [
     <div class="container partnership">
       <div class="section-head section-head--center">
         <p class="eyebrow">In Partnership With Parents</p>
-        <h2 id="parents-heading" class="title-lg">You will always know how your child is growing.</h2>
+        <h2 id="parents-heading" class="title-lg">A school partnership you can feel.</h2>
         <p class="lead">
-          We keep communication open and personal — regular updates from your
-          child's educators, and easy appointments whenever you would like to
-          talk. You are welcome here, always.
+          Your child's educators are partners in the journey. We share meaningful
+          updates, make time for questions, and welcome conversations whenever
+          you would like to talk.
         </p>
       </div>
     </div>
@@ -242,10 +236,10 @@ const pillars = [
     <div class="container">
       <div class="cta-panel reveal">
         <div class="cta-panel__glow" aria-hidden="true"></div>
-        <h2 id="cta-heading" class="title-md">Come and see a morning at Arkley.</h2>
+        <h2 id="cta-heading" class="title-md">Come and see Arkley in person.</h2>
         <p class="cta-panel__text">
-          A short visit tells you more than any website can. We would love to
-          show your family around.
+          Walk through the classrooms, see the daily rhythm, and ask the questions
+          that matter to your family. We would love to welcome you.
         </p>
         <a href="/contact/" class="btn btn--ivory">Book a Visit</a>
       </div>
