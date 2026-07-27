@@ -51,12 +51,10 @@ previous school website. They are **not hotlinked**: `scripts/fetch-photos.mjs`
 same-origin. `src/components/SchoolPhoto.astro` renders them in fixed-ratio frames
 (no layout shift, `object-fit: cover`, lazy-loaded except the hero).
 
-**Lead carousel asset (action needed):** the first homepage carousel slide expects a
-committed file at `public/images/school/child-reading.jpg`: a child (approx. 4–6)
-naturally absorbed in a picture book in a warm, daylight classroom; realistic
-photographic style, no text/branding/identifiable real child, optimized for web
-(≤ 250 KB, ~1400px wide). The slide renders automatically once the file exists
-(`.gitignore` already allows committing it); until then it is skipped at build time.
+**Homepage photography:** the homepage carousel uses four committed,
+web-optimized photographs in `public/images/school/`: a child learning with a
+teacher, children painting, story time, and music. The child-learning image leads
+the carousel. These images contain no text, logos, or former-school branding.
 
 **Before the old site is decommissioned:** commit the six image files into
 `public/images/school/` (remove that path from `.gitignore`). Files already present

@@ -4,8 +4,11 @@ dist/
 # Fetched at build time by scripts/fetch-photos.mjs; commit real files here
 # to pin them permanently (see README → "Photography").
 public/images/school/
-# The lead carousel asset is a committed file, not a build-time download.
-!public/images/school/child-reading.jpg
+# Homepage photography is committed, not downloaded at build time.
+!public/images/school/home-child-learning.jpg
+!public/images/school/home-painting.jpg
+!public/images/school/home-story-time.jpg
+!public/images/school/home-music.jpg
 .astro/
 npm-debug.log*
 .DS_Store
