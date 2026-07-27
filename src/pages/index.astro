@@ -283,26 +283,26 @@ const pillars = [
 
 <style>
   .hero {
-    padding-block: clamp(2rem, 5vw, 4rem);
+    padding-block: clamp(1.25rem, 3vw, 2.75rem);
     overflow: hidden;
   }
 
   .hero__grid {
     display: grid;
-    grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
-    gap: clamp(1.75rem, 4vw, 3.5rem);
-    align-items: stretch;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
   }
 
   .hero__card {
-    background: var(--surface);
-    border-radius: var(--radius-lg);
-    padding: clamp(2rem, 4.5vw, 3.75rem);
+    background: transparent;
+    border-left: 1px solid var(--gold-soft);
+    border-radius: 0;
+    padding: clamp(1rem, 2vw, 1.75rem) 0 clamp(1rem, 2vw, 1.75rem) clamp(1.5rem, 3.5vw, 3rem);
     display: grid;
-    gap: 1.6rem;
+    gap: 1.35rem;
     align-content: center;
     justify-items: start;
-    box-shadow: var(--shadow-card);
   }
 
   .hero__kicker {
@@ -321,7 +321,8 @@ const pillars = [
 
   .hero__media {
     position: relative;
-    display: grid;
+    display: block;
+    min-width: 0;
   }
 
   .photo-carousel {
@@ -332,7 +333,7 @@ const pillars = [
     display: flex;
     gap: 1rem;
     overflow-x: auto;
-    padding: 0.25rem 0.25rem 0.9rem;
+    padding: 0 0 0.8rem;
     scroll-snap-type: x mandatory;
     overscroll-behavior-inline: contain;
     scrollbar-color: var(--sage) transparent;
@@ -347,7 +348,7 @@ const pillars = [
   }
 
   .photo-carousel__slide {
-    flex: 0 0 min(88%, 31rem);
+    flex: 0 0 min(94%, 37rem);
     scroll-snap-align: start;
     margin: 0;
   }
@@ -375,7 +376,7 @@ const pillars = [
   .photo-carousel__dots {
     display: flex;
     gap: 0.35rem;
-    margin-top: 0.8rem;
+    margin-top: 0.65rem;
   }
 
   .photo-carousel__dot {
@@ -390,18 +391,6 @@ const pillars = [
   .photo-carousel__dot--active {
     width: 1.4rem;
     background: var(--clay);
-  }
-
-  .hero__media::before {
-    content: '';
-    position: absolute;
-    left: -3rem;
-    top: -3rem;
-    width: 11rem;
-    height: 11rem;
-    border-radius: 50%;
-    background: var(--sage-soft);
-    z-index: -1;
   }
 
   .hero__badge,
