@@ -21,7 +21,6 @@ const PHOTOS = [
   { file: 'learning.jpeg', url: 'https://thepaatashala.com/img/programs/1765547509_693c1df550a6a.jpeg' },
   { file: 'creative.jpg', url: 'https://thepaatashala.com/img/programs/1765547959_693c1fb7e9d1f.jpg' },
   { file: 'library.jpeg', url: 'https://thepaatashala.com/img/programs/1765547744_693c1ee0c1b7f.jpeg' },
-  { file: 'campus.jpg', url: 'https://thepaatashala.com/img/about-1.jpg' },
 ];
 
 async function exists(filePath) {

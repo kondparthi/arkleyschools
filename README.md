@@ -56,7 +56,7 @@ web-optimized photographs in `public/images/school/`: a child learning with a
 teacher, children painting, story time, and music. The child-learning image leads
 the carousel. These images contain no text, logos, or former-school branding.
 
-**Before the old site is decommissioned:** commit the six image files into
+**Before the old site is decommissioned:** commit the five fetched image files into
 `public/images/school/` (remove that path from `.gitignore`). Files already present
 are never re-downloaded, and once committed the build no longer depends on
 thepaatashala.com being online. If a build runs while a photo is unreachable and not
