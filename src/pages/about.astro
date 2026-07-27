@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import BrandArt from '../components/BrandArt.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
 
 const horizons = [
@@ -25,41 +24,42 @@ const horizons = [
 
 <BaseLayout
   title="About Arkley — Arkley Schools"
-  description="Arkley Schools is a warm early-years community with a clear long-term vision: give children a thoughtful beginning and grow into the years ahead."
+  description="Arkley Schools carries forward the warmth of The Paatashala under a new name and a long-term vision — from the early years into primary school and beyond."
 >
   <PageHero
     eyebrow="About Arkley"
-    title="A school with a clear beginning — and a bigger vision."
-    lead="Arkley Schools is built around a simple promise: give children a warm, thoughtful beginning and create the confidence to carry them forward."
+    title="A new name for a place families already trust."
+    lead="Arkley Schools is the next chapter of The Paatashala — the same nurturing community, carried forward with a renewed identity and a bigger ambition for what a school can be."
   />
 
   <section class="section" aria-labelledby="story-heading">
     <div class="container story">
       <div class="reveal">
         <p class="eyebrow">Our Story</p>
-        <h2 id="story-heading" class="title-lg">Built from care. Shaped for the future.</h2>
+        <h2 id="story-heading" class="title-lg">From The Paatashala to Arkley.</h2>
         <p class="story__body">
-          Arkley Schools begins with the things children need most: joyful
-          discovery, safe and supervised play, creative expression, and adults
-          who pay close attention. That care is the foundation everything here
-          is built on.
+          The Paatashala earned the trust of its families by doing the
+          fundamentals with love: joyful discovery, safe and supervised play,
+          creative activities every day, and genuine care for each child. That
+          spirit is the foundation everything at Arkley is built on.
         </p>
         <p class="story__body">
-          Our vision reaches beyond the early years. We are building a school
-          that can grow with its children while keeping the same calm, personal
-          character — a place where childhood is respected and the future is
-          prepared for thoughtfully.
+          As our vision grew — toward a school that could accompany children
+          well beyond their earliest years — we chose a name to grow into.
+          Arkley Schools reflects that intention: a calm, confident place where
+          childhood is respected and the future is prepared for thoughtfully.
         </p>
         <p class="story__body">
-          What matters stays constant: warmth, care, high expectations, and the
-          belief that children flourish when they are known, trusted, and given
-          meaningful things to do.
+          For our families, the things that matter do not change: the same
+          warmth, the same standards of safety and care, and the same belief
+          that children flourish when they are known, trusted, and given real
+          things to do.
         </p>
       </div>
       <div class="reveal story__media">
         <SchoolPhoto
           src="/images/school/campus.jpg"
-          alt="A view of the Arkley Schools campus"
+          alt="The Arkley Schools campus, familiar to our families"
         />
       </div>
     </div>
@@ -74,7 +74,7 @@ const horizons = [
       <ol class="horizons">
         {
           horizons.map((horizon) => (
-            <li class="card horizon reveal">
+            <li class="horizon reveal">
               <p class="horizon__stage">{horizon.stage}</p>
               <h3 class="horizon__title">{horizon.title}</h3>
               <p class="horizon__body">{horizon.body}</p>
@@ -88,9 +88,9 @@ const horizons = [
   <section class="section" aria-labelledby="values-heading">
     <div class="container values">
       <div class="reveal values__media">
-        <BrandArt
-          motif="path"
-          label="Illustration of a winding path through trees toward the sun"
+        <SchoolPhoto
+          src="/images/school/play.jpg"
+          alt="Children during safe, supervised play at Arkley Schools"
         />
       </div>
       <div class="reveal">
@@ -107,9 +107,9 @@ const horizons = [
     </div>
   </section>
 
-  <section class="section cta-strip" aria-labelledby="about-cta">
+  <section class="section section--tight" aria-labelledby="about-cta">
     <div class="container cta-strip__inner">
-      <h2 id="about-cta" class="title-md">Come meet the people and place behind Arkley.</h2>
+      <h2 id="about-cta" class="title-md">Meet the people behind the name.</h2>
       <a href="/contact/" class="btn btn--primary">Book a Visit</a>
     </div>
   </section>
@@ -120,7 +120,7 @@ const horizons = [
   .values {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 6vw, 5.5rem);
+    gap: clamp(2rem, 4.5vw, 4rem);
     align-items: center;
   }
 
@@ -130,12 +130,12 @@ const horizons = [
 
   .story .eyebrow,
   .values .eyebrow {
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
   }
 
   .story h2,
   .values h2 {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.1rem;
   }
 
   .story__body {
@@ -144,7 +144,7 @@ const horizons = [
   }
 
   .story__body + .story__body {
-    margin-top: 1rem;
+    margin-top: 0.9rem;
   }
 
   .horizons {
@@ -153,7 +153,12 @@ const horizons = [
     margin: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.25rem, 2.5vw, 2rem);
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+  }
+
+  .horizon {
+    border-top: 1px solid var(--line);
+    padding-top: 1.15rem;
   }
 
   .horizon__stage {
@@ -162,12 +167,12 @@ const horizons = [
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--gold);
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.7rem;
   }
 
   .horizon__title {
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
+    font-size: 1.45rem;
+    margin-bottom: 0.6rem;
   }
 
   .horizon__body {
@@ -180,7 +185,7 @@ const horizons = [
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 0.9rem;
+    gap: 0.8rem;
     color: var(--ink-muted);
   }
 
@@ -193,11 +198,15 @@ const horizons = [
   .values__list li::before {
     content: '';
     flex-shrink: 0;
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.45rem;
+    height: 0.45rem;
     border-radius: 50%;
     background: var(--gold-soft);
     transform: translateY(-0.1rem);
+  }
+
+  .section--tight {
+    padding-top: 0;
   }
 
   .cta-strip__inner {
@@ -205,25 +214,20 @@ const horizons = [
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: clamp(1.75rem, 4vw, 3rem);
-    background: var(--surface);
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
   }
 
   @media (max-width: 56rem) {
     .story,
-    .values {
+    .values,
+    .horizons {
       grid-template-columns: 1fr;
     }
 
     .values__media {
       order: 1;
-    }
-
-    .horizons {
-      grid-template-columns: 1fr;
     }
   }
 </style>

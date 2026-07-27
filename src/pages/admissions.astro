@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import SchoolPhoto from '../components/SchoolPhoto.astro';
 
 const steps = [
   {
@@ -45,7 +46,6 @@ const expectations = [
   'Clear answers about our approach, fees, and daily care',
   'A gradual settling-in plan shaped around your child',
   'Regular updates and easy appointments once you join',
-  'A thoughtful settling-in plan shaped around your child',
 ];
 ---
 
@@ -68,10 +68,14 @@ const expectations = [
       <ol class="steps">
         {
           steps.map((step, index) => (
-            <li class="steps__item card reveal">
-              <span class="steps__number" aria-hidden="true">{index + 1}</span>
-              <h3 class="steps__title">{step.title}</h3>
-              <p class="steps__body">{step.body}</p>
+            <li class="steps__item reveal">
+              <span class="steps__number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="steps__title">{step.title}</h3>
+                <p class="steps__body">{step.body}</p>
+              </div>
             </li>
           ))
         }
@@ -93,7 +97,7 @@ const expectations = [
       <div class="programs">
         {
           programs.map((program) => (
-            <article class="card program reveal">
+            <article class="program reveal">
               <div class="program__head">
                 <h3 class="program__name">{program.name}</h3>
                 <p class="program__ages">{program.ages}</p>
@@ -115,17 +119,28 @@ const expectations = [
           {expectations.map((item) => <li>{item}</li>)}
         </ul>
       </div>
-      <aside class="card expect__cta reveal" aria-labelledby="expect-cta-heading">
-        <h3 id="expect-cta-heading" class="expect__cta-title">Ready to take the next step?</h3>
-        <p>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/classroom.jpg"
+          alt="A calm, light-filled classroom at Arkley Schools"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="admissions-cta">
+    <div class="container cta-strip__inner">
+      <div>
+        <h2 id="admissions-cta" class="title-md">Ready to take the next step?</h2>
+        <p class="cta-strip__note">
           Book a visit or send us an enquiry — we usually respond within one
           working day.
         </p>
-        <div class="expect__cta-actions">
-          <a href="/contact/" class="btn btn--primary">Book a Visit</a>
-          <a href="/contact/" class="btn btn--outline">Send an Enquiry</a>
-        </div>
-      </aside>
+      </div>
+      <div class="cta-strip__actions">
+        <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+        <a href="/contact/" class="btn btn--outline">Send an Enquiry</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -135,40 +150,53 @@ const expectations = [
     list-style: none;
     padding: 0;
     margin: 0;
+    max-width: 54rem;
+  }
+
+  .steps__item {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.25rem, 2.5vw, 2rem);
-    counter-reset: step;
+    grid-template-columns: 4rem 1fr;
+    gap: 1.25rem;
+    padding-block: clamp(1.4rem, 2.5vw, 1.9rem);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .steps__item:first-child {
+    padding-top: 0;
+  }
+
+  .steps__item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
   }
 
   .steps__number {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    border-radius: 50%;
-    border: 1px solid var(--gold-soft);
-    color: var(--gold);
     font-family: var(--font-serif);
-    font-size: 1.35rem;
-    margin-bottom: 1.1rem;
+    font-size: 1.6rem;
+    color: var(--gold);
+    line-height: 1.3;
   }
 
   .steps__title {
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
+    font-size: 1.45rem;
+    margin-bottom: 0.5rem;
   }
 
   .steps__body {
     color: var(--ink-muted);
     font-size: 1rem;
+    max-width: 40rem;
   }
 
   .programs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.25rem, 2.5vw, 2rem);
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+  }
+
+  .program {
+    border-top: 1px solid var(--line);
+    padding-top: 1.15rem;
   }
 
   .program__head {
@@ -176,18 +204,16 @@ const expectations = [
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    padding-bottom: 0.9rem;
-    margin-bottom: 0.9rem;
-    border-bottom: 1px solid var(--line-soft);
+    gap: 0.35rem 1.5rem;
+    margin-bottom: 0.6rem;
   }
 
   .program__name {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
   }
 
   .program__ages {
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -201,17 +227,17 @@ const expectations = [
 
   .expect {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 6vw, 5rem);
-    align-items: start;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
   }
 
   .expect .eyebrow {
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
   }
 
   .expect h2 {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
   }
 
   .expect__list {
@@ -219,7 +245,7 @@ const expectations = [
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 0.9rem;
+    gap: 0.8rem;
     color: var(--ink-muted);
     max-width: 34rem;
   }
@@ -233,37 +259,48 @@ const expectations = [
   .expect__list li::before {
     content: '';
     flex-shrink: 0;
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.45rem;
+    height: 0.45rem;
     border-radius: 50%;
     background: var(--gold-soft);
     transform: translateY(-0.1rem);
   }
 
-  .expect__cta-title {
-    font-size: 1.6rem;
-    margin-bottom: 0.75rem;
+  .section--tight {
+    padding-top: 0;
   }
 
-  .expect__cta p {
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .cta-strip__note {
     color: var(--ink-muted);
-    margin-bottom: 1.5rem;
+    margin-top: 0.5rem;
+    max-width: 30rem;
   }
 
-  .expect__cta-actions {
+  .cta-strip__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.9rem;
   }
 
   @media (max-width: 56rem) {
-    .steps,
-    .programs {
+    .programs,
+    .expect {
       grid-template-columns: 1fr;
     }
 
-    .expect {
-      grid-template-columns: 1fr;
+    .steps__item {
+      grid-template-columns: 2.75rem 1fr;
+      gap: 0.9rem;
     }
   }
 </style>
