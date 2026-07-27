@@ -1,14 +1,7 @@
 ---
-import { existsSync } from 'node:fs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandArt from '../components/BrandArt.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
-
-// The lead carousel image (a child reading in the classroom) is a new asset
-// that must be added at public/images/school/child-reading.jpg; see
-// README → "Photography". Until the file exists, the slide is skipped so the
-// build never ships a broken image.
-const hasChildReading = existsSync('public/images/school/child-reading.jpg');
 
 const trustSignals = [
   { label: 'Montessori-inspired learning', tone: 'sage' },
@@ -18,39 +11,25 @@ const trustSignals = [
 
 
 const classroomPhotos = [
-  ...(hasChildReading
-    ? [
-        {
-          src: '/images/school/child-reading.jpg',
-          alt: 'Child exploring a book during classroom learning',
-          caption: 'Lost in a good book',
-        },
-      ]
-    : []),
   {
-    src: '/images/school/classroom.jpg',
-    alt: 'Children settling into a calm classroom at Arkley Schools',
-    caption: 'A calm start to the day',
+    src: '/images/school/home-child-learning.jpg',
+    alt: 'A child exploring learning materials with a teacher',
+    caption: 'Learning at their own pace',
   },
   {
-    src: '/images/school/learning.jpeg',
-    alt: 'Children exploring hands-on learning materials',
-    caption: 'Hands-on discovery',
+    src: '/images/school/home-painting.jpg',
+    alt: 'Children painting with a teacher in the classroom',
+    caption: 'Learning through making',
   },
   {
-    src: '/images/school/creative.jpg',
-    alt: 'Children creating artwork at Arkley Schools',
-    caption: 'Creative expression',
+    src: '/images/school/home-story-time.jpg',
+    alt: 'Children listening to a story together in the classroom',
+    caption: 'Stories shared together',
   },
   {
-    src: '/images/school/play.jpg',
-    alt: 'Children enjoying supervised play at Arkley Schools',
-    caption: 'Play and movement',
-  },
-  {
-    src: '/images/school/library.jpeg',
-    alt: 'Children listening during story time',
-    caption: 'Stories and wonder',
+    src: '/images/school/home-music.jpg',
+    alt: 'Children exploring music together in the classroom',
+    caption: 'Music, movement, and joy',
   },
 ] as const;
 
@@ -211,8 +190,8 @@ const pillars = [
     <div class="container life__grid">
       <div class="reveal life__media">
         <SchoolPhoto
-          src="/images/school/classroom.jpg"
-          alt="A calm, light-filled classroom at Arkley Schools"
+          src="/images/school/home-story-time.jpg"
+          alt="Children listening to a story together in the classroom"
         />
         <div class="life__badge card">
           <p class="hero__badge-title">Every day</p>
