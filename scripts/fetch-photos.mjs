@@ -1,8 +1,8 @@
 /**
  * Build-time photo fetch.
  *
- * Downloads the school's photographs (currently hosted on the previous
- * thepaatashala.com site) into public/images/school/ so the deployed site
+ * Downloads the school's approved classroom photographs (currently hosted
+ * on the previous school site) into public/images/school/ so the deployed site
  * serves them same-origin instead of hotlinking. Runs automatically via the
  * npm `prebuild` hook; files already present on disk are kept as-is, so
  * committing real files into public/images/school/ permanently replaces the
@@ -16,7 +16,6 @@ import path from 'node:path';
 const OUT_DIR = new URL('../public/images/school/', import.meta.url).pathname;
 
 const PHOTOS = [
-  { file: 'hero.png', url: 'https://thepaatashala.com/img/carousel/1765550190_693c286e1f496.png' },
   { file: 'classroom.jpg', url: 'https://thepaatashala.com/img/carousel/1765543319_693c0d97e8810.jpg' },
   { file: 'play.jpg', url: 'https://thepaatashala.com/img/carousel/1765548085_693c203595705.jpg' },
   { file: 'learning.jpeg', url: 'https://thepaatashala.com/img/programs/1765547509_693c1df550a6a.jpeg' },
@@ -82,7 +81,7 @@ for (const photo of PHOTOS) {
 if (missing.length > 0) {
   console.error(
     `\n[photos] ${missing.length} photo(s) could not be fetched: ${missing.join(', ')}.\n` +
-      '[photos] Fix: commit the real image files to public/images/school/, or set ' +
+      '[photos] Fix: commit the approved image files to public/images/school/, or set ' +
       'SKIP_PHOTO_FETCH=1 to build without them (pages will show broken images).'
   );
   process.exit(1);

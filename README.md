@@ -1,6 +1,6 @@
 # Arkley Schools — Website
 
-The marketing website for **Arkley Schools** (formerly The Paatashala), built as a fast,
+The marketing website for **Arkley Schools**, built as a fast,
 fully static site with [Astro](https://astro.build).
 
 ## Brand
@@ -44,14 +44,14 @@ src/
 
 ## Photography
 
-The site uses the school's real photographs, currently still hosted on the previous
-thepaatashala.com website. They are **not hotlinked**: `scripts/fetch-photos.mjs`
+The site uses the school's approved school photographs, currently hosted on the
+previous school website. They are **not hotlinked**: `scripts/fetch-photos.mjs`
 (run automatically via the npm `prebuild` hook) downloads them into
 `public/images/school/` during the build, so the deployed site serves them
 same-origin. `src/components/SchoolPhoto.astro` renders them in fixed-ratio frames
 (no layout shift, `object-fit: cover`, lazy-loaded except the hero).
 
-**Before the old site is decommissioned:** commit the seven image files into
+**Before the old site is decommissioned:** commit the six image files into
 `public/images/school/` (remove that path from `.gitignore`). Files already present
 are never re-downloaded, and once committed the build no longer depends on
 thepaatashala.com being online. If a build runs while a photo is unreachable and not

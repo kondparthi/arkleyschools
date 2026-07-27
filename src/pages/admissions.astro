@@ -5,15 +5,15 @@ import PageHero from '../components/PageHero.astro';
 const steps = [
   {
     title: 'Book a visit',
-    body: 'Come and see a morning at Arkley. You will tour the classrooms and garden, meet our educators, and have every question answered — with your child warmly welcome to join.',
+    body: 'Walk through the classrooms and garden, meet our educators, and see how the day feels. Bring your child and take the time to ask every question.',
   },
   {
     title: 'Meet and talk',
-    body: 'After your visit, we sit down together to understand your child — their temperament, interests, and routines — and to make sure Arkley is the right fit for your family.',
+    body: 'Tell us about your child, their routines, and what matters to your family. We will explain the program, daily care, and next steps clearly.',
   },
   {
     title: 'Enrol and settle in',
-    body: 'Once you confirm a place, we plan a gentle, gradual settling-in period. Short first days, a familiar educator, and close contact with you until your child feels at home.',
+    body: 'Once you choose a place, we plan a gentle start around your child. Familiar faces, clear communication, and a settling-in rhythm help the first days feel secure.',
   },
 ];
 
@@ -41,22 +41,22 @@ const programs = [
 ];
 
 const expectations = [
-  'A personal tour, never a group sales pitch',
-  'Straight answers about our approach, fees, and daily care',
+  'A personal tour with time for your questions',
+  'Clear answers about our approach, fees, and daily care',
   'A gradual settling-in plan shaped around your child',
   'Regular updates and easy appointments once you join',
-  'A junk-food-free environment with safe, supervised premises',
+  'A thoughtful settling-in plan shaped around your child',
 ];
 ---
 
 <BaseLayout
   title="Admissions — Arkley Schools"
-  description="Admissions at Arkley Schools: a simple three-step process, programs from playgroup to senior kindergarten, and a gentle settling-in period for every child."
+  description="Explore admissions at Arkley Schools: a clear visit-and-enrolment process, early-years programs, and a thoughtful settling-in experience for every child."
 >
   <PageHero
     eyebrow="Admissions"
-    title="Joining Arkley is simple and personal."
-    lead="No queues, no pressure, no mystery. Three steps, guided by people who will know your child's name from the first visit."
+    title="Finding the right start should feel clear."
+    lead="Our admissions process is personal and straightforward: visit the school, talk with our team, and decide together whether Arkley is the right fit."
   />
 
   <section class="section" aria-labelledby="steps-heading">
@@ -85,8 +85,9 @@ const expectations = [
         <p class="eyebrow">Programs & Age Groups</p>
         <h2 id="programs-heading" class="title-lg">A place for every stage.</h2>
         <p class="lead">
-          Groups are kept small so each child is genuinely known. We will help
-          you find the right starting point during your visit.
+          We will help you understand the right starting point for your child,
+          including the daily rhythm, learning approach, and what to expect during
+          the first weeks.
         </p>
       </div>
       <div class="programs">
@@ -109,13 +110,13 @@ const expectations = [
     <div class="container expect">
       <div class="reveal">
         <p class="eyebrow">What Parents Can Expect</p>
-        <h2 id="expect-heading" class="title-lg">Honest, warm, and unhurried.</h2>
+        <h2 id="expect-heading" class="title-lg">What parents should leave knowing.</h2>
         <ul class="expect__list">
           {expectations.map((item) => <li>{item}</li>)}
         </ul>
       </div>
       <aside class="card expect__cta reveal" aria-labelledby="expect-cta-heading">
-        <h3 id="expect-cta-heading" class="expect__cta-title">Ready when you are.</h3>
+        <h3 id="expect-cta-heading" class="expect__cta-title">Ready to take the next step?</h3>
         <p>
           Book a visit or send us an enquiry — we usually respond within one
           working day.
