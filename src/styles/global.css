@@ -32,9 +32,9 @@
   /* Layout rhythm */
   --container: 76rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --section-y: clamp(4rem, 9vw, 7.5rem);
+  --section-y: clamp(3.75rem, 6vw, 5.75rem);
   --radius: 0.875rem;
-  --radius-lg: 1.75rem;
+  --radius-lg: 1.15rem;
 
   --shadow-card: 0 1px 2px rgba(47, 58, 41, 0.04), 0 16px 36px -18px rgba(47, 58, 41, 0.22);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
