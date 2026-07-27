@@ -32,7 +32,7 @@
   /* Layout rhythm */
   --container: 76rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --section-y: clamp(3.75rem, 6vw, 5.75rem);
+  --section-y: clamp(3.25rem, 5vw, 4.75rem);
   --radius: 0.875rem;
   --radius-lg: 1.15rem;
 
@@ -127,13 +127,6 @@ h4, h5, h6 {
   color: var(--gold);
 }
 
-.eyebrow::before {
-  content: '';
-  width: 2rem;
-  height: 1px;
-  background: var(--gold-soft);
-}
-
 .serif-italic {
   font-family: var(--font-serif);
   font-style: italic;
@@ -155,7 +148,6 @@ h4, h5, h6 {
 
 .section--soft {
   background: var(--ivory-soft);
-  border-block: 1px solid var(--line-soft);
 }
 
 .section--pine {
@@ -192,8 +184,8 @@ h4, h5, h6 {
 .section-head {
   max-width: 44rem;
   display: grid;
-  gap: 1.1rem;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  gap: 0.8rem;
+  margin-bottom: clamp(1.9rem, 3.4vw, 3rem);
 }
 
 .section-head--center {
@@ -203,10 +195,6 @@ h4, h5, h6 {
 
 .section-head--center .eyebrow {
   justify-content: center;
-}
-
-.section-head--center .eyebrow::before {
-  display: none;
 }
 
 /* --- Buttons -------------------------------------------------------------- */
@@ -270,7 +258,7 @@ h4, h5, h6 {
   background: var(--surface);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-lg);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
   box-shadow: var(--shadow-card);
 }
 
