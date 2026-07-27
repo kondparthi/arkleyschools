@@ -1,7 +1,14 @@
 ---
+import { existsSync } from 'node:fs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandArt from '../components/BrandArt.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
+
+// The lead carousel image (a child reading in the classroom) is a new asset
+// that must be added at public/images/school/child-reading.jpg — see
+// README → "Photography". Until the file exists, the slide is skipped so the
+// build never ships a broken image.
+const hasChildReading = existsSync('public/images/school/child-reading.jpg');
 
 const trustSignals = [
   { label: 'Montessori-inspired learning', tone: 'sage' },
@@ -11,6 +18,15 @@ const trustSignals = [
 
 
 const classroomPhotos = [
+  ...(hasChildReading
+    ? [
+        {
+          src: '/images/school/child-reading.jpg',
+          alt: 'Child exploring a book during classroom learning',
+          caption: 'Lost in a good book',
+        },
+      ]
+    : []),
   {
     src: '/images/school/classroom.jpg',
     alt: 'Children settling into a calm classroom at Arkley Schools',
