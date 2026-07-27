@@ -55,7 +55,7 @@ async function download(url, attempts = 3) {
 }
 
 if (process.env.SKIP_PHOTO_FETCH === '1') {
-  console.log('[photos] SKIP_PHOTO_FETCH=1 — skipping photo download.');
+  console.log('[photos] SKIP_PHOTO_FETCH=1, skipping photo download.');
   process.exit(0);
 }
 
@@ -65,7 +65,7 @@ const missing = [];
 for (const photo of PHOTOS) {
   const target = path.join(OUT_DIR, photo.file);
   if (await exists(target)) {
-    console.log(`[photos] ${photo.file} already present — keeping existing file.`);
+    console.log(`[photos] ${photo.file} already present; keeping existing file.`);
     continue;
   }
   try {
