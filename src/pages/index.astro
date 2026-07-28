@@ -54,7 +54,7 @@ const pillars = [
 
 <BaseLayout
   title="Arkley Schools - A thoughtful beginning for a confident future"
-  description="Arkley Schools is a warm early-years school where children learn through play, conversation, creativity, and hands-on discovery. Book a visit."
+  description="Arkley Schools is a warm school where children learn through play, creativity, and hands-on discovery. Our first school is in Madeenaguda, Hyderabad. Book a visit."
 >
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-heading">
@@ -65,7 +65,7 @@ const pillars = [
           A thoughtful beginning for a confident future.
         </h1>
         <p class="lead">
-          A warm early-years school where children learn through play,
+          A warm, welcoming school where children learn through play,
           conversation, creativity, and hands-on discovery, while families stay
           close to their child's day.
         </p>
@@ -73,6 +73,10 @@ const pillars = [
           <a href="/contact/" class="btn btn--primary">Book a Visit</a>
           <a href="/approach/" class="btn btn--outline">Explore Our Approach</a>
         </div>
+        <p class="hero__location">
+          Our first school is open in
+          <a href="/locations/madeenaguda/">Madeenaguda, Hyderabad</a>.
+        </p>
       </div>
       <div class="hero__media">
         <div class="photo-carousel" aria-label="Scenes from Arkley classrooms">
@@ -312,6 +316,24 @@ const pillars = [
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
+  }
+
+  .hero__location {
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+
+  .hero__location a {
+    color: var(--clay);
+    font-weight: 550;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--gold-soft);
+    padding-bottom: 0.1rem;
+  }
+
+  .hero__location a:hover {
+    color: var(--clay-deep);
+    border-bottom-color: var(--clay);
   }
 
   .hero__media {

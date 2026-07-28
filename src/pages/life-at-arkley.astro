@@ -32,34 +32,24 @@ const rhythms = [
 
 const gallery = [
   {
-    src: '/images/school/classroom.jpg',
-    alt: 'A calm, light-filled classroom at Arkley Schools',
-    caption: 'Calm, light-filled classrooms',
-  },
-  {
-    src: '/images/school/play.jpg',
-    alt: 'Children during safe, supervised play at Arkley Schools',
-    caption: 'Safe, supervised play every day',
-  },
-  {
-    src: '/images/school/learning.jpeg',
-    alt: 'Children working with hands-on learning materials',
-    caption: 'Hands-on materials, chosen with care',
-  },
-  {
-    src: '/images/school/creative.jpg',
-    alt: 'Creative activities in the Arkley studio',
-    caption: 'The studio, ready for small artists',
-  },
-  {
-    src: '/images/school/library.jpeg',
-    alt: 'The reading corner at Arkley Schools',
-    caption: 'Storytelling and read-aloud time',
-  },
-  {
     src: '/images/school/home-child-learning.jpg',
     alt: 'A child exploring learning materials with a teacher',
     caption: 'A place to learn, belong, and grow.',
+  },
+  {
+    src: '/images/school/home-painting.jpg',
+    alt: 'Children painting with a teacher in the classroom',
+    caption: 'Learning through making',
+  },
+  {
+    src: '/images/school/home-story-time.jpg',
+    alt: 'Children listening to a story together in the classroom',
+    caption: 'Stories shared together',
+  },
+  {
+    src: '/images/school/home-music.jpg',
+    alt: 'Children exploring music together in the classroom',
+    caption: 'Music, movement, and joy',
   },
 ] as const;
 ---
@@ -147,7 +137,7 @@ const gallery = [
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(1.5rem, 3vw, 2.5rem);
   }
 

@@ -5,8 +5,9 @@ fully static site with [Astro](https://astro.build).
 
 ## Brand
 
-- **Palette:** ivory (`#faf5ea`), deep navy (`#1c2b4a`), muted terracotta (`#b95d3b`),
-  refined gold (`#a3822f` / `#c2a860`). All tokens live in `src/styles/global.css`.
+- **Palette:** warm stone ivory (`#f2f1ea`), deep pine green (`#3d4a35`), sage
+  (`#a8b18c`), clay (`#b4632e`), straw gold (`#8f7a33` / `#b9a45e`). All tokens
+  live in `src/styles/global.css`.
 - **Typography:** Cormorant Garamond (editorial serif, headings) + Inter (sans, body/UI),
   self-hosted via Fontsource, with no external font requests.
 - **Logo:** the quiet-luxury shield-and-leaf crest, drawn as inline SVG in
@@ -36,37 +37,48 @@ src/
     index.astro               Home
     approach.astro            Our Approach
     life-at-arkley.astro      Life at Arkley (daily rhythm + gallery)
-    about.astro               About / Paatashala → Arkley story + vision
+    about.astro               About / Paatashala-to-Arkley story + vision
     admissions.astro          Admissions process, programs, expectations
     contact.astro             Contact / Book a Visit enquiry form
+    locations/
+      madeenaguda.astro       Madeenaguda, Hyderabad location page (copy this
+                              file to add future branches)
   styles/global.css           Design tokens + shared primitives
 ```
 
 ## Photography
 
-The site uses the school's approved school photographs, currently hosted on the
-previous school website. They are **not hotlinked**: `scripts/fetch-photos.mjs`
-(run automatically via the npm `prebuild` hook) downloads them into
-`public/images/school/` during the build, so the deployed site serves them
-same-origin. `src/components/SchoolPhoto.astro` renders them in fixed-ratio frames
-(no layout shift, `object-fit: cover`, lazy-loaded except the hero).
+All photography is committed in `public/images/school/` and served same-origin.
+The build has **no dependency on any external site**: the old build-time photo
+fetch from the previous school website was removed because that host now blocks
+the downloads, which broke production builds.
 
-**Homepage photography:** the homepage carousel uses four committed,
-web-optimized photographs in `public/images/school/`: a child learning with a
-teacher, children painting, story time, and music. The child-learning image leads
-the carousel. These images contain no text, logos, or former-school branding.
-
-**Before the old site is decommissioned:** commit the five fetched image files into
-`public/images/school/` (remove that path from `.gitignore`). Files already present
-are never re-downloaded, and once committed the build no longer depends on
-thepaatashala.com being online. If a build runs while a photo is unreachable and not
-committed, it fails with a clear error rather than shipping broken images
-(`SKIP_PHOTO_FETCH=1` overrides). Also proofread the `alt` texts in the pages;
-they were written from photo context, not from viewing every image.
+The four approved photographs (a child learning with a teacher, children
+painting, story time, and music) are reused across the site: the homepage
+carousel (child-learning image first), the Life at Arkley gallery, and the
+imagery on About, Our Approach, Admissions, and the Madeenaguda location page.
+They contain no text, logos, or former-school branding.
+`src/components/SchoolPhoto.astro` renders them in fixed-ratio frames (no
+layout shift, `object-fit: cover`, lazy-loaded except the hero). To add new
+photography, commit approved files to `public/images/school/` and reference
+them from the pages.
 
 Remaining editorial SVG artwork (`src/components/BrandArt.astro`) is used only where
-illustration is intentional (the home "Growing with purpose" spot and the About
-journey spot).
+illustration is intentional (the home "Growing with purpose" spot).
+
+## SEO and structured data
+
+- Sitewide `EducationalOrganization` JSON-LD, Open Graph, and Twitter card tags
+  live in `src/layouts/BaseLayout.astro`.
+- The Madeenaguda location page (`/locations/madeenaguda/`) carries `School`
+  JSON-LD with the verified postal address. **Phone, email, hours, and geo
+  coordinates are intentionally absent** until the school confirms them; add
+  them to both the page and its schema when available.
+- The sitemap (`@astrojs/sitemap`) picks up new pages automatically, including
+  location pages.
+- Outside the codebase: a Google Business Profile for the Madeenaguda school
+  has not been created yet. Creating and verifying it (with the exact same
+  name and address as the site) is the highest-impact remaining local SEO task.
 
 ## Enquiry form (action needed before launch)
 

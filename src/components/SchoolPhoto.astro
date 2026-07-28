@@ -1,9 +1,9 @@
 ---
 /**
- * School photography frame. Images live in /images/school/ (fetched at build
- * time by scripts/fetch-photos.mjs, or committed directly). A fixed aspect
- * ratio with object-fit: cover keeps layouts stable regardless of the source
- * photo's dimensions, and avoids layout shift while loading.
+ * School photography frame. Images are committed in /public/images/school/
+ * and served same-origin. A fixed aspect ratio with object-fit: cover keeps
+ * layouts stable regardless of the source photo's dimensions, and avoids
+ * layout shift while loading.
  */
 interface Props {
   src: string;

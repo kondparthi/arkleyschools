@@ -27,6 +27,10 @@ import PageHero from '../components/PageHero.astro';
           <li>Bring your child if you would like</li>
           <li>Questions are always welcome</li>
         </ul>
+        <p class="contact__location">
+          We are in <a href="/locations/madeenaguda/">Madeenaguda, Hyderabad</a>;
+          you will find the full address and directions on our location page.
+        </p>
       </div>
 
       <!--
@@ -219,6 +223,13 @@ import PageHero from '../components/PageHero.astro';
     border-radius: 50%;
     background: var(--gold-soft);
     transform: translateY(-0.1rem);
+  }
+
+  .contact__location {
+    color: var(--ink-muted);
+    margin-top: 1.5rem;
+    max-width: 26rem;
+    font-size: 0.9375rem;
   }
 
   .contact__form {

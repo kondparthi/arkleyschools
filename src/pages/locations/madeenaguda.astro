@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SchoolPhoto from '../../components/SchoolPhoto.astro';
+
+/**
+ * Location page template. To add a future branch, copy this file to
+ * /locations/<branch-name>.astro and update the address, copy, and schema.
+ * Only verified details belong here: no phone, email, hours, or fees until
+ * the school confirms them.
+ */
+
+const addressLines = [
+  'Plot No. 187, Survey # 23, Vishali Nagar',
+  'Manjeera Pipeline Rd, beside Vijetha Super Market, beside CARPOSERV, Lane',
+  'Madeenaguda, Hyderabad, Telangana 500043, India',
+];
+
+const schoolSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'School',
+  name: 'Arkley Schools, Madeenaguda',
+  url: new URL('/locations/madeenaguda/', Astro.site).toString(),
+  image: new URL('/images/school/home-child-learning.jpg', Astro.site).toString(),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress:
+      'Plot No. 187, Survey # 23, Vishali Nagar, Manjeera Pipeline Rd, beside Vijetha Super Market, Madeenaguda',
+    addressLocality: 'Hyderabad',
+    addressRegion: 'Telangana',
+    postalCode: '500043',
+    addressCountry: 'IN',
+  },
+  areaServed: ['Madeenaguda', 'Miyapur', 'Chandanagar', 'Hafeezpet', 'Serilingampally'],
+  parentOrganization: {
+    '@type': 'EducationalOrganization',
+    name: 'Arkley Schools',
+    url: Astro.site?.toString(),
+  },
+};
+---
+
+<BaseLayout
+  title="Madeenaguda, Hyderabad - Arkley Schools"
+  description="Visit Arkley Schools in Madeenaguda, Hyderabad, close to Miyapur, Chandanagar, Hafeezpet, and the wider Serilingampally area. Classes through Grade 3. Book a visit."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schoolSchema)} slot="head" />
+
+  <PageHero
+    eyebrow="Our Locations"
+    title="Our school in Madeenaguda, Hyderabad."
+    lead="Arkley Schools begins in Madeenaguda, with classes currently available from the early years through Grade 3. The best way to get to know us is in person: come and walk through the classrooms with your child."
+  />
+
+  <section class="section" aria-labelledby="address-heading">
+    <div class="container location">
+      <div class="reveal">
+        <p class="eyebrow">Find Us</p>
+        <h2 id="address-heading" class="title-lg">Where we are.</h2>
+        <address class="location__address">
+          <strong>Arkley Schools, Madeenaguda</strong>
+          {addressLines.map((line) => <span>{line}</span>)}
+        </address>
+        <p class="location__note">
+          You will find us on Manjeera Pipeline Road, beside Vijetha Super
+          Market. Visits are by appointment, so we can give your family our
+          full attention.
+        </p>
+        <div class="location__actions">
+          <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+          <a href="/admissions/" class="btn btn--outline">Explore Admissions</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/home-story-time.jpg"
+          alt="Children listening to a story together in an Arkley classroom"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="nearby-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Getting Here</p>
+        <h2 id="nearby-heading" class="title-lg">Close to the neighbourhoods of west Hyderabad.</h2>
+      </div>
+      <p class="location__body reveal">
+        Madeenaguda sits in the Serilingampally area of Hyderabad, close to
+        Miyapur, Chandanagar, and Hafeezpet. If you live or work in this part
+        of the city, the school is an easy stop on a daily routine, and we are
+        happy to help with directions when you book your visit.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="learning-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Learning at Arkley</p>
+        <h2 id="learning-heading" class="title-lg">From first steps to Grade 3.</h2>
+      </div>
+      <p class="location__body reveal">
+        Our Madeenaguda school currently welcomes children from the early
+        years through Grade 3. Days are warm, hands-on, and unhurried; you can
+        read about how learning feels on <a href="/approach/">Our Approach</a>
+        and see the daily rhythm on <a href="/life-at-arkley/">Life at Arkley</a>.
+        For programs and the enrolment process, start with
+        <a href="/admissions/">Admissions</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="location-cta">
+    <div class="container cta-strip__inner">
+      <div>
+        <h2 id="location-cta" class="title-md">Come and see the school in person.</h2>
+        <p class="cta-strip__note">
+          Tell us a little about your child and when you would like to come.
+        </p>
+      </div>
+      <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .location {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+  }
+
+  .location .eyebrow {
+    margin-bottom: 0.9rem;
+  }
+
+  .location h2 {
+    margin-bottom: 1.1rem;
+  }
+
+  .location__address {
+    font-style: normal;
+    display: grid;
+    gap: 0.15rem;
+    color: var(--ink-muted);
+    max-width: 32rem;
+  }
+
+  .location__address strong {
+    color: var(--pine);
+    margin-bottom: 0.25rem;
+  }
+
+  .location__note {
+    color: var(--ink-muted);
+    margin-top: 1rem;
+    max-width: 34rem;
+  }
+
+  .location__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+  }
+
+  .location__body {
+    color: var(--ink-muted);
+    max-width: 44rem;
+  }
+
+  .section--tight {
+    padding-top: 0;
+  }
+
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .cta-strip__note {
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+    max-width: 30rem;
+  }
+
+  @media (max-width: 56rem) {
+    .location {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
