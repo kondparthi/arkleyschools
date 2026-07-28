@@ -124,8 +124,27 @@ Operational notes:
 
 ## Deployment
 
-No hosting configuration existed in this repository. The site is fully static
-(`npm run build` → `dist/`), so it deploys to Netlify, Vercel, Cloudflare Pages, or
-GitHub Pages without adapters. Before launch, update `site` in `astro.config.mjs`
-(and `public/robots.txt`) to the final production domain; it drives canonical URLs,
-Open Graph tags, and the sitemap.
+The site is fully static (`npm run build` → `dist/`) and deploys on Vercel.
+`site` in `astro.config.mjs` (and the sitemap URL in `public/robots.txt`) drives
+canonical URLs, Open Graph tags, structured data URLs, and the sitemap.
+
+### Canonical domain (required Vercel settings)
+
+The official canonical domain is **`https://arkleyschools.com`** (non-www).
+Everything the repository emits (canonicals, sitemap, robots.txt, Open Graph,
+JSON-LD) already uses the non-www host, and `vercel.json` permanently redirects
+any request arriving on `www.arkleyschools.com` to the non-www domain.
+
+The Vercel project's domain settings must match, otherwise Vercel redirects at
+the edge before this repository's rules run. In the Vercel dashboard, under
+Project → Settings → Domains:
+
+1. Add both `arkleyschools.com` and `www.arkleyschools.com`.
+2. Set `arkleyschools.com` as the **primary** domain (no redirect on it).
+3. Set `www.arkleyschools.com` to **Redirect to** `arkleyschools.com`
+   with a 308/301 permanent redirect.
+
+If `arkleyschools.com` currently redirects to `www.arkleyschools.com`, the
+primary/redirect assignment above is reversed in the dashboard and must be
+swapped. Google Search Console cannot fetch the sitemap reliably while the
+sitemap's host redirects away from itself.
