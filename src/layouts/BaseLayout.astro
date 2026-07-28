@@ -34,6 +34,13 @@ const organizationSchema = {
     addressCountry: 'IN',
   },
 };
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Arkley Schools',
+  url: Astro.site?.toString(),
+};
 ---
 
 <!doctype html>
@@ -59,6 +66,7 @@ const organizationSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     <slot name="head" />
     <script is:inline>
       document.documentElement.classList.add('js');

@@ -55,8 +55,8 @@ const gallery = [
 ---
 
 <BaseLayout
-  title="Life at Arkley - Arkley Schools"
-  description="See a day at Arkley Schools: calm arrivals, purposeful play, creative work, outdoor time, storytelling, and practical learning."
+  title="Life at Arkley - A Day at Arkley Schools"
+  description="See a day at Arkley Schools: calm arrivals, purposeful play, creative work, outdoor time, storytelling, and school activities from yoga and dance to abacus and chess."
 >
   <PageHero
     eyebrow="Life at Arkley"
@@ -80,6 +80,11 @@ const gallery = [
           ))
         }
       </div>
+      <p class="rhythms__note reveal">
+        Also part of life at Arkley: yoga, meditation, Zumba, dance, abacus,
+        chess, and tuitions.
+        <a href="/activities/">See our school activities</a>.
+      </p>
     </div>
   </section>
 
@@ -130,6 +135,12 @@ const gallery = [
   .rhythm p {
     color: var(--ink-muted);
     font-size: 1rem;
+  }
+
+  .rhythms__note {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    color: var(--ink-muted);
+    max-width: 44rem;
   }
 
   .gallery {

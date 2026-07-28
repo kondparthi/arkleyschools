@@ -33,10 +33,14 @@ src/
     Footer.astro              Navy footer with visit CTA
     PageHero.astro            Inner-page hero
     BrandArt.astro            Editorial SVG artwork (see "Photography" below)
+  data/school.ts              Verified facts shared across pages (grades,
+                              activities, campus address)
   pages/
     index.astro               Home
     approach.astro            Our Approach
     life-at-arkley.astro      Life at Arkley (daily rhythm + gallery)
+    activities.astro          School activities (yoga, meditation, Zumba,
+                              dance, abacus, chess, tuitions)
     about.astro               About / Paatashala-to-Arkley story + vision
     admissions.astro          Admissions process, programs, expectations
     contact.astro             Contact / Book a Visit enquiry form
@@ -68,8 +72,11 @@ illustration is intentional (the home "Growing with purpose" spot).
 
 ## SEO and structured data
 
-- Sitewide `EducationalOrganization` JSON-LD, Open Graph, and Twitter card tags
-  live in `src/layouts/BaseLayout.astro`.
+- Verified school facts (current grades, activities, campus address) live in
+  `src/data/school.ts`. Grade 2 is the highest grade currently offered; update
+  that file first when this changes.
+- Sitewide `EducationalOrganization` and `WebSite` JSON-LD, Open Graph, and
+  Twitter card tags live in `src/layouts/BaseLayout.astro`.
 - The Madeenaguda location page (`/locations/madeenaguda/`) carries `School`
   JSON-LD with the verified postal address. **Phone, email, hours, and geo
   coordinates are intentionally absent** until the school confirms them; add
