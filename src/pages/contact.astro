@@ -33,19 +33,11 @@ import PageHero from '../components/PageHero.astro';
         </p>
       </div>
 
-      <!--
-        TEMPORARY FORM HANDLING
-        =======================
-        No email service or backend is configured for this project yet, so the
-        form below is handled entirely client-side: it validates input, then
-        shows the success state without sending data anywhere.
-
-        To connect a real backend, replace the `submit` handler in the script
-        at the bottom of this file (marked "BACKEND HOOKUP POINT") with a
-        POST to your endpoint or form service. See README.md → "Enquiry form"
-        for details and options.
-      -->
       <form class="card contact__form" id="enquiry-form" novalidate>
+        <div class="field contact__trap" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="field-row">
           <div class="field">
             <label for="parent-name">Parent's name <span aria-hidden="true">*</span></label>
@@ -66,7 +58,7 @@ import PageHero from '../components/PageHero.astro';
         <div class="field-row">
           <div class="field">
             <label for="phone">Phone <span aria-hidden="true">*</span></label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" required />
+            <input type="tel" id="phone" name="phone" autocomplete="tel" minlength="7" required />
           </div>
           <div class="field">
             <label for="child-age">Child's age <span aria-hidden="true">*</span></label>
@@ -97,7 +89,7 @@ import PageHero from '../components/PageHero.astro';
           ></textarea>
         </div>
 
-        <p class="form-error" id="form-error" role="alert" hidden>
+        <p class="form-error" id="form-error" role="alert" aria-live="polite" hidden>
           Please complete the highlighted fields before sending.
         </p>
 
@@ -121,11 +113,10 @@ import PageHero from '../components/PageHero.astro';
             stroke-linejoin="round"
           />
         </svg>
-        <h2 class="title-md">Thank you, we have your enquiry.</h2>
+        <h2 class="title-md">Your enquiry has been sent.</h2>
         <p>
-          A member of our team will be in touch within one working day to
-          confirm your visit or answer your questions. We look forward to
-          meeting you.
+          A member of our team will contact you to confirm your visit or answer
+          your questions.
         </p>
         <a href="/" class="btn btn--outline">Back to Home</a>
       </div>
@@ -137,12 +128,18 @@ import PageHero from '../components/PageHero.astro';
   const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
   const success = document.getElementById('enquiry-success');
   const errorNote = document.getElementById('form-error');
+  const submitButton = form?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+  const visitDateInput = document.getElementById('visit-date') as HTMLInputElement | null;
 
-  form?.addEventListener('submit', (event) => {
+  if (visitDateInput) {
+    visitDateInput.min = new Date().toISOString().slice(0, 10);
+  }
+
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const fields = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
-      'input[required], select[required], input[type="email"]'
+      'input[required], select[required], input[type="email"], input[type="date"]'
     );
     let firstInvalid: HTMLElement | null = null;
 
@@ -154,34 +151,44 @@ import PageHero from '../components/PageHero.astro';
     });
 
     if (firstInvalid) {
-      if (errorNote) errorNote.hidden = false;
+      if (errorNote) {
+        errorNote.textContent = 'Please complete the highlighted fields before sending.';
+        errorNote.hidden = false;
+      }
       firstInvalid.focus();
       return;
     }
+
     if (errorNote) errorNote.hidden = true;
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+    }
 
-    /* ------------------------------------------------------------------
-       BACKEND HOOKUP POINT
-       ------------------------------------------------------------------
-       No email/backend service is configured yet. When one is available,
-       replace the lines below with something like:
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
 
-         const data = Object.fromEntries(new FormData(form));
-         await fetch('YOUR_ENDPOINT_URL', {
-           method: 'POST',
-           headers: { 'Content-Type': 'application/json' },
-           body: JSON.stringify(data),
-         });
+      if (!response.ok) throw new Error('Contact form submission failed');
 
-       …then show the success state on a 2xx response and an error message
-       otherwise. Until then, the form simply confirms receipt visually.
-       See README.md → "Enquiry form" for recommended services.
-    ------------------------------------------------------------------ */
-
-    form.hidden = true;
-    if (success) {
-      success.hidden = false;
-      success.focus();
+      form.hidden = true;
+      if (success) {
+        success.hidden = false;
+        success.focus();
+      }
+    } catch {
+      if (errorNote) {
+        errorNote.textContent = 'We could not send your enquiry. Please try again.';
+        errorNote.hidden = false;
+        errorNote.focus();
+      }
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send Enquiry';
+      }
     }
   });
 </script>
@@ -309,6 +316,14 @@ import PageHero from '../components/PageHero.astro';
     font-size: 0.875rem;
     color: var(--ink-muted);
     margin: 0;
+  }
+
+  .contact__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
   .contact__form[hidden],
