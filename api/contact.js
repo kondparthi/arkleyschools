@@ -85,6 +85,7 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const recipient = process.env.CONTACT_RECIPIENT_EMAIL;
+  const sender = process.env.RESEND_FROM_EMAIL || 'Arkley Schools <noreply@arkleyschools.com>';
 
   if (!apiKey || !recipient) {
     console.error('Contact form is missing Resend environment configuration');
@@ -99,7 +100,7 @@ export default async function handler(req, res) {
   const safeMessage = escapeHtml(message || 'No message provided').replace(/\n/g, '<br />');
 
   const emailPayload = {
-    from: 'Arkley Schools <noreply@arkleyschools.com>',
+    from: sender,
     to: [recipient],
     reply_to: email,
     subject: 'New Arkley Schools enquiry from ' + parentName,
