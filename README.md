@@ -111,9 +111,10 @@ The endpoint validates required fields, rejects malformed requests and past
 visit dates, limits input lengths, and includes a honeypot field for basic spam
 protection. The form shows success only after Resend accepts the message.
 
-The sender is `Arkley Schools <noreply@arkleyschools.com>`, so the domain must
-be verified in Resend before production delivery works. Parent replies are sent
-to the email address entered on the form through the email's Reply-To header.
+The default sender is `Arkley Schools <noreply@arkleyschools.com>`. The optional
+`RESEND_FROM_EMAIL` value may override it, but only with a sender from a domain
+verified in Resend. Parent replies are sent to the email address entered on the
+form through the email's Reply-To header.
 
 ## Arkley Connect proxy (`/connect`)
 
