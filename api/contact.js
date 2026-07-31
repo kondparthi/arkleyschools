@@ -29,7 +29,7 @@ function escapeHtml(value) {
 }
 
 function isValidEmail(value) {
-  return /^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(value);
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
 function isValidPhone(value) {
