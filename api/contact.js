@@ -29,17 +29,17 @@ function escapeHtml(value) {
 }
 
 function isValidEmail(value) {
-  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);
+  return /^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(value);
 }
 
 function isValidPhone(value) {
-  const digits = value.replace(/\\D/g, '');
+  const digits = value.replace(/\D/g, '');
   return digits.length >= 7 && digits.length <= 15;
 }
 
 function isPastDate(value) {
   if (!value) return false;
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return true;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return true;
 
   const today = new Date().toISOString().slice(0, 10);
   return value < today;
@@ -96,7 +96,7 @@ export default async function handler(req, res) {
   const safePhone = escapeHtml(phone);
   const safeChildAge = escapeHtml(childAge);
   const safeVisitDate = escapeHtml(visitDate || 'Not provided');
-  const safeMessage = escapeHtml(message || 'No message provided').replace(/\\n/g, '<br />');
+  const safeMessage = escapeHtml(message || 'No message provided').replace(/\n/g, '<br />');
 
   const emailPayload = {
     from: 'Arkley Schools <noreply@arkleyschools.com>',
@@ -114,7 +114,7 @@ export default async function handler(req, res) {
       '',
       'Message:',
       message || 'No message provided',
-    ].join('\\n'),
+    ].join('\n'),
     html:
       '<h2>New Arkley Schools enquiry</h2>' +
       '<p><strong>Parent name:</strong> ' + safeName + '</p>' +
