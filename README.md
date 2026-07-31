@@ -87,17 +87,34 @@ illustration is intentional (the home "Growing with purpose" spot).
   has not been created yet. Creating and verifying it (with the exact same
   name and address as the site) is the highest-impact remaining local SEO task.
 
-## Enquiry form (action needed before launch)
+## Enquiry form
 
-The form on `/contact/` validates input and shows its success state entirely
-client-side: **no data is sent anywhere yet** because no email/backend service is
-configured. The hookup point is clearly marked (`BACKEND HOOKUP POINT`) in the script
-at the bottom of `src/pages/contact.astro`. Good options:
+The form on `/contact/` sends enquiries through the Vercel serverless function
+`/api/contact`, which uses Resend's HTTP API. The recipient is configured with
+the `CONTACT_RECIPIENT_EMAIL` environment variable. For this school, set it to:
 
-1. **Form service** (fastest): Formspree, Basin, or Web3Forms. POST the form data to
-   the service URL from the marked handler.
-2. **Serverless function**: an Astro API route (switch to `output: 'server'` with an
-   adapter) or a standalone function that relays to email (e.g. Resend, SES).
+```
+CONTACT_RECIPIENT_EMAIL=info@arkleyschools.com
+```
+
+Before production use:
+
+1. Create or use a Resend account.
+2. Verify `arkleyschools.com` in Resend and add the DNS records it provides.
+3. Add `RESEND_API_KEY` to the Vercel Production environment.
+4. Add `CONTACT_RECIPIENT_EMAIL` with the school's receiving email.
+5. Redeploy the project after saving the environment variables.
+6. Submit a real test enquiry and confirm delivery to `info@arkleyschools.com`.
+
+The API key is read only on the server and is never included in browser code.
+The endpoint validates required fields, rejects malformed requests and past
+visit dates, limits input lengths, and includes a honeypot field for basic spam
+protection. The form shows success only after Resend accepts the message.
+
+The default sender is `Arkley Schools <noreply@arkleyschools.com>`. The optional
+`RESEND_FROM_EMAIL` value may override it, but only with a sender from a domain
+verified in Resend. Parent replies are sent to the email address entered on the
+form through the email's Reply-To header.
 
 ## Arkley Connect proxy (`/connect`)
 
