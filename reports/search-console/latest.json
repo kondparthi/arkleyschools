@@ -1,0 +1,258 @@
+{
+  "generatedAt": "2026-08-08T18:29:27.344Z",
+  "siteUrl": "sc-domain:arkleyschools.com",
+  "latest": {
+    "startDate": "2026-07-09",
+    "endDate": "2026-08-05",
+    "metrics": {
+      "clicks": 54,
+      "impressions": 200,
+      "ctr": 0.27,
+      "position": 3.175
+    }
+  },
+  "previous": {
+    "startDate": "2026-06-11",
+    "endDate": "2026-07-08",
+    "metrics": {
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null
+    }
+  },
+  "topQueries": [
+    {
+      "query": "arkley schools",
+      "clicks": 8,
+      "impressions": 54,
+      "ctr": 0.14814814814814814,
+      "position": 1.8148148148148149
+    },
+    {
+      "query": "ardsley panthers link",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 32.33333333333333
+    },
+    {
+      "query": "arkley",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "query": "ackley school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "arkley login",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "schools in bachupally",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 57
+    },
+    {
+      "query": "schools in hafeezpet",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 53
+    },
+    {
+      "query": "tadika",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    }
+  ],
+  "topPages": [
+    {
+      "page": "https://www.arkleyschools.com/",
+      "clicks": 26,
+      "impressions": 137,
+      "ctr": 0.1897810218978102,
+      "position": 2.72992700729927
+    },
+    {
+      "page": "https://arkleyschools.com/locations/madeenaguda/",
+      "clicks": 14,
+      "impressions": 94,
+      "ctr": 0.14893617021276595,
+      "position": 4.01063829787234
+    },
+    {
+      "page": "https://arkleyschools.com/admissions/",
+      "clicks": 2,
+      "impressions": 91,
+      "ctr": 0.02197802197802198,
+      "position": 5.208791208791209
+    },
+    {
+      "page": "https://arkleyschools.com/",
+      "clicks": 9,
+      "impressions": 64,
+      "ctr": 0.140625,
+      "position": 2.078125
+    },
+    {
+      "page": "https://arkleyschools.com/about/",
+      "clicks": 3,
+      "impressions": 54,
+      "ctr": 0.05555555555555555,
+      "position": 5.185185185185185
+    },
+    {
+      "page": "https://arkleyschools.com/activities/",
+      "clicks": 2,
+      "impressions": 49,
+      "ctr": 0.04081632653061224,
+      "position": 6.448979591836735
+    },
+    {
+      "page": "https://arkleyschools.com/contact/",
+      "clicks": 2,
+      "impressions": 43,
+      "ctr": 0.046511627906976744,
+      "position": 8.13953488372093
+    },
+    {
+      "page": "https://arkleyschools.com/life-at-arkley/",
+      "clicks": 1,
+      "impressions": 31,
+      "ctr": 0.03225806451612903,
+      "position": 6.193548387096774
+    },
+    {
+      "page": "https://www.arkleyschools.com/connect/parent-access",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 7.15
+    },
+    {
+      "page": "http://www.arkleyschools.com/",
+      "clicks": 4,
+      "impressions": 19,
+      "ctr": 0.21052631578947367,
+      "position": 2.4210526315789473
+    },
+    {
+      "page": "https://www.arkleyschools.com/connect/set-password",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 18.2
+    }
+  ],
+  "localQueries": [
+    {
+      "query": "schools in hafeezpet",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 53
+    }
+  ],
+  "devices": [
+    {
+      "device": "MOBILE",
+      "clicks": 46,
+      "impressions": 167,
+      "ctr": 0.2754491017964072,
+      "position": 2.5449101796407185
+    },
+    {
+      "device": "DESKTOP",
+      "clicks": 7,
+      "impressions": 32,
+      "ctr": 0.21875,
+      "position": 6.5
+    },
+    {
+      "device": "TABLET",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 2
+    }
+  ],
+  "countries": [
+    {
+      "country": "ind",
+      "clicks": 44,
+      "impressions": 128,
+      "ctr": 0.34375,
+      "position": 2.7265625
+    },
+    {
+      "country": "usa",
+      "clicks": 9,
+      "impressions": 62,
+      "ctr": 0.14516129032258066,
+      "position": 2.354838709677419
+    },
+    {
+      "country": "gbr",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 1
+    },
+    {
+      "country": "aus",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1.5
+    },
+    {
+      "country": "can",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3.6666666666666665
+    },
+    {
+      "country": "chl",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "country": "dza",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 27
+    },
+    {
+      "country": "mex",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 37
+    },
+    {
+      "country": "tha",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 48
+    }
+  ]
+}
