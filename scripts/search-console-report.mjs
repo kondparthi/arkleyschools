@@ -3,6 +3,7 @@ const required = [
   "GOOGLE_CLIENT_ID",
   "GOOGLE_CLIENT_SECRET",
   "GOOGLE_REFRESH_TOKEN",
+  "GOOGLE_CLOUD_PROJECT_ID",
 ];
 
 for (const name of required) {
@@ -59,6 +60,7 @@ async function querySearchConsole(accessToken, range, dimensions = []) {
     headers: {
       authorization: `Bearer ${accessToken}`,
       "content-type": "application/json",
+      "x-goog-user-project": process.env.GOOGLE_CLOUD_PROJECT_ID,
     },
     body: JSON.stringify({
       ...range,
