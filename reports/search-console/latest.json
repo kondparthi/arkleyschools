@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-08-08T18:29:27.344Z",
+  "generatedAt": "2026-08-10T16:25:30.079Z",
   "siteUrl": "sc-domain:arkleyschools.com",
   "latest": {
-    "startDate": "2026-07-09",
-    "endDate": "2026-08-05",
+    "startDate": "2026-07-11",
+    "endDate": "2026-08-07",
     "metrics": {
-      "clicks": 54,
-      "impressions": 200,
-      "ctr": 0.27,
-      "position": 3.175
+      "clicks": 56,
+      "impressions": 225,
+      "ctr": 0.24888888888888888,
+      "position": 2.977777777777778
     }
   },
   "previous": {
-    "startDate": "2026-06-11",
-    "endDate": "2026-07-08",
+    "startDate": "2026-06-13",
+    "endDate": "2026-07-10",
     "metrics": {
       "clicks": 0,
       "impressions": 0,
@@ -25,9 +25,9 @@
     {
       "query": "arkley schools",
       "clicks": 8,
-      "impressions": 54,
-      "ctr": 0.14814814814814814,
-      "position": 1.8148148148148149
+      "impressions": 68,
+      "ctr": 0.11764705882352941,
+      "position": 1.7794117647058822
     },
     {
       "query": "ardsley panthers link",
@@ -83,9 +83,16 @@
     {
       "page": "https://www.arkleyschools.com/",
       "clicks": 26,
-      "impressions": 137,
-      "ctr": 0.1897810218978102,
-      "position": 2.72992700729927
+      "impressions": 146,
+      "ctr": 0.1780821917808219,
+      "position": 2.9657534246575343
+    },
+    {
+      "page": "https://arkleyschools.com/admissions/",
+      "clicks": 2,
+      "impressions": 103,
+      "ctr": 0.019417475728155338,
+      "position": 5.12621359223301
     },
     {
       "page": "https://arkleyschools.com/locations/madeenaguda/",
@@ -95,46 +102,39 @@
       "position": 4.01063829787234
     },
     {
-      "page": "https://arkleyschools.com/admissions/",
-      "clicks": 2,
-      "impressions": 91,
-      "ctr": 0.02197802197802198,
-      "position": 5.208791208791209
-    },
-    {
       "page": "https://arkleyschools.com/",
-      "clicks": 9,
-      "impressions": 64,
-      "ctr": 0.140625,
-      "position": 2.078125
+      "clicks": 11,
+      "impressions": 86,
+      "ctr": 0.12790697674418605,
+      "position": 1.9186046511627906
     },
     {
       "page": "https://arkleyschools.com/about/",
       "clicks": 3,
-      "impressions": 54,
-      "ctr": 0.05555555555555555,
-      "position": 5.185185185185185
+      "impressions": 55,
+      "ctr": 0.05454545454545454,
+      "position": 5.1454545454545455
     },
     {
       "page": "https://arkleyschools.com/activities/",
       "clicks": 2,
-      "impressions": 49,
-      "ctr": 0.04081632653061224,
-      "position": 6.448979591836735
-    },
-    {
-      "page": "https://arkleyschools.com/contact/",
-      "clicks": 2,
-      "impressions": 43,
-      "ctr": 0.046511627906976744,
-      "position": 8.13953488372093
+      "impressions": 50,
+      "ctr": 0.04,
+      "position": 6.4
     },
     {
       "page": "https://arkleyschools.com/life-at-arkley/",
       "clicks": 1,
-      "impressions": 31,
-      "ctr": 0.03225806451612903,
-      "position": 6.193548387096774
+      "impressions": 46,
+      "ctr": 0.021739130434782608,
+      "position": 5.956521739130435
+    },
+    {
+      "page": "https://arkleyschools.com/contact/",
+      "clicks": 2,
+      "impressions": 44,
+      "ctr": 0.045454545454545456,
+      "position": 8.09090909090909
     },
     {
       "page": "https://www.arkleyschools.com/connect/parent-access",
@@ -153,9 +153,16 @@
     {
       "page": "https://www.arkleyschools.com/connect/set-password",
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 11,
       "ctr": 0,
-      "position": 18.2
+      "position": 17.272727272727273
+    },
+    {
+      "page": "https://arkleyschools.com/connect/login",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3.5
     }
   ],
   "localQueries": [
@@ -170,40 +177,40 @@
   "devices": [
     {
       "device": "MOBILE",
-      "clicks": 46,
-      "impressions": 167,
-      "ctr": 0.2754491017964072,
-      "position": 2.5449101796407185
+      "clicks": 47,
+      "impressions": 183,
+      "ctr": 0.2568306010928962,
+      "position": 2.459016393442623
     },
     {
       "device": "DESKTOP",
-      "clicks": 7,
-      "impressions": 32,
-      "ctr": 0.21875,
-      "position": 6.5
+      "clicks": 8,
+      "impressions": 40,
+      "ctr": 0.2,
+      "position": 5.4
     },
     {
       "device": "TABLET",
       "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
+      "impressions": 2,
+      "ctr": 0.5,
       "position": 2
     }
   ],
   "countries": [
     {
       "country": "ind",
-      "clicks": 44,
-      "impressions": 128,
-      "ctr": 0.34375,
-      "position": 2.7265625
+      "clicks": 45,
+      "impressions": 140,
+      "ctr": 0.32142857142857145,
+      "position": 2.5857142857142854
     },
     {
       "country": "usa",
-      "clicks": 9,
-      "impressions": 62,
-      "ctr": 0.14516129032258066,
-      "position": 2.354838709677419
+      "clicks": 10,
+      "impressions": 75,
+      "ctr": 0.13333333333333333,
+      "position": 2.24
     },
     {
       "country": "gbr",
