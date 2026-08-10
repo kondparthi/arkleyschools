@@ -46,6 +46,7 @@ const year = new Date().getFullYear();
   <div class="container footer__base">
     <p>&copy; {year} Arkley Schools. All rights reserved.</p>
     <p class="footer__note">Warm beginnings. Thoughtful futures.</p>
+    <a href="/privacy-policy/" class="footer__privacy">Privacy Policy</a>
   </div>
 </footer>
 
@@ -126,6 +127,17 @@ const year = new Date().getFullYear();
     border-top: 1px solid rgba(250, 249, 244, 0.16);
     font-size: 0.875rem;
     color: rgba(250, 249, 244, 0.6);
+  }
+
+  .footer__privacy {
+    color: rgba(250, 249, 244, 0.68);
+    text-decoration: none;
+  }
+
+  .footer__privacy:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
   @media (max-width: 56rem) {
