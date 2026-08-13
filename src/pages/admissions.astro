@@ -57,16 +57,65 @@ const expectations = [
   'A gradual settling-in plan shaped around your child',
   'Regular updates and easy appointments once you join',
 ];
+
+/**
+ * Age criteria, built from the programs above so the two cannot drift apart.
+ * "What age can my child start" is the question this page exists to answer and
+ * it was previously invisible to search — the answer lived only in a card.
+ */
+const ageSummary = programs
+  .filter((program) => program.ages.toLowerCase().includes('years'))
+  .map((program) => `${program.name}, ${program.ages.toLowerCase()}`)
+  .join('; ');
+
+const faqs = [
+  {
+    q: 'What age can my child start at Arkley?',
+    a: `Our stages run by approximate age rather than a hard cut-off: ${ageSummary}. Grade 1 and Grade 2 follow in the primary years. Children develop at different rates, so if your child sits near a boundary we will talk it through with you rather than going by the date alone.`,
+  },
+  {
+    q: 'Which grades does Arkley currently offer?',
+    a: 'Playgroup, Nursery, LKG / PP1, UKG / PP2, Grade 1, and Grade 2. Grade 2 is the highest grade we offer today, and the school is designed to extend further into the primary years as our children grow.',
+  },
+  {
+    q: 'What are the fees?',
+    a: 'We share the current fee structure directly with families when you visit or send an enquiry, so we can explain exactly what it covers for your child’s stage. It is one of the things we make sure you leave a visit knowing.',
+  },
+  {
+    q: 'How do I apply for admission?',
+    a: 'There are three steps: book a visit and walk through the classrooms, meet and talk with us about your child, then enrol and settle in with a gentle start planned around them. There is no application to fill in before you have seen the school.',
+  },
+  {
+    q: 'Do we have to visit before enrolling?',
+    a: 'We strongly encourage it. A school is difficult to judge from a website, and a normal morning tells you more than any brochure. Visits are by appointment so we can give your family our full attention.',
+  },
+  {
+    q: 'Where is the school?',
+    a: 'Arkley Schools is on Manjeera Pipeline Road in Madeenaguda, Hyderabad, beside Vijetha Super Market. Families travel to us from Hafeezpet, Miyapur, Bachupally, Chandanagar, Nizampet, and Serilingampally.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
 ---
 
 <BaseLayout
-  title="Admissions at Arkley Schools | Playgroup to Grade 2"
-  description="Learn about admissions at Arkley Schools in Madeenaguda, Hyderabad. Explore Playgroup, Nursery, LKG, UKG, Grade 1, and Grade 2, and plan a school visit."
+  title="Admissions: Playgroup to Grade 2 in Madeenaguda, Hyderabad | Arkley"
+  description="Playgroup from around 1.5 years through Grade 2. Age criteria for every stage, how a school visit works, and how to enrol at Arkley Schools in Madeenaguda, Hyderabad."
 >
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
   <PageHero
     eyebrow="Admissions"
     title="Finding the right start should feel clear."
-    lead="Our admissions process is personal and straightforward: visit the school, talk with our team, and decide together whether Arkley is the right fit."
+    lead="Admissions at our Madeenaguda school run from playgroup, at around 1.5 years, through Grade 2. The process is personal and straightforward: visit, talk with our team, and decide together whether Arkley is the right fit."
   />
 
   <section class="section" aria-labelledby="steps-heading">
@@ -138,6 +187,31 @@ const expectations = [
           alt="Children painting with a teacher in an Arkley classroom"
         />
       </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Admission Questions</p>
+        <h2 id="faq-heading" class="title-lg">Ages, fees, and how to start.</h2>
+      </div>
+      <div class="faq reveal">
+        {
+          faqs.map((faq) => (
+            <details class="faq__item">
+              <summary class="faq__q">{faq.q}</summary>
+              <p class="faq__a">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p class="faq__more reveal">
+        Coming from further out? There are pages for families in
+        <a href="/locations/hafeezpet/">Hafeezpet</a> and
+        <a href="/locations/bachupally/">Bachupally</a>, and a
+        <a href="/locations/">summary of the neighbourhoods we serve</a>.
+      </p>
     </div>
   </section>
 
@@ -277,6 +351,38 @@ const expectations = [
     border-radius: 50%;
     background: var(--gold-soft);
     transform: translateY(-0.1rem);
+  }
+
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 48rem;
+  }
+
+  .faq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+
+  .faq__q {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 550;
+    color: var(--pine);
+    cursor: pointer;
+  }
+
+  .faq__a {
+    color: var(--ink-muted);
+    margin-top: 0.75rem;
+  }
+
+  .faq__more {
+    color: var(--ink-muted);
+    margin-top: 1.6rem;
+    max-width: 48rem;
   }
 
   .section--tight {
