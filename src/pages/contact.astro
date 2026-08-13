@@ -36,7 +36,9 @@ import PageHero from '../components/PageHero.astro';
       <form class="card contact__form" id="enquiry-form" novalidate>
         <div class="field contact__trap" aria-hidden="true">
           <label for="website">Website</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          <!-- autocomplete="one-time-code" prevents browser autofill from
+               filling the honeypot and silently discarding real enquiries. -->
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="one-time-code" />
         </div>
         <div class="field-row">
           <div class="field">
