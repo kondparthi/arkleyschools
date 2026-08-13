@@ -1,0 +1,374 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SchoolPhoto from '../../components/SchoolPhoto.astro';
+import {
+  ACTIVITIES,
+  AREA_SERVED,
+  GRADES,
+  MADEENAGUDA_ADDRESS_LINES,
+  MADEENAGUDA_POSTAL_ADDRESS,
+} from '../../data/school';
+
+/**
+ * Catchment page for families in Hafeezpet. Arkley has ONE campus, and it is
+ * in Madeenaguda. This page must never imply a branch in Hafeezpet: it exists
+ * to answer "is there a good preschool near me" for families in that
+ * neighbourhood, and it says plainly where the school actually is.
+ *
+ * TODO (school to confirm): approximate drive time from Hafeezpet, and whether
+ * any transport or pickup is offered. Until confirmed, keep the language
+ * qualitative — do not publish a minutes figure or imply a school bus.
+ */
+
+const schoolSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'School',
+  name: 'Arkley Schools',
+  description:
+    'Montessori-inspired, screen-free preschool and primary school in Madeenaguda, Hyderabad, serving families from Hafeezpet and the surrounding neighbourhoods. Playgroup to Grade 2.',
+  url: new URL('/locations/hafeezpet/', Astro.site).toString(),
+  image: new URL('/images/school/home-child-learning.jpg', Astro.site).toString(),
+  address: MADEENAGUDA_POSTAL_ADDRESS,
+  areaServed: [...AREA_SERVED],
+  parentOrganization: {
+    '@type': 'EducationalOrganization',
+    name: 'Arkley Schools',
+    url: Astro.site?.toString(),
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site?.toString() },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Locations',
+      item: new URL('/locations/', Astro.site).toString(),
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Hafeezpet',
+      item: new URL('/locations/hafeezpet/', Astro.site).toString(),
+    },
+  ],
+};
+
+const faqs = [
+  {
+    q: 'Is the school in Hafeezpet itself?',
+    a: 'No. Arkley Schools has a single campus, on Manjeera Pipeline Road in Madeenaguda, beside Vijetha Super Market. Hafeezpet is one of the neighbouring areas we draw families from, and the two sit close together in the Serilingampally part of west Hyderabad.',
+  },
+  {
+    q: 'What ages does Arkley take?',
+    a: `We currently run ${GRADES[0]} through ${GRADES[GRADES.length - 1]}. Grade 2 is the highest grade we offer today, and the school is designed to grow further into the primary years.`,
+  },
+  {
+    q: 'What makes Arkley different from other preschools nearby?',
+    a: 'Two things in particular: our classrooms are Montessori-inspired, with real materials and freedom within clear limits, and they are deliberately screen-free. Children spend their day in conversation, movement, and hands-on work rather than in front of a display.',
+  },
+  {
+    q: 'Can we visit before deciding?',
+    a: 'Yes, and we would encourage it. Visits are by appointment so we can give your family our full attention and you can see an ordinary morning as it actually unfolds.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Preschool near Hafeezpet, Hyderabad | Arkley Schools"
+  description="Looking for a Montessori-inspired, screen-free preschool near Hafeezpet? Arkley Schools is on Manjeera Pipeline Road in Madeenaguda, a short drive away. Playgroup to Grade 2."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schoolSchema)} slot="head" />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} slot="head" />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <PageHero
+    eyebrow="For families in Hafeezpet"
+    title="A preschool near Hafeezpet, built around calm."
+    lead="Arkley Schools sits just along the road in Madeenaguda, close enough to Hafeezpet to fit into a normal weekday morning. Playgroup through Grade 2, Montessori-inspired and entirely screen-free."
+  />
+
+  <section class="section" aria-labelledby="where-heading">
+    <div class="container location">
+      <div class="reveal">
+        <p class="eyebrow">Where We Are</p>
+        <h2 id="where-heading" class="title-lg">Close by, in Madeenaguda.</h2>
+        <p class="location__note">
+          To be clear about it: Arkley has one campus, and it is in Madeenaguda
+          rather than in Hafeezpet itself. The two neighbourhoods sit beside one
+          another in the Serilingampally part of west Hyderabad, so for most
+          families in Hafeezpet we are a short drive along Manjeera Pipeline Road.
+        </p>
+        <address class="location__address">
+          <strong>Arkley Schools, Madeenaguda</strong>
+          {MADEENAGUDA_ADDRESS_LINES.map((line) => <span>{line}</span>)}
+        </address>
+        <p class="location__note">
+          Look for us beside Vijetha Super Market. Visits are by appointment, and
+          we are glad to talk through the drive from your side of Hafeezpet when
+          you book.
+        </p>
+        <div class="location__actions">
+          <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+          <a href="/admissions/" class="btn btn--outline">Explore Admissions</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/home-story-time.jpg"
+          alt="Children listening to a story together in an Arkley classroom"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="grades-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Current Grades</p>
+        <h2 id="grades-heading" class="title-lg">From playgroup to Grade 2.</h2>
+      </div>
+      <ul class="grades reveal" aria-label="Grades currently offered">
+        {GRADES.map((grade) => <li class="grades__item">{grade}</li>)}
+      </ul>
+      <p class="location__body reveal">
+        Whether you are looking for a playgroup for a two-year-old or a primary
+        classroom for a child moving into Grade 1, the same approach carries
+        through. You can read about it on <a href="/approach/">Our Approach</a>,
+        see the daily rhythm on <a href="/life-at-arkley/">Life at Arkley</a>, and
+        find the enrolment process on <a href="/admissions/">Admissions</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="different-heading">
+    <div class="container location-activities">
+      <div class="reveal">
+        <p class="eyebrow">Why Families Choose Us</p>
+        <h2 id="different-heading" class="title-lg">Montessori-inspired, and screen-free.</h2>
+        <p class="location__body">
+          Our classrooms draw on Montessori principles: ordered environments, real
+          materials, and freedom within clear limits, so children choose work that
+          means something to them and stay with it. And they are intentionally
+          screen-free. At this age children grow through conversation, movement,
+          and things they can hold, so that is what fills the day.
+        </p>
+        <p class="location__body">
+          Alongside the classroom, children here enjoy
+          {ACTIVITIES.map((a) => a.name.toLowerCase()).slice(0, -1).join(', ')},
+          and {ACTIVITIES[ACTIVITIES.length - 1].name.toLowerCase()}.
+        </p>
+        <a href="/approach/" class="location__link">Read about our approach</a>
+      </div>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/home-painting.jpg"
+          alt="Children painting with a teacher in an Arkley classroom"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common Questions</p>
+        <h2 id="faq-heading" class="title-lg">Questions from Hafeezpet families.</h2>
+      </div>
+      <div class="faq reveal">
+        {
+          faqs.map((faq) => (
+            <details class="faq__item">
+              <summary class="faq__q">{faq.q}</summary>
+              <p class="faq__a">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="nearby-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Also Nearby</p>
+        <h2 id="nearby-heading" class="title-md">Other neighbourhoods we serve.</h2>
+      </div>
+      <p class="location__body reveal">
+        Families travel to Arkley from across this part of the city, including
+        Miyapur, Chandanagar, Nizampet, and Serilingampally. See the
+        <a href="/locations/madeenaguda/">campus page for Madeenaguda</a> or read
+        about coming to us <a href="/locations/bachupally/">from Bachupally</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="hafeezpet-cta">
+    <div class="container cta-strip__inner">
+      <div>
+        <h2 id="hafeezpet-cta" class="title-md">Come and see the school in person.</h2>
+        <p class="cta-strip__note">
+          Tell us a little about your child and when you would like to come.
+        </p>
+      </div>
+      <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .location,
+  .location-activities {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+  }
+
+  .location .eyebrow,
+  .location-activities .eyebrow {
+    margin-bottom: 0.9rem;
+  }
+
+  .location h2,
+  .location-activities h2 {
+    margin-bottom: 1.1rem;
+  }
+
+  .location__address {
+    font-style: normal;
+    display: grid;
+    gap: 0.15rem;
+    color: var(--ink-muted);
+    max-width: 32rem;
+    margin-top: 1.2rem;
+  }
+
+  .location__address strong {
+    color: var(--pine);
+    margin-bottom: 0.25rem;
+  }
+
+  .location__note {
+    color: var(--ink-muted);
+    margin-top: 1rem;
+    max-width: 34rem;
+  }
+
+  .location__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+  }
+
+  .location__body {
+    color: var(--ink-muted);
+    max-width: 44rem;
+  }
+
+  .location__body + .location__body {
+    margin-top: 1rem;
+  }
+
+  .location__link {
+    display: inline-block;
+    margin-top: 1.4rem;
+    font-weight: 550;
+    color: var(--clay);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--gold-soft);
+    padding-bottom: 0.15rem;
+  }
+
+  .location__link:hover {
+    color: var(--clay-deep);
+    border-bottom-color: var(--clay);
+  }
+
+  .grades {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .grades__item {
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--pine-deep);
+    font-size: 0.9375rem;
+    font-weight: 550;
+  }
+
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 48rem;
+  }
+
+  .faq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+
+  .faq__q {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 550;
+    color: var(--pine);
+    cursor: pointer;
+  }
+
+  .faq__a {
+    color: var(--ink-muted);
+    margin-top: 0.75rem;
+  }
+
+  .section--tight {
+    padding-top: 0;
+  }
+
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .cta-strip__note {
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+    max-width: 30rem;
+  }
+
+  @media (max-width: 56rem) {
+    .location,
+    .location-activities {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

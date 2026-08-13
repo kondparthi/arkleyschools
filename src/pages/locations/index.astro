@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { AREA_SERVED, LOCATION_PAGES, MADEENAGUDA_ADDRESS_LINES } from '../../data/school';
+
+/**
+ * Hub for the /locations/ pages. There is one campus; the other entries are
+ * catchment pages for families travelling in. Keep that distinction visible
+ * here — it is the thing that stops this section reading as a branch network.
+ */
+
+const campus = LOCATION_PAGES.find((location) => location.campus);
+const catchment = LOCATION_PAGES.filter((location) => !location.campus);
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site?.toString() },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Locations',
+      item: new URL('/locations/', Astro.site).toString(),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Our Location | Arkley Schools, Madeenaguda, Hyderabad"
+  description="Arkley Schools is on Manjeera Pipeline Road in Madeenaguda, Hyderabad, welcoming families from Hafeezpet, Miyapur, Bachupally, Chandanagar, Nizampet, and Serilingampally."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} slot="head" />
+
+  <PageHero
+    eyebrow="Our Locations"
+    title="One school, in Madeenaguda."
+    lead="Arkley has a single campus on Manjeera Pipeline Road. Families travel to us from across west Hyderabad, and these pages are written for the neighbourhoods they come from."
+  />
+
+  <section class="section" aria-labelledby="campus-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The Campus</p>
+        <h2 id="campus-heading" class="title-lg">Where the school actually is.</h2>
+      </div>
+      <div class="campus reveal">
+        <address class="campus__address">
+          <strong>Arkley Schools, {campus?.name}</strong>
+          {MADEENAGUDA_ADDRESS_LINES.map((line) => <span>{line}</span>)}
+        </address>
+        <p class="campus__note">
+          Beside Vijetha Super Market, in the Serilingampally part of west
+          Hyderabad. Visits are by appointment.
+        </p>
+        <a href={`/locations/${campus?.slug}/`} class="btn btn--primary">
+          Visit the {campus?.name} page
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="catchment-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Coming From Nearby</p>
+        <h2 id="catchment-heading" class="title-lg">Written for your neighbourhood.</h2>
+      </div>
+      <p class="campus__body reveal">
+        These are not branches. Each page answers the same practical question
+        from a different starting point: where the school is from where you
+        live, and whether the journey makes sense for your family.
+      </p>
+      <ul class="area-list reveal">
+        {
+          catchment.map((location) => (
+            <li class="area-list__item">
+              <a href={`/locations/${location.slug}/`}>{location.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="served-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Catchment</p>
+        <h2 id="served-heading" class="title-md">Neighbourhoods our families come from.</h2>
+      </div>
+      <ul class="chips reveal" aria-label="Neighbourhoods served">
+        {AREA_SERVED.map((area) => <li class="chips__item">{area}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="locations-cta">
+    <div class="container cta-strip__inner">
+      <div>
+        <h2 id="locations-cta" class="title-md">Come and see the school in person.</h2>
+        <p class="cta-strip__note">
+          Tell us a little about your child and when you would like to come.
+        </p>
+      </div>
+      <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .campus__address {
+    font-style: normal;
+    display: grid;
+    gap: 0.15rem;
+    color: var(--ink-muted);
+    max-width: 32rem;
+  }
+
+  .campus__address strong {
+    color: var(--pine);
+    margin-bottom: 0.25rem;
+  }
+
+  .campus__note,
+  .campus__body {
+    color: var(--ink-muted);
+    max-width: 40rem;
+    margin-top: 1rem;
+  }
+
+  .campus .btn {
+    margin-top: 1.6rem;
+  }
+
+  .area-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.6rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.85rem;
+    max-width: 52rem;
+  }
+
+  .area-list__item a {
+    display: block;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--pine);
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition: border-color 200ms var(--ease-out), color 200ms var(--ease-out);
+  }
+
+  .area-list__item a:hover {
+    border-color: var(--clay);
+    color: var(--clay);
+  }
+
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .chips__item {
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--pine-deep);
+    font-size: 0.9375rem;
+    font-weight: 550;
+  }
+
+  .section--tight {
+    padding-top: 0;
+  }
+
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .cta-strip__note {
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+    max-width: 30rem;
+  }
+</style>

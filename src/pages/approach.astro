@@ -29,16 +29,47 @@ const principles = [
     body: 'Every room and garden is arranged for supervised, unhurried exploration: child-scaled furniture, purposeful materials, and clear sightlines for educators. Safety is quiet, consistent, and built into the day.',
   },
 ];
+
+const faqs = [
+  {
+    q: 'Is Arkley a Montessori school?',
+    a: 'We describe ourselves as Montessori-inspired rather than as a certified Montessori school, and the distinction matters to us. Our classrooms draw on Montessori principles — ordered environments, real materials, freedom within clear limits, long uninterrupted stretches of work — alongside other things we believe in for this age group.',
+  },
+  {
+    q: 'What does screen-free actually mean day to day?',
+    a: 'There are no screens used for teaching in our classrooms. Children learn through conversation, movement, and materials they can hold. No tablets in laps, no smartboard lessons, no videos to fill a gap in the timetable.',
+  },
+  {
+    q: 'Why no screens at this age?',
+    a: 'Because what young children need most is the thing a screen cannot give them: real objects to manipulate, real faces to read, and unhurried back-and-forth conversation with an adult who knows them. There is time enough for screens later. The early years are short.',
+  },
+  {
+    q: 'Where is the school, and which ages do you take?',
+    a: 'Arkley is on Manjeera Pipeline Road in Madeenaguda, Hyderabad, beside Vijetha Super Market. We currently run Playgroup through Grade 2.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
 ---
 
 <BaseLayout
-  title="Our Approach - Arkley Schools"
-  description="Discover Arkley’s approach to early learning: purposeful play, hands-on materials, creativity, independence, and social-emotional growth in calm, caring spaces."
+  title="Montessori-Inspired, Screen-Free Preschool in Madeenaguda | Arkley Schools"
+  description="A Montessori-inspired, screen-free preschool in Madeenaguda, Hyderabad. Real materials, small groups, and purposeful play from Playgroup to Grade 2. See how learning feels at Arkley."
 >
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
   <PageHero
     eyebrow="Our Approach"
-    title="A calm environment. A purposeful start."
-    lead="Our approach gives young children time to concentrate, room to make choices, and caring educators close by. Six commitments shape the way learning feels at Arkley."
+    title="Montessori-inspired. Entirely screen-free."
+    lead="Arkley is a Montessori-inspired preschool in Madeenaguda, Hyderabad, and our classrooms have no screens in them. Young children get time to concentrate, room to make choices, and caring educators close by. Six commitments shape the way learning feels here."
   />
 
   <section class="section" aria-label="Our six commitments">
@@ -84,6 +115,29 @@ const principles = [
           alt="A child exploring learning materials with a teacher at Arkley"
         />
       </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common Questions</p>
+        <h2 id="faq-heading" class="title-lg">Montessori, screens, and what we mean by both.</h2>
+      </div>
+      <div class="faq reveal">
+        {
+          faqs.map((faq) => (
+            <details class="faq__item">
+              <summary class="faq__q">{faq.q}</summary>
+              <p class="faq__a">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p class="faq__more reveal">
+        You can also see a day unfold on <a href="/life-at-arkley/">Life at Arkley</a>,
+        or find us on the <a href="/locations/madeenaguda/">Madeenaguda campus page</a>.
+      </p>
     </div>
   </section>
 
@@ -153,6 +207,38 @@ const principles = [
 
   .environment__body + .environment__body {
     margin-top: 1rem;
+  }
+
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 48rem;
+  }
+
+  .faq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+
+  .faq__q {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 550;
+    color: var(--pine);
+    cursor: pointer;
+  }
+
+  .faq__a {
+    color: var(--ink-muted);
+    margin-top: 0.75rem;
+  }
+
+  .faq__more {
+    color: var(--ink-muted);
+    margin-top: 1.6rem;
+    max-width: 48rem;
   }
 
   .cta-strip__inner {

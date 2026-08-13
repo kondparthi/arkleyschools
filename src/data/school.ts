@@ -63,3 +63,65 @@ export const MADEENAGUDA_ADDRESS_LINES = [
   'Manjeera Pipeline Rd, beside Vijetha Super Market, beside CARPOSERV, Lane',
   'Madeenaguda, Hyderabad, Telangana 500043, India',
 ] as const;
+
+/**
+ * Structured form of the campus address, for schema.org blocks. Keep in sync
+ * with MADEENAGUDA_ADDRESS_LINES above.
+ */
+export const MADEENAGUDA_POSTAL_ADDRESS = {
+  '@type': 'PostalAddress',
+  streetAddress:
+    'Plot No. 187, Survey # 23, Vishali Nagar, Manjeera Pipeline Rd, beside Vijetha Super Market, Madeenaguda',
+  addressLocality: 'Hyderabad',
+  addressRegion: 'Telangana',
+  postalCode: '500043',
+  addressCountry: 'IN',
+} as const;
+
+/**
+ * Neighbourhoods Arkley draws families from, for the `areaServed` property on
+ * School schema. There is one campus, in Madeenaguda; everything else here is
+ * catchment, not a branch.
+ */
+export const AREA_SERVED = [
+  'Madeenaguda',
+  'Miyapur',
+  'Hafeezpet',
+  'Chandanagar',
+  'Bachupally',
+  'Nizampet',
+  'Serilingampally',
+] as const;
+
+/**
+ * Catchment pages under /locations/. `campus: true` marks the page for the
+ * real school site; the rest are catchment pages for families travelling in,
+ * and must never imply a branch in that neighbourhood.
+ *
+ * `alternateSpellings` exist because search traffic is genuinely split across
+ * them (directories and competing schools index "Madinaguda" as often as
+ * "Madeenaguda"). They belong in body copy, never in a duplicate page.
+ */
+export const LOCATION_PAGES = [
+  {
+    slug: 'madeenaguda',
+    name: 'Madeenaguda',
+    campus: true,
+    alternateSpellings: ['Madinaguda', 'Madhinaguda'],
+    navLabel: 'Madeenaguda, Hyderabad',
+  },
+  {
+    slug: 'hafeezpet',
+    name: 'Hafeezpet',
+    campus: false,
+    alternateSpellings: ['Hafeezpet', 'Hafizpet'],
+    navLabel: 'Hafeezpet',
+  },
+  {
+    slug: 'bachupally',
+    name: 'Bachupally',
+    campus: false,
+    alternateSpellings: ['Bachupalli', 'Bachupally'],
+    navLabel: 'Bachupally',
+  },
+] as const;

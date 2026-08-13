@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
 
+# The parent portal is an authentication surface proxied from another app.
+# It cannot serve prospective families and was drawing indexed impressions
+# with no possible click, so keep it out of search results.
+Disallow: /connect/login
+Disallow: /connect/set-password
+Disallow: /connect/parent-access
+
 Sitemap: https://arkleyschools.com/sitemap-index.xml

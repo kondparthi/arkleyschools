@@ -1,0 +1,403 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SchoolPhoto from '../../components/SchoolPhoto.astro';
+import {
+  AREA_SERVED,
+  GRADES,
+  MADEENAGUDA_ADDRESS_LINES,
+  MADEENAGUDA_POSTAL_ADDRESS,
+} from '../../data/school';
+
+/**
+ * Catchment page for families in Bachupally. Arkley has ONE campus, in
+ * Madeenaguda — this page must never imply a branch in Bachupally. Bachupally
+ * is further out than the other neighbourhoods we serve, so the copy is honest
+ * about the journey being a real one rather than pretending we are around the
+ * corner.
+ *
+ * TODO (school to confirm): approximate drive time and route from Bachupally,
+ * and whether any transport or pickup is offered. Until confirmed, keep the
+ * language qualitative — do not publish a minutes figure or imply a school bus.
+ */
+
+const schoolSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'School',
+  name: 'Arkley Schools',
+  description:
+    'Montessori-inspired, screen-free preschool and primary school in Madeenaguda, Hyderabad, welcoming families from Bachupally, Nizampet, and the surrounding neighbourhoods. Playgroup to Grade 2.',
+  url: new URL('/locations/bachupally/', Astro.site).toString(),
+  image: new URL('/images/school/child-reading.jpg', Astro.site).toString(),
+  address: MADEENAGUDA_POSTAL_ADDRESS,
+  areaServed: [...AREA_SERVED],
+  parentOrganization: {
+    '@type': 'EducationalOrganization',
+    name: 'Arkley Schools',
+    url: Astro.site?.toString(),
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site?.toString() },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Locations',
+      item: new URL('/locations/', Astro.site).toString(),
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Bachupally',
+      item: new URL('/locations/bachupally/', Astro.site).toString(),
+    },
+  ],
+};
+
+const faqs = [
+  {
+    q: 'Does Arkley have a campus in Bachupally?',
+    a: 'No. There is one Arkley campus, on Manjeera Pipeline Road in Madeenaguda. Bachupally families reach us by heading south through the Nizampet side of the city. We would rather say that plainly than have you discover it after a wasted trip.',
+  },
+  {
+    q: 'Is it worth the drive from Bachupally?',
+    a: 'That is genuinely your call to make, and it depends on your morning. What we can say is that the families who travel to us tend to do it for specific reasons: small groups, Montessori-inspired classrooms, and a school day with no screens in it. Come and see a morning before you decide.',
+  },
+  {
+    q: 'What ages does Arkley take?',
+    a: `We currently run ${GRADES[0]} through ${GRADES[GRADES.length - 1]}. Grade 2 is the highest grade offered today, and the school is built to extend further into the primary years as our children grow.`,
+  },
+  {
+    q: 'How do we arrange a visit?',
+    a: 'Visits are by appointment. Tell us a little about your child and when suits you, and we will find a morning when you can see the classrooms while they are actually in use.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+
+const reasons = [
+  {
+    title: 'Small groups, unhurried days',
+    body: 'Children are known individually here. Small groups mean an educator has time to notice what a particular child is ready for, and the day is paced so there is room to concentrate rather than rush.',
+  },
+  {
+    title: 'Montessori-inspired classrooms',
+    body: 'Ordered rooms, real materials, and freedom within clear limits. Children choose work that means something to them, repeat it, and build confidence from having actually done it.',
+  },
+  {
+    title: 'A school day with no screens',
+    body: 'Our classrooms are deliberately screen-free. At this age children grow through conversation, movement, and things they can hold — so that is what fills their morning, start to finish.',
+  },
+];
+---
+
+<BaseLayout
+  title="Preschool for Bachupally Families | Arkley Schools, Madeenaguda"
+  description="Families from Bachupally and Nizampet choose Arkley Schools in Madeenaguda: Montessori-inspired, screen-free classrooms from Playgroup to Grade 2. Book a visit and see a morning."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schoolSchema)} slot="head" />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} slot="head" />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <PageHero
+    eyebrow="For families in Bachupally"
+    title="Worth the drive, or not worth it. Come and judge."
+    lead="Arkley Schools is in Madeenaguda, south of the Nizampet side of the city. That is a real journey from Bachupally, and we would rather you make it once, look properly, and decide for yourself."
+  />
+
+  <section class="section" aria-labelledby="honest-heading">
+    <div class="container location">
+      <div class="reveal">
+        <p class="eyebrow">Being Straight With You</p>
+        <h2 id="honest-heading" class="title-lg">We are not around the corner.</h2>
+        <p class="location__note">
+          Arkley has a single campus and it is in Madeenaguda, on Manjeera
+          Pipeline Road beside Vijetha Super Market. From Bachupally that means
+          heading south through the Nizampet side of the city — not a walk, and
+          not something to decide from a website.
+        </p>
+        <p class="location__note">
+          So the honest invitation is this: come once, at a normal time on a
+          normal morning, and watch a classroom actually working. If the drive
+          does not suit your family, you will know quickly and we will not have
+          wasted your year.
+        </p>
+        <address class="location__address">
+          <strong>Arkley Schools, Madeenaguda</strong>
+          {MADEENAGUDA_ADDRESS_LINES.map((line) => <span>{line}</span>)}
+        </address>
+        <div class="location__actions">
+          <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+          <a href="/admissions/" class="btn btn--outline">Explore Admissions</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/child-reading.jpg"
+          alt="A child absorbed in a book at Arkley Schools"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-label="Why families travel to Arkley">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What You Would Be Driving For</p>
+        <h2 class="title-lg">Three things that do not change with distance.</h2>
+      </div>
+      <div class="reasons">
+        {
+          reasons.map((reason, index) => (
+            <article class="reason reveal">
+              <span class="reason__number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="reason__title">{reason.title}</h3>
+                <p>{reason.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="grades-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Current Grades</p>
+        <h2 id="grades-heading" class="title-lg">From playgroup to Grade 2.</h2>
+      </div>
+      <ul class="grades reveal" aria-label="Grades currently offered">
+        {GRADES.map((grade) => <li class="grades__item">{grade}</li>)}
+      </ul>
+      <p class="location__body reveal">
+        Grade 2 is the highest grade we offer today. Read how learning feels on
+        <a href="/approach/">Our Approach</a>, see a day unfold on
+        <a href="/life-at-arkley/">Life at Arkley</a>, and find the enrolment
+        process on <a href="/admissions/">Admissions</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common Questions</p>
+        <h2 id="faq-heading" class="title-lg">Questions from Bachupally families.</h2>
+      </div>
+      <div class="faq reveal">
+        {
+          faqs.map((faq) => (
+            <details class="faq__item">
+              <summary class="faq__q">{faq.q}</summary>
+              <p class="faq__a">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="nearby-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Also Nearby</p>
+        <h2 id="nearby-heading" class="title-md">Other neighbourhoods we serve.</h2>
+      </div>
+      <p class="location__body reveal">
+        Children come to Arkley from across west Hyderabad, including Miyapur,
+        Chandanagar, Nizampet, and Serilingampally. See the
+        <a href="/locations/madeenaguda/">campus page for Madeenaguda</a> or read
+        about coming to us <a href="/locations/hafeezpet/">from Hafeezpet</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="bachupally-cta">
+    <div class="container cta-strip__inner">
+      <div>
+        <h2 id="bachupally-cta" class="title-md">Make the trip once. Decide properly.</h2>
+        <p class="cta-strip__note">
+          Tell us a little about your child and when you would like to come.
+        </p>
+      </div>
+      <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .location {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+  }
+
+  .location .eyebrow {
+    margin-bottom: 0.9rem;
+  }
+
+  .location h2 {
+    margin-bottom: 1.1rem;
+  }
+
+  .location__address {
+    font-style: normal;
+    display: grid;
+    gap: 0.15rem;
+    color: var(--ink-muted);
+    max-width: 32rem;
+    margin-top: 1.2rem;
+  }
+
+  .location__address strong {
+    color: var(--pine);
+    margin-bottom: 0.25rem;
+  }
+
+  .location__note {
+    color: var(--ink-muted);
+    margin-top: 1rem;
+    max-width: 34rem;
+  }
+
+  .location__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+  }
+
+  .location__body {
+    color: var(--ink-muted);
+    max-width: 44rem;
+  }
+
+  .grades {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .grades__item {
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--pine-deep);
+    font-size: 0.9375rem;
+    font-weight: 550;
+  }
+
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .reason {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem 1rem;
+    align-items: start;
+  }
+
+  .reason__number {
+    padding-top: 0.3rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    color: var(--clay);
+    line-height: 1.2;
+  }
+
+  .reason__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+    font-weight: 550;
+    margin-bottom: 0.5rem;
+  }
+
+  .reason p {
+    color: var(--ink-muted);
+  }
+
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 48rem;
+  }
+
+  .faq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+
+  .faq__q {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 550;
+    color: var(--pine);
+    cursor: pointer;
+  }
+
+  .faq__a {
+    color: var(--ink-muted);
+    margin-top: 0.75rem;
+  }
+
+  .section--tight {
+    padding-top: 0;
+  }
+
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .cta-strip__note {
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+    max-width: 30rem;
+  }
+
+  @media (max-width: 72rem) {
+    .reasons {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .location {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

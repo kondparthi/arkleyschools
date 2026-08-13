@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "arkley-seo-automation"
           git config user.email "actions@users.noreply.github.com"
-          git add reports/search-console/latest.json reports/search-console/latest.md
+          git add reports/search-console
           if git diff --cached --quiet; then
             echo "No report changes to commit."
             exit 0
