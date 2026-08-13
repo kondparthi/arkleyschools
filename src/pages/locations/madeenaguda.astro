@@ -2,11 +2,19 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SchoolPhoto from '../../components/SchoolPhoto.astro';
-import { ACTIVITIES, GRADES, MADEENAGUDA_ADDRESS_LINES } from '../../data/school';
+import {
+  ACTIVITIES,
+  AREA_SERVED,
+  GRADES,
+  MADEENAGUDA_ADDRESS_LINES,
+  MADEENAGUDA_POSTAL_ADDRESS,
+} from '../../data/school';
 
 /**
- * Location page template. To add a future branch, copy this file to
- * /locations/<branch-name>.astro and update the address, copy, and schema.
+ * The campus page. This is the only location where the school actually is —
+ * pages for other neighbourhoods under /locations/ are catchment pages for
+ * families travelling in, and must not imply a branch.
+ *
  * Only verified details belong here: no phone, email, hours, or fees until
  * the school confirms them.
  */
@@ -15,18 +23,12 @@ const schoolSchema = {
   '@context': 'https://schema.org',
   '@type': 'School',
   name: 'Arkley Schools, Madeenaguda',
+  description:
+    'Montessori-inspired, screen-free preschool and primary school on Manjeera Pipeline Road in Madeenaguda, Hyderabad. Playgroup to Grade 2.',
   url: new URL('/locations/madeenaguda/', Astro.site).toString(),
   image: new URL('/images/school/home-child-learning.jpg', Astro.site).toString(),
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress:
-      'Plot No. 187, Survey # 23, Vishali Nagar, Manjeera Pipeline Rd, beside Vijetha Super Market, Madeenaguda',
-    addressLocality: 'Hyderabad',
-    addressRegion: 'Telangana',
-    postalCode: '500043',
-    addressCountry: 'IN',
-  },
-  areaServed: ['Madeenaguda', 'Miyapur', 'Chandanagar', 'Hafeezpet', 'Serilingampally'],
+  address: MADEENAGUDA_POSTAL_ADDRESS,
+  areaServed: [...AREA_SERVED],
   parentOrganization: {
     '@type': 'EducationalOrganization',
     name: 'Arkley Schools',
@@ -47,6 +49,12 @@ const breadcrumbSchema = {
     {
       '@type': 'ListItem',
       position: 2,
+      name: 'Locations',
+      item: new URL('/locations/', Astro.site).toString(),
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
       name: 'Madeenaguda, Hyderabad',
       item: new URL('/locations/madeenaguda/', Astro.site).toString(),
     },
@@ -144,9 +152,17 @@ const breadcrumbSchema = {
       </div>
       <p class="location__body reveal">
         Madeenaguda sits in the Serilingampally area of Hyderabad, close to
-        Miyapur, Chandanagar, and Hafeezpet. If you live or work in this part
-        of the city, the school is an easy stop on a daily routine, and we are
-        happy to help with directions when you book your visit.
+        Miyapur, Chandanagar, and Hafeezpet. You will also see the neighbourhood
+        written as Madinaguda; it is the same place, and we are on Manjeera
+        Pipeline Road either way, beside Vijetha Super Market. If you live or
+        work in this part of the city, the school is an easy stop on a daily
+        routine, and we are happy to help with directions when you book.
+      </p>
+      <p class="location__body reveal">
+        Families also travel to us from further out. There are pages written for
+        coming to Arkley <a href="/locations/hafeezpet/">from Hafeezpet</a> and
+        <a href="/locations/bachupally/">from Bachupally</a>, and a
+        <a href="/locations/">summary of the neighbourhoods we serve</a>.
       </p>
     </div>
   </section>
