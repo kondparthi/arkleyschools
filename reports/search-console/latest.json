@@ -1,33 +1,49 @@
 {
-  "generatedAt": "2026-08-10T16:25:30.079Z",
+  "generatedAt": "2026-08-17T14:16:41.325Z",
   "siteUrl": "sc-domain:arkleyschools.com",
+  "aggregation": {
+    "summary": "byProperty",
+    "queries": "byProperty",
+    "pages": "byPage"
+  },
   "latest": {
-    "startDate": "2026-07-11",
-    "endDate": "2026-08-07",
+    "startDate": "2026-07-18",
+    "endDate": "2026-08-14",
     "metrics": {
-      "clicks": 56,
-      "impressions": 225,
-      "ctr": 0.24888888888888888,
-      "position": 2.977777777777778
+      "hasData": true,
+      "clicks": 60,
+      "impressions": 301,
+      "ctr": 0.19933554817275748,
+      "position": 4.441860465116279
     }
   },
   "previous": {
-    "startDate": "2026-06-13",
-    "endDate": "2026-07-10",
+    "startDate": "2026-06-20",
+    "endDate": "2026-07-17",
     "metrics": {
+      "hasData": false,
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": null
     }
   },
+  "goal": {
+    "discoveryQueries": 5,
+    "discoveryImpressions": 7,
+    "discoveryClicks": 0,
+    "onFrontPage": 0,
+    "onFrontPageQueries": [],
+    "strikingDistance": [],
+    "bestPosition": 27
+  },
   "topQueries": [
     {
       "query": "arkley schools",
-      "clicks": 8,
-      "impressions": 68,
-      "ctr": 0.11764705882352941,
-      "position": 1.7794117647058822
+      "clicks": 11,
+      "impressions": 114,
+      "ctr": 0.09649122807017543,
+      "position": 1.7894736842105263
     },
     {
       "query": "ardsley panthers link",
@@ -42,6 +58,27 @@
       "impressions": 2,
       "ctr": 0,
       "position": 7.5
+    },
+    {
+      "query": "near by schools near me",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 39.5
+    },
+    {
+      "query": "preschools in hafzpet, hyderabad with phone number",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 126
+    },
+    {
+      "query": "arkley school",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 1
     },
     {
       "query": "ackley school",
@@ -77,64 +114,78 @@
       "impressions": 1,
       "ctr": 0,
       "position": 2
+    },
+    {
+      "query": "ukg school near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 27
     }
   ],
   "topPages": [
     {
       "page": "https://www.arkleyschools.com/",
-      "clicks": 26,
-      "impressions": 146,
-      "ctr": 0.1780821917808219,
-      "position": 2.9657534246575343
+      "clicks": 28,
+      "impressions": 209,
+      "ctr": 0.1339712918660287,
+      "position": 6.339712918660287
     },
     {
       "page": "https://arkleyschools.com/admissions/",
       "clicks": 2,
-      "impressions": 103,
-      "ctr": 0.019417475728155338,
-      "position": 5.12621359223301
+      "impressions": 154,
+      "ctr": 0.012987012987012988,
+      "position": 4.558441558441558
+    },
+    {
+      "page": "https://arkleyschools.com/",
+      "clicks": 13,
+      "impressions": 137,
+      "ctr": 0.0948905109489051,
+      "position": 1.8759124087591241
     },
     {
       "page": "https://arkleyschools.com/locations/madeenaguda/",
       "clicks": 14,
-      "impressions": 94,
-      "ctr": 0.14893617021276595,
-      "position": 4.01063829787234
-    },
-    {
-      "page": "https://arkleyschools.com/",
-      "clicks": 11,
-      "impressions": 86,
-      "ctr": 0.12790697674418605,
-      "position": 1.9186046511627906
-    },
-    {
-      "page": "https://arkleyschools.com/about/",
-      "clicks": 3,
-      "impressions": 55,
-      "ctr": 0.05454545454545454,
-      "position": 5.1454545454545455
-    },
-    {
-      "page": "https://arkleyschools.com/activities/",
-      "clicks": 2,
-      "impressions": 50,
-      "ctr": 0.04,
-      "position": 6.4
+      "impressions": 97,
+      "ctr": 0.14432989690721648,
+      "position": 4.010309278350515
     },
     {
       "page": "https://arkleyschools.com/life-at-arkley/",
       "clicks": 1,
-      "impressions": 46,
-      "ctr": 0.021739130434782608,
-      "position": 5.956521739130435
+      "impressions": 79,
+      "ctr": 0.012658227848101266,
+      "position": 4.341772151898734
+    },
+    {
+      "page": "https://arkleyschools.com/about/",
+      "clicks": 3,
+      "impressions": 64,
+      "ctr": 0.046875,
+      "position": 4.9375
+    },
+    {
+      "page": "https://arkleyschools.com/activities/",
+      "clicks": 2,
+      "impressions": 56,
+      "ctr": 0.03571428571428571,
+      "position": 5.928571428571429
     },
     {
       "page": "https://arkleyschools.com/contact/",
       "clicks": 2,
-      "impressions": 44,
-      "ctr": 0.045454545454545456,
-      "position": 8.09090909090909
+      "impressions": 50,
+      "ctr": 0.04,
+      "position": 7.36
+    },
+    {
+      "page": "https://arkleyschools.com/connect/login",
+      "clicks": 0,
+      "impressions": 45,
+      "ctr": 0,
+      "position": 2.533333333333333
     },
     {
       "page": "https://www.arkleyschools.com/connect/parent-access",
@@ -158,14 +209,28 @@
       "position": 17.272727272727273
     },
     {
-      "page": "https://arkleyschools.com/connect/login",
+      "page": "https://arkleyschools.com/approach/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 6,
       "ctr": 0,
-      "position": 3.5
+      "position": 2
     }
   ],
   "localQueries": [
+    {
+      "query": "preschools in hafzpet, hyderabad with phone number",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 126
+    },
+    {
+      "query": "schools in bachupally",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 57
+    },
     {
       "query": "schools in hafeezpet",
       "clicks": 0,
@@ -178,16 +243,16 @@
     {
       "device": "MOBILE",
       "clicks": 47,
-      "impressions": 183,
-      "ctr": 0.2568306010928962,
-      "position": 2.459016393442623
+      "impressions": 223,
+      "ctr": 0.21076233183856502,
+      "position": 3.336322869955157
     },
     {
       "device": "DESKTOP",
-      "clicks": 8,
-      "impressions": 40,
-      "ctr": 0.2,
-      "position": 5.4
+      "clicks": 12,
+      "impressions": 76,
+      "ctr": 0.15789473684210525,
+      "position": 7.75
     },
     {
       "device": "TABLET",
@@ -200,24 +265,24 @@
   "countries": [
     {
       "country": "ind",
-      "clicks": 45,
-      "impressions": 140,
-      "ctr": 0.32142857142857145,
-      "position": 2.5857142857142854
+      "clicks": 49,
+      "impressions": 203,
+      "ctr": 0.2413793103448276,
+      "position": 4.379310344827586
     },
     {
       "country": "usa",
       "clicks": 10,
-      "impressions": 75,
-      "ctr": 0.13333333333333333,
-      "position": 2.24
+      "impressions": 87,
+      "ctr": 0.11494252873563218,
+      "position": 2.1494252873563218
     },
     {
       "country": "gbr",
       "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
-      "position": 1
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 61
     },
     {
       "country": "aus",
