@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
 
 const year = new Date().getFullYear();
 ---
@@ -37,6 +38,9 @@ const year = new Date().getFullYear();
         beside Vijetha Super Market<br />
         Madeenaguda, Hyderabad, Telangana 500043
       </address>
+      <p class="footer__phone">
+        Call us on <a href={`tel:${SCHOOL_PHONE_TEL}`}>{SCHOOL_PHONE_DISPLAY}</a>
+      </p>
       <p>
         The best way to understand Arkley is to see a morning unfold. We would love
         to welcome your family for a personal tour.
@@ -113,6 +117,21 @@ const year = new Date().getFullYear();
     max-width: 24rem;
     margin-bottom: 1rem;
     color: rgba(250, 249, 244, 0.82);
+  }
+
+  .footer__phone {
+    margin-bottom: 1rem;
+  }
+
+  .footer__phone a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .footer__phone a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
   .footer__visit p {
