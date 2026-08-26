@@ -8,6 +8,8 @@ import {
   GRADES,
   MADEENAGUDA_ADDRESS_LINES,
   MADEENAGUDA_POSTAL_ADDRESS,
+  SCHOOL_PHONE_DISPLAY,
+  SCHOOL_PHONE_TEL,
 } from '../../data/school';
 
 /**
@@ -15,8 +17,8 @@ import {
  * pages for other neighbourhoods under /locations/ are catchment pages for
  * families travelling in, and must not imply a branch.
  *
- * Only verified details belong here: no phone, email, hours, or fees until
- * the school confirms them.
+ * Only verified details belong here: no email, hours, or fees until the
+ * school confirms them.
  */
 
 const schoolSchema = {
@@ -28,6 +30,7 @@ const schoolSchema = {
   url: new URL('/locations/madeenaguda/', Astro.site).toString(),
   image: new URL('/images/school/home-child-learning.jpg', Astro.site).toString(),
   address: MADEENAGUDA_POSTAL_ADDRESS,
+  telephone: SCHOOL_PHONE_TEL,
   areaServed: [...AREA_SERVED],
   parentOrganization: {
     '@type': 'EducationalOrganization',
@@ -83,6 +86,9 @@ const breadcrumbSchema = {
         <address class="location__address">
           <strong>Arkley Schools, Madeenaguda</strong>
           {MADEENAGUDA_ADDRESS_LINES.map((line) => <span>{line}</span>)}
+          <span>
+            Phone: <a href={`tel:${SCHOOL_PHONE_TEL}`}>{SCHOOL_PHONE_DISPLAY}</a>
+          </span>
         </address>
         <p class="location__note">
           You will find our preschool and primary campus on Manjeera Pipeline

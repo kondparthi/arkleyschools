@@ -1,9 +1,13 @@
 /**
  * Verified school facts shared across pages. Keep this file as the single
- * source of truth so grades and activities stay consistent everywhere.
- * Do not add phone numbers, emails, hours, fees, or schedules here until
- * the school confirms them.
+ * source of truth so grades, activities, and contact details stay consistent
+ * everywhere. Do not add emails, hours, fees, or schedules here until the
+ * school confirms them.
  */
+
+/** School phone number, confirmed by the school. */
+export const SCHOOL_PHONE_TEL = '+919063551185';
+export const SCHOOL_PHONE_DISPLAY = '+91 90635 51185';
 
 /** Current grades offered, lowest to highest. Grade 2 is the highest grade. */
 export const GRADES = [
