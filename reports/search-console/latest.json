@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-31T19:44:04.315Z",
+  "generatedAt": "2026-09-07T18:27:39.585Z",
   "siteUrl": "sc-domain:arkleyschools.com",
   "aggregation": {
     "summary": "byProperty",
@@ -7,64 +7,86 @@
     "pages": "byPage"
   },
   "latest": {
-    "startDate": "2026-08-01",
-    "endDate": "2026-08-28",
+    "startDate": "2026-08-08",
+    "endDate": "2026-09-04",
     "metrics": {
       "hasData": true,
-      "clicks": 33,
-      "impressions": 376,
-      "ctr": 0.08776595744680851,
-      "position": 5.98936170212766
+      "clicks": 26,
+      "impressions": 401,
+      "ctr": 0.06483790523690773,
+      "position": 7.503740648379052
     }
   },
   "previous": {
-    "startDate": "2026-07-04",
-    "endDate": "2026-07-31",
+    "startDate": "2026-07-11",
+    "endDate": "2026-08-07",
     "metrics": {
       "hasData": true,
-      "clicks": 43,
-      "impressions": 133,
-      "ctr": 0.3233082706766917,
-      "position": 3.2406015037593985
+      "clicks": 56,
+      "impressions": 225,
+      "ctr": 0.24888888888888888,
+      "position": 2.977777777777778
     }
   },
   "goal": {
-    "discoveryQueries": 5,
-    "discoveryImpressions": 7,
+    "discoveryQueries": 9,
+    "discoveryImpressions": 16,
     "discoveryClicks": 0,
-    "onFrontPage": 0,
-    "onFrontPageQueries": [],
+    "onFrontPage": 2,
+    "onFrontPageQueries": [
+      {
+        "query": "ekya school hyderabad",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 1.8333333333333335
+      },
+      {
+        "query": "pipeline school near me",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2
+      }
+    ],
     "strikingDistance": [],
-    "bestPosition": 27
+    "bestPosition": 1.8333333333333335
   },
   "topQueries": [
     {
       "query": "arkley schools",
-      "clicks": 11,
-      "impressions": 142,
-      "ctr": 0.07746478873239436,
-      "position": 1.76056338028169
+      "clicks": 12,
+      "impressions": 132,
+      "ctr": 0.09090909090909091,
+      "position": 1.7954545454545454
     },
     {
       "query": "arkley school",
-      "clicks": 4,
-      "impressions": 7,
-      "ctr": 0.5714285714285714,
+      "clicks": 5,
+      "impressions": 10,
+      "ctr": 0.5,
       "position": 1
     },
     {
       "query": "ai ready school",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 7,
       "ctr": 0,
-      "position": 6
+      "position": 6.428571428571429
     },
     {
-      "query": "ardsley panthers link",
+      "query": "ekya school hyderabad",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 6,
       "ctr": 0,
-      "position": 32.33333333333333
+      "position": 1.8333333333333335
+    },
+    {
+      "query": "areca school",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "near by schools near me",
@@ -81,6 +103,20 @@
       "position": 126
     },
     {
+      "query": "qls school",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "aca school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
       "query": "accel school",
       "clicks": 0,
       "impressions": 1,
@@ -88,14 +124,21 @@
       "position": 1
     },
     {
-      "query": "ackley school",
+      "query": "alice school",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 1
+      "position": 2
     },
     {
-      "query": "areca school",
+      "query": "apley nursery",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 52
+    },
+    {
+      "query": "apq school",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
@@ -107,6 +150,13 @@
       "impressions": 1,
       "ctr": 0,
       "position": 71
+    },
+    {
+      "query": "auxiliary school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "diabella eclair school",
@@ -123,11 +173,25 @@
       "position": 54
     },
     {
+      "query": "life skills school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
       "query": "old arley school",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 61
+    },
+    {
+      "query": "pipeline school near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "pre school in madeenaguda, hyderabad with phone number",
@@ -144,11 +208,11 @@
       "position": 111
     },
     {
-      "query": "qls school",
+      "query": "primary school nearby",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 1
+      "position": 95
     },
     {
       "query": "schools in ripley",
@@ -175,73 +239,73 @@
   "topPages": [
     {
       "page": "https://www.arkleyschools.com/",
-      "clicks": 7,
-      "impressions": 258,
-      "ctr": 0.027131782945736434,
-      "position": 7.205426356589148
+      "clicks": 6,
+      "impressions": 322,
+      "ctr": 0.018633540372670808,
+      "position": 8.369565217391305
     },
     {
       "page": "https://arkleyschools.com/",
-      "clicks": 20,
-      "impressions": 253,
-      "ctr": 0.07905138339920949,
-      "position": 2.9446640316205537
+      "clicks": 18,
+      "impressions": 234,
+      "ctr": 0.07692307692307693,
+      "position": 3.3076923076923075
     },
     {
       "page": "https://arkleyschools.com/admissions/",
       "clicks": 0,
-      "impressions": 166,
+      "impressions": 170,
       "ctr": 0,
-      "position": 5.325301204819277
-    },
-    {
-      "page": "https://arkleyschools.com/life-at-arkley/",
-      "clicks": 2,
-      "impressions": 119,
-      "ctr": 0.01680672268907563,
-      "position": 3.6218487394957983
+      "position": 4.723529411764706
     },
     {
       "page": "https://arkleyschools.com/locations/madeenaguda/",
-      "clicks": 5,
-      "impressions": 106,
-      "ctr": 0.04716981132075472,
-      "position": 7.339622641509434
+      "clicks": 1,
+      "impressions": 131,
+      "ctr": 0.007633587786259542,
+      "position": 7.419847328244275
     },
     {
       "page": "https://arkleyschools.com/locations/",
       "clicks": 0,
-      "impressions": 53,
+      "impressions": 89,
       "ctr": 0,
-      "position": 4.188679245283019
+      "position": 3.438202247191011
     },
     {
-      "page": "https://arkleyschools.com/about/",
+      "page": "https://arkleyschools.com/life-at-arkley/",
       "clicks": 1,
-      "impressions": 47,
-      "ctr": 0.02127659574468085,
-      "position": 5.48936170212766
-    },
-    {
-      "page": "https://arkleyschools.com/connect/login",
-      "clicks": 0,
-      "impressions": 46,
-      "ctr": 0,
-      "position": 2.5
+      "impressions": 83,
+      "ctr": 0.012048192771084338,
+      "position": 2.7710843373493974
     },
     {
       "page": "https://arkleyschools.com/contact/",
       "clicks": 0,
-      "impressions": 31,
+      "impressions": 60,
       "ctr": 0,
-      "position": 4.451612903225806
+      "position": 2.65
+    },
+    {
+      "page": "https://arkleyschools.com/about/",
+      "clicks": 0,
+      "impressions": 56,
+      "ctr": 0,
+      "position": 3.5
     },
     {
       "page": "https://arkleyschools.com/locations/bachupally/",
       "clicks": 0,
-      "impressions": 17,
+      "impressions": 51,
       "ctr": 0,
       "position": 2.5294117647058822
+    },
+    {
+      "page": "https://arkleyschools.com/connect/login",
+      "clicks": 0,
+      "impressions": 44,
+      "ctr": 0,
+      "position": 2.4545454545454546
     },
     {
       "page": "https://arkleyschools.com/locations/hafeezpet/",
@@ -253,9 +317,9 @@
     {
       "page": "https://arkleyschools.com/activities/",
       "clicks": 0,
-      "impressions": 11,
+      "impressions": 8,
       "ctr": 0,
-      "position": 2.6363636363636367
+      "position": 2
     },
     {
       "page": "https://arkleyschools.com/approach/",
@@ -263,30 +327,16 @@
       "impressions": 8,
       "ctr": 0,
       "position": 2
-    },
-    {
-      "page": "https://www.arkleyschools.com/connect/parent-access",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 7.25
-    },
-    {
-      "page": "https://www.arkleyschools.com/connect/set-password",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 26.25
-    },
-    {
-      "page": "http://www.arkleyschools.com/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
     }
   ],
   "localQueries": [
+    {
+      "query": "ekya school hyderabad",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 1.8333333333333335
+    },
     {
       "query": "preschools in hafzpet, hyderabad with phone number",
       "clicks": 0,
@@ -311,69 +361,55 @@
   ],
   "devices": [
     {
-      "device": "MOBILE",
-      "clicks": 18,
-      "impressions": 249,
-      "ctr": 0.07228915662650602,
-      "position": 2.522088353413655
+      "device": "DESKTOP",
+      "clicks": 13,
+      "impressions": 159,
+      "ctr": 0.08176100628930817,
+      "position": 13.364779874213836
     },
     {
-      "device": "DESKTOP",
-      "clicks": 15,
-      "impressions": 125,
-      "ctr": 0.12,
-      "position": 12.968
+      "device": "MOBILE",
+      "clicks": 13,
+      "impressions": 241,
+      "ctr": 0.05394190871369295,
+      "position": 3.663900414937759
     },
     {
       "device": "TABLET",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 1.5
+      "position": 1
     }
   ],
   "countries": [
     {
       "country": "ind",
-      "clicks": 28,
-      "impressions": 304,
-      "ctr": 0.09210526315789473,
-      "position": 5.792763157894737
+      "clicks": 25,
+      "impressions": 374,
+      "ctr": 0.06684491978609626,
+      "position": 6.89572192513369
     },
     {
       "country": "usa",
-      "clicks": 4,
-      "impressions": 61,
-      "ctr": 0.06557377049180328,
-      "position": 4
-    },
-    {
-      "country": "gbr",
       "clicks": 1,
-      "impressions": 3,
-      "ctr": 0.3333333333333333,
-      "position": 54.333333333333336
+      "impressions": 23,
+      "ctr": 0.043478260869565216,
+      "position": 11.173913043478262
     },
     {
       "country": "aus",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 1,
       "ctr": 0,
-      "position": 4.333333333333334
+      "position": 10
     },
     {
-      "country": "can",
+      "country": "gbr",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 3
-    },
-    {
-      "country": "dza",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 27
+      "position": 81
     },
     {
       "country": "ita",
@@ -381,13 +417,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 1
-    },
-    {
-      "country": "mex",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 37
     }
   ]
 }
