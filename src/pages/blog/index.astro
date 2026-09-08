@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { blogPosts } from '../../data/blog';
+---
+
+<BaseLayout
+  title="Parent Guides and Early Learning Resources | Arkley Schools"
+  description="Practical guides for parents choosing preschool and primary education, from school readiness and stage selection to play-based, screen-free learning."
+>
+  <PageHero
+    eyebrow="Parent Resources"
+    title="Thoughtful guidance for the early years."
+    lead="Clear, practical answers for families choosing a school, preparing for preschool, and supporting confident learning from Playgroup through Grade 2."
+  />
+
+  <section class="section" aria-labelledby="latest-guides">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Latest Guides</p>
+        <h2 id="latest-guides" class="title-lg">Start with the question on your mind.</h2>
+      </div>
+      <div class="blog-grid">
+        {blogPosts.map((post) => (
+          <article class="card blog-card reveal">
+            <p class="blog-card__category">{post.category}</p>
+            <h3><a href={`/blog/${post.slug}/`}>{post.h1}</a></h3>
+            <p>{post.description}</p>
+            <div class="blog-card__footer">
+              <span>{post.readingTime}</span>
+              <a href={`/blog/${post.slug}/`} aria-label={`Read ${post.h1}`}>Read guide →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .blog-card__category {
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.65rem;
+  }
+
+  .blog-card h3 {
+    font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .blog-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .blog-card h3 a:hover {
+    color: var(--clay);
+  }
+
+  .blog-card > p:not(.blog-card__category) {
+    color: var(--ink-muted);
+  }
+
+  .blog-card__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .blog-card__footer span {
+    color: var(--ink-muted);
+  }
+
+  .blog-card__footer a {
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  @media (max-width: 44rem) {
+    .blog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

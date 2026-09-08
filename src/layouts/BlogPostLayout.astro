@@ -1,0 +1,195 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Frontmatter {
+  title: string;
+  description: string;
+  publishedDate: string;
+  category: string;
+  readingTime: string;
+}
+
+interface Props {
+  frontmatter: Frontmatter;
+}
+
+const { frontmatter } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const published = new Date(`${frontmatter.publishedDate}T00:00:00Z`);
+const displayDate = new Intl.DateTimeFormat('en-IN', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(published);
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: frontmatter.title,
+  description: frontmatter.description,
+  datePublished: frontmatter.publishedDate,
+  dateModified: frontmatter.publishedDate,
+  mainEntityOfPage: canonical,
+  author: { '@type': 'Organization', name: 'Arkley Schools' },
+  publisher: {
+    '@type': 'EducationalOrganization',
+    name: 'Arkley Schools',
+    url: Astro.site?.toString(),
+  },
+};
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description} ogType="article">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
+
+  <article class="blog-article">
+    <header class="blog-article__header">
+      <div class="container blog-article__header-inner">
+        <a href="/blog/" class="blog-article__back">Parent Resources</a>
+        <p class="eyebrow">{frontmatter.category}</p>
+        <div class="blog-article__meta">
+          <time datetime={frontmatter.publishedDate}>{displayDate}</time>
+          <span aria-hidden="true">·</span>
+          <span>{frontmatter.readingTime}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="container blog-article__shell">
+      <div class="blog-article__content">
+        <slot />
+      </div>
+      <aside class="blog-article__cta" aria-labelledby="article-visit-heading">
+        <p class="eyebrow">Visit Arkley</p>
+        <h2 id="article-visit-heading">See the approach in person.</h2>
+        <p>Visit our Madeenaguda campus, see the classrooms, and talk through the right next step for your child.</p>
+        <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .blog-article__header {
+    padding-block: clamp(2.5rem, 5vw, 4.25rem) 1.5rem;
+    background: var(--ivory-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .blog-article__header-inner {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 50rem;
+  }
+
+  .blog-article__back {
+    width: fit-content;
+    color: var(--pine-soft);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .blog-article__back::before {
+    content: '←';
+    margin-right: 0.45rem;
+  }
+
+  .blog-article__meta {
+    display: flex;
+    gap: 0.55rem;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+
+  .blog-article__shell {
+    display: grid;
+    grid-template-columns: minmax(0, 46rem) minmax(15rem, 20rem);
+    justify-content: space-between;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    padding-block: clamp(2.75rem, 6vw, 5rem);
+  }
+
+  .blog-article__content :global(h1) {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .blog-article__content :global(h2) {
+    font-size: clamp(1.6rem, 3vw, 2.15rem);
+    margin-top: 2.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .blog-article__content :global(h3) {
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    margin-top: 2rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .blog-article__content :global(p),
+  .blog-article__content :global(ul),
+  .blog-article__content :global(ol),
+  .blog-article__content :global(table) {
+    margin-bottom: 1.25rem;
+  }
+
+  .blog-article__content :global(ul),
+  .blog-article__content :global(ol) {
+    padding-left: 1.4rem;
+  }
+
+  .blog-article__content :global(li + li) {
+    margin-top: 0.45rem;
+  }
+
+  .blog-article__content :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .blog-article__content :global(th),
+  .blog-article__content :global(td) {
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .blog-article__content :global(th) {
+    background: var(--ivory-soft);
+    color: var(--pine);
+  }
+
+  .blog-article__cta {
+    align-self: start;
+    position: sticky;
+    top: 7rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .blog-article__cta h2 {
+    font-size: 1.65rem;
+    margin: 0.7rem 0;
+  }
+
+  .blog-article__cta p:not(.eyebrow) {
+    color: var(--ink-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  @media (max-width: 56rem) {
+    .blog-article__shell {
+      grid-template-columns: 1fr;
+    }
+
+    .blog-article__cta {
+      position: static;
+    }
+  }
+</style>

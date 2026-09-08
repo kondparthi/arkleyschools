@@ -8,6 +8,7 @@ const navItems = [
   { href: '/about/', label: 'About' },
   { href: '/admissions/', label: 'Admissions' },
   { href: '/locations/', label: 'Locations' },
+  { href: '/blog/', label: 'Blog' },
   { href: '/contact/', label: 'Contact' },
 ];
 
@@ -28,7 +29,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
               <a
                 href={item.href}
                 class="header__link"
-                aria-current={currentPath === item.href ? 'page' : undefined}
+                aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
               >
                 {item.label}
               </a>
@@ -61,7 +62,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
               <a
                 href={item.href}
                 class="mobile-menu__link"
-                aria-current={currentPath === item.href ? 'page' : undefined}
+                aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
               >
                 {item.label}
               </a>

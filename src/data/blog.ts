@@ -1,0 +1,92 @@
+export const blogPosts = [
+  {
+    "slug": "playgroup-vs-nursery",
+    "title": "Playgroup vs Nursery: Age, Readiness and the Right Start",
+    "h1": "Playgroup vs Nursery: Which Stage Is Right for Your Child?",
+    "description": "Compare Playgroup and Nursery by age, routine, learning and readiness. A practical guide for Hyderabad parents choosing their child’s first school stage.",
+    "category": "Admissions",
+    "readingTime": "4 min read",
+    "order": 1
+  },
+  {
+    "slug": "how-to-choose-preschool-near-madeenaguda",
+    "title": "How to Choose a Preschool Near Madeenaguda: Visit Checklist",
+    "h1": "How to Choose a Preschool Near Madeenaguda: A Parent’s Visit Checklist",
+    "description": "Touring preschools near Madeenaguda, Miyapur or Hafeezpet? Use this practical checklist to compare the classroom, routine, commute and parent communication.",
+    "category": "Choosing a School",
+    "readingTime": "5 min read",
+    "order": 2
+  },
+  {
+    "slug": "ai-ready-school-early-years",
+    "title": "What Does an AI-Ready School Mean in the Early Years?",
+    "h1": "What Does an AI-Ready School Mean in the Early Years?",
+    "description": "An AI-ready early education is not simply more screen time. See the human skills young children need and the questions parents should ask schools.",
+    "category": "Future-Ready Learning",
+    "readingTime": "4 min read",
+    "order": 3
+  },
+  {
+    "slug": "lkg-vs-ukg-pp1-vs-pp2",
+    "title": "LKG vs UKG: Ages, Learning Goals and Readiness",
+    "h1": "LKG vs UKG: What Changes Between PP1 and PP2?",
+    "description": "Understand LKG/PP1 and UKG/PP2: approximate ages, developmental focus, readiness signs and questions to ask before choosing a kindergarten stage.",
+    "category": "Admissions",
+    "readingTime": "4 min read",
+    "order": 4
+  },
+  {
+    "slug": "preschool-readiness-checklist",
+    "title": "Preschool Readiness Checklist: What Really Matters",
+    "h1": "Is My Child Ready for Preschool? A Practical Readiness Checklist",
+    "description": "Is your child ready for preschool? Use a calm, practical checklist covering communication, independence, play, routines and separation—without testing them.",
+    "category": "School Readiness",
+    "readingTime": "4 min read",
+    "order": 5
+  },
+  {
+    "slug": "preschool-separation-anxiety-drop-off",
+    "title": "Preschool Separation Anxiety: A Calm Drop-Off Guide",
+    "h1": "Preschool Separation Anxiety: How to Make Drop-Off Gentler",
+    "description": "Help your child handle preschool separation with familiar visits, practice, predictable routines and brief goodbyes. A calm guide for the first weeks.",
+    "category": "Starting Preschool",
+    "readingTime": "4 min read",
+    "order": 6
+  },
+  {
+    "slug": "what-montessori-inspired-means",
+    "title": "What “Montessori-Inspired” Means at a Preschool",
+    "h1": "What Does “Montessori-Inspired” Mean—and What Should Parents Look For?",
+    "description": "Montessori-inspired is not the same as Montessori-certified. Learn what to look for in the environment, materials, choices, concentration and adult guidance.",
+    "category": "Our Approach",
+    "readingTime": "4 min read",
+    "order": 7
+  },
+  {
+    "slug": "screen-free-preschool-what-it-means",
+    "title": "Screen-Free Preschool: What It Means During the School Day",
+    "h1": "Screen-Free Preschool: What Does the School Day Look Like?",
+    "description": "What does a screen-free preschool do instead of tablets and smartboards? See how conversation, movement, stories, play and real materials fill the day.",
+    "category": "Our Approach",
+    "readingTime": "4 min read",
+    "order": 8
+  },
+  {
+    "slug": "play-based-foundational-literacy-numeracy",
+    "title": "How Play Builds Early Literacy and Numeracy Foundations",
+    "h1": "How Play Builds the Foundations for Reading, Writing and Maths",
+    "description": "See how stories, conversation, sorting, building, movement and real materials prepare young children for reading, writing and number work.",
+    "category": "Learning Through Play",
+    "readingTime": "4 min read",
+    "order": 9
+  },
+  {
+    "slug": "preschool-to-grade-1-transition",
+    "title": "Preschool to Grade 1: What Makes the Transition Smoother?",
+    "h1": "Preschool to Grade 1: Building a Confident Transition",
+    "description": "Prepare for the move from UKG to Grade 1 with strong routines, language, number sense, independence and a warm, play-based transition.",
+    "category": "Primary Years",
+    "readingTime": "4 min read",
+    "order": 10
+  }
+] as const;
