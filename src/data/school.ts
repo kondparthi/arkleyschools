@@ -115,11 +115,25 @@ export const LOCATION_PAGES = [
     navLabel: 'Madeenaguda, Hyderabad',
   },
   {
+    slug: 'miyapur',
+    name: 'Miyapur',
+    campus: false,
+    alternateSpellings: ['Miyapur'],
+    navLabel: 'Miyapur',
+  },
+  {
     slug: 'hafeezpet',
     name: 'Hafeezpet',
     campus: false,
     alternateSpellings: ['Hafeezpet', 'Hafizpet'],
     navLabel: 'Hafeezpet',
+  },
+  {
+    slug: 'chandanagar',
+    name: 'Chandanagar',
+    campus: false,
+    alternateSpellings: ['Chandanagar', 'Chanda Nagar'],
+    navLabel: 'Chandanagar',
   },
   {
     slug: 'bachupally',

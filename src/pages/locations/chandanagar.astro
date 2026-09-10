@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SchoolPhoto from '../../components/SchoolPhoto.astro';
+import {
+  GRADES,
+  MADEENAGUDA_ADDRESS_LINES,
+  SCHOOL_PHONE_DISPLAY,
+  SCHOOL_PHONE_TEL,
+} from '../../data/school';
+
+/**
+ * Catchment page for Chandanagar / Chanda Nagar families. Arkley has one
+ * campus, in Madeenaguda. Do not imply a branch, school transport, or a
+ * guaranteed travel time.
+ */
+
+const visitChecks = [
+  'Do adults speak to children calmly and respectfully?',
+  'Can children reach and use purposeful materials independently?',
+  'Does the day include conversation, movement, stories, and hands-on work?',
+  'Can the school explain how children settle into a new routine?',
+  'Does the stage fit your child’s age and readiness?',
+  'Does the real trip from your home work on a normal weekday?',
+];
+
+const faqs = [
+  {
+    q: 'Is Arkley located in Chandanagar?',
+    a: 'No. Arkley Schools has one campus in Madeenaguda, on Manjeera Pipeline Road beside Vijetha Super Market. Chandanagar and Chanda Nagar families are welcome to visit that campus.',
+  },
+  {
+    q: 'What should we compare during a preschool visit?',
+    a: 'Look beyond displays and ask what happens on an ordinary day: how educators guide children, which materials they use, how much children move and talk, how settling-in works, and whether the daily journey suits your family.',
+  },
+  {
+    q: 'Which ages and grades does Arkley serve?',
+    a: `Arkley currently runs from ${GRADES[0]} through ${GRADES[GRADES.length - 1]}, including Nursery, LKG/PP1, UKG/PP2, and Grade 1.`,
+  },
+  {
+    q: 'How can we arrange a school tour?',
+    a: 'Use the Book a Visit form or call the school. Visits are by appointment so the team can give your family time to see the campus and ask questions.',
+  },
+];
+---
+
+<BaseLayout
+  title="Preschool near Chandanagar, Hyderabad | Arkley Schools"
+  description="Explore Arkley Schools near Chandanagar: one Madeenaguda campus with Montessori-inspired, screen-free learning from Playgroup through Grade 2."
+>
+  <PageHero
+    eyebrow="For families in Chandanagar"
+    title="A screen-free preschool near Chandanagar, in Madeenaguda."
+    lead="If you are comparing preschools from Chandanagar or Chanda Nagar, Arkley offers one Madeenaguda campus where children learn through real materials, conversation, movement, stories, and purposeful play."
+  />
+
+  <section class="section" aria-labelledby="chandanagar-location-heading">
+    <div class="container location">
+      <div class="reveal">
+        <p class="eyebrow">Where You Will Visit</p>
+        <h2 id="chandanagar-location-heading" class="title-lg">The school is in Madeenaguda—not a Chandanagar branch.</h2>
+        <p class="location__body">
+          Arkley is on Manjeera Pipeline Road beside Vijetha Super Market. This
+          page helps Chandanagar families evaluate that real campus without
+          suggesting a second location or promising a commute that may differ
+          from one household to another.
+        </p>
+        <address class="location__address">
+          <strong>Arkley Schools, Madeenaguda</strong>
+          {MADEENAGUDA_ADDRESS_LINES.map((line) => <span>{line}</span>)}
+          <span>
+            Phone: <a href={`tel:${SCHOOL_PHONE_TEL}`}>{SCHOOL_PHONE_DISPLAY}</a>
+          </span>
+        </address>
+        <div class="location__actions">
+          <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+          <a href="/admissions/" class="btn btn--outline">Explore Admissions</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/home-story-time.jpg"
+          alt="Children listening and participating during story time at Arkley Schools"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="chandanagar-visit-heading">
+    <div class="container visit">
+      <div class="reveal">
+        <p class="eyebrow">A Useful School Visit</p>
+        <h2 id="chandanagar-visit-heading" class="title-lg">Compare what your child will experience every day.</h2>
+        <p class="location__body">
+          A preschool tour is most useful when you can connect the school’s
+          promises with what you actually observe. Bring these questions and
+          look at the classroom from your child’s point of view.
+        </p>
+      </div>
+      <ol class="checklist reveal">
+        {visitChecks.map((check) => <li>{check}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="chandanagar-learning-heading">
+    <div class="container learning">
+      <div class="reveal">
+        <p class="eyebrow">The Arkley Approach</p>
+        <h2 id="chandanagar-learning-heading" class="title-lg">Montessori-inspired and intentionally screen-free.</h2>
+        <p class="location__body">
+          Arkley draws on Montessori principles such as ordered environments,
+          real materials, meaningful choice, repetition, and freedom within
+          clear limits. It describes itself as Montessori-inspired, not as a
+          certified Montessori school.
+        </p>
+        <p class="location__body">
+          Classrooms are screen-free. Children spend their time with people,
+          objects, language, movement, creative work, and practical activity.
+          Read more about <a href="/approach/">Arkley’s approach</a> or use the
+          <a href="/blog/screen-free-preschool-what-it-means/"> screen-free preschool guide</a>
+          before your visit.
+        </p>
+      </div>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/home-painting.jpg"
+          alt="Children using paint and real art materials with an Arkley educator"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="chandanagar-grades-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Current Stages</p>
+        <h2 id="chandanagar-grades-heading" class="title-lg">From a first group experience into the primary years.</h2>
+      </div>
+      <ul class="grades reveal" aria-label="Grades currently offered">
+        {GRADES.map((grade) => <li class="grades__item">{grade}</li>)}
+      </ul>
+      <p class="location__body reveal">
+        Grade 2 is Arkley’s highest offered grade today. See the approximate
+        age ranges and enrolment steps on <a href="/admissions/">Admissions</a>,
+        or read the <a href="/blog/preschool-readiness-checklist/">preschool
+        readiness checklist</a> before choosing a starting stage.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="chandanagar-faq-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Questions From Chandanagar Families</p>
+        <h2 id="chandanagar-faq-heading" class="title-lg">Location, stages, and the visit.</h2>
+      </div>
+      <div class="faq reveal">
+        {
+          faqs.map((faq) => (
+            <details class="faq__item">
+              <summary class="faq__q">{faq.q}</summary>
+              <p class="faq__a">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="chandanagar-cta">
+    <div class="container cta-strip__inner">
+      <div>
+        <h2 id="chandanagar-cta" class="title-md">See the Madeenaguda campus for yourself.</h2>
+        <p class="cta-strip__note">Visit once, test your route, and ask the questions that matter to your family.</p>
+      </div>
+      <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .location,
+  .learning,
+  .visit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+  }
+
+  .location .eyebrow,
+  .learning .eyebrow,
+  .visit .eyebrow {
+    margin-bottom: 0.9rem;
+  }
+
+  .location h2,
+  .learning h2,
+  .visit h2 {
+    margin-bottom: 1.1rem;
+  }
+
+  .location__address {
+    font-style: normal;
+    display: grid;
+    gap: 0.15rem;
+    color: var(--ink-muted);
+    max-width: 34rem;
+    margin-top: 1.2rem;
+  }
+
+  .location__address strong {
+    color: var(--pine);
+    margin-bottom: 0.25rem;
+  }
+
+  .location__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+  }
+
+  .location__body {
+    color: var(--ink-muted);
+    max-width: 46rem;
+  }
+
+  .location__body + .location__body {
+    margin-top: 1rem;
+  }
+
+  .checklist {
+    margin: 0;
+    padding: 1.5rem 1.5rem 1.5rem 3rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .checklist li + li {
+    margin-top: 0.75rem;
+  }
+
+  .grades {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .grades__item {
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--pine-deep);
+    font-size: 0.9375rem;
+    font-weight: 550;
+  }
+
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 50rem;
+  }
+
+  .faq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+
+  .faq__q {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 550;
+    color: var(--pine);
+    cursor: pointer;
+  }
+
+  .faq__a {
+    color: var(--ink-muted);
+    margin-top: 0.75rem;
+  }
+
+  .section--tight {
+    padding-top: 0;
+  }
+
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .cta-strip__note {
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+    max-width: 34rem;
+  }
+
+  @media (max-width: 56rem) {
+    .location,
+    .learning,
+    .visit {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
