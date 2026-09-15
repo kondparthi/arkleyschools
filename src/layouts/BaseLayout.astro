@@ -74,6 +74,51 @@ const websiteSchema = {
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
+    <style>
+      .mobile-action-bar {
+        display: none;
+      }
+
+      @media (max-width: 56rem) {
+        .mobile-action-bar {
+          display: grid;
+          grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+          gap: 0.65rem;
+          position: fixed;
+          right: 0;
+          bottom: 0;
+          left: 0;
+          z-index: 45;
+          padding: 0.65rem var(--gutter) calc(0.65rem + env(safe-area-inset-bottom));
+          background: rgba(242, 241, 234, 0.96);
+          border-top: 1px solid var(--line);
+          box-shadow: 0 -8px 24px -18px rgba(47, 58, 41, 0.45);
+          backdrop-filter: blur(10px);
+        }
+
+        .mobile-action-bar__link,
+        .mobile-action-bar__cta {
+          min-height: 2.9rem;
+        }
+
+        .mobile-action-bar__link {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          border: 1.5px solid var(--pine-soft);
+          border-radius: var(--radius);
+          color: var(--pine);
+          font-size: 0.9rem;
+          font-weight: 600;
+          text-decoration: none;
+        }
+
+        .mobile-action-bar__link:hover {
+          background: var(--pine);
+          color: #fdf8f0;
+        }
+      }
+    </style>
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
@@ -81,6 +126,10 @@ const websiteSchema = {
     <main id="main">
       <slot />
     </main>
+    <div class="mobile-action-bar" aria-label="Quick actions">
+      <a href={`tel:${SCHOOL_PHONE_TEL}`} class="mobile-action-bar__link">Call us</a>
+      <a href="/contact/" class="btn btn--primary mobile-action-bar__cta">Book a Visit</a>
+    </div>
     <Footer />
     <script>
       // Subtle scroll-reveal; content stays visible without JS or with reduced motion.
