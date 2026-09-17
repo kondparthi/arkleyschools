@@ -1,0 +1,398 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SchoolPhoto from '../../components/SchoolPhoto.astro';
+import {
+  GRADES,
+  MADEENAGUDA_ADDRESS_LINES,
+  SCHOOL_PHONE_DISPLAY,
+  SCHOOL_PHONE_TEL,
+} from '../../data/school';
+
+/**
+ * Local-intent page for families searching across the wider Serilingampally
+ * area. Arkley has one campus, in Madeenaguda. Do not imply a second branch,
+ * publish an unverified journey time, or claim transport is available.
+ */
+
+const comparisonPoints = [
+  {
+    title: 'Confirm the real campus',
+    body: 'A broad “school in Serilingampally” search can cover several neighbourhoods. Arkley has one campus, on Manjeera Pipeline Road in Madeenaguda beside Vijetha Super Market.',
+  },
+  {
+    title: 'Match the child to the stage',
+    body: 'Compare the classroom and expectations for the stage your child needs now. Arkley currently offers Playgroup, Nursery, LKG/PP1, UKG/PP2, Grade 1, and Grade 2.',
+  },
+  {
+    title: 'See a normal school day',
+    body: 'Visit while children are learning so you can observe the materials, conversations, movement, transitions, and adult guidance that shape an ordinary day.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Where is Arkley Schools in the Serilingampally area?',
+    a: 'Arkley Schools has one campus on Manjeera Pipeline Road in Madeenaguda, beside Vijetha Super Market. There is no separate Serilingampally branch.',
+  },
+  {
+    q: 'Does Arkley offer play school, nursery, LKG and UKG?',
+    a: `Arkley currently offers ${GRADES.join(', ')}. Grade 2 is the highest grade offered today. Families can compare the stages and current age guidance on the Admissions page.`,
+  },
+  {
+    q: 'Is Arkley a Montessori school?',
+    a: 'Arkley describes its approach as Montessori-inspired, not Montessori-certified. Classrooms use ordered environments, real materials, meaningful choices, and freedom within clear limits.',
+  },
+  {
+    q: 'Is classroom learning screen-free?',
+    a: 'Yes. Arkley describes its classrooms as intentionally screen-free, with conversation, stories, movement, hands-on materials, and purposeful play filling the school day.',
+  },
+  {
+    q: 'Can families visit before applying?',
+    a: 'Yes. Visits are by appointment so families can see the Madeenaguda campus, ask about the right stage, and decide whether the school and daily journey work for them.',
+  },
+];
+---
+
+<BaseLayout
+  title="Preschool in Serilingampally Area | Arkley Schools"
+  description="Explore Arkley Schools in Madeenaguda for Serilingampally families seeking play school, nursery, LKG, UKG or primary classes through Grade 2."
+>
+  <PageHero
+    eyebrow="For families across Serilingampally"
+    title="A Madeenaguda preschool for the wider Serilingampally area."
+    lead="Arkley Schools has one campus on Manjeera Pipeline Road in Madeenaguda. Families comparing play schools, nursery, kindergarten, LKG, UKG, or the first primary grades can visit the classrooms and decide with the real location in view."
+  />
+
+  <section class="section" aria-labelledby="serilingampally-location-heading">
+    <div class="container location">
+      <div class="reveal">
+        <p class="eyebrow">One Campus, Clearly Located</p>
+        <h2 id="serilingampally-location-heading" class="title-lg">
+          In Madeenaguda—not a separate Serilingampally branch.
+        </h2>
+        <p class="location__body">
+          Serilingampally is a broad part of west Hyderabad, so a local school
+          search can include several neighbourhoods. Arkley is physically in
+          Madeenaguda. We state that plainly so parents can check the actual
+          route from home or work before making an admissions decision.
+        </p>
+        <address class="location__address">
+          <strong>Arkley Schools, Madeenaguda</strong>
+          {MADEENAGUDA_ADDRESS_LINES.map((line) => <span>{line}</span>)}
+          <span>
+            Phone: <a href={`tel:${SCHOOL_PHONE_TEL}`}>{SCHOOL_PHONE_DISPLAY}</a>
+          </span>
+        </address>
+        <div class="location__actions">
+          <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+          <a href="/locations/madeenaguda/" class="btn btn--outline">See Campus Details</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/home-child-learning.jpg"
+          alt="A child using hands-on learning materials at Arkley Schools in Madeenaguda"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="serilingampally-compare-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Choosing a Local School</p>
+        <h2 id="serilingampally-compare-heading" class="title-lg">
+          Three checks before you shortlist a school.
+        </h2>
+      </div>
+      <div class="decision-grid">
+        {
+          comparisonPoints.map((point, index) => (
+            <article class="card decision reveal">
+              <span class="decision__number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3>{point.title}</h3>
+              <p>{point.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="location__body reveal comparison-note">
+        Use the full <a href="/blog/how-to-choose-preschool-near-madeenaguda/">preschool
+        visit checklist</a> to compare the classroom, routine, commute, and parent
+        communication rather than choosing from a search result alone.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="serilingampally-grades-heading">
+    <div class="container learning">
+      <div class="reveal">
+        <p class="eyebrow">Playgroup Through Primary</p>
+        <h2 id="serilingampally-grades-heading" class="title-lg">
+          Play school, nursery, kindergarten, LKG, UKG, and Grades 1–2.
+        </h2>
+        <p class="location__body">
+          Search terms differ from family to family. Some parents say play school
+          or nursery; others look for kindergarten, LKG, PP1, UKG, or PP2. Arkley
+          uses the verified stage names below and currently continues through
+          Grade 2.
+        </p>
+        <ul class="grades" aria-label="Grades currently offered">
+          {GRADES.map((grade) => <li class="grades__item">{grade}</li>)}
+        </ul>
+        <p class="location__body">
+          Review current stage guidance and the visit process on
+          <a href="/admissions/"> Admissions</a>. The
+          <a href="/blog/playgroup-vs-nursery/"> Playgroup vs Nursery</a> and
+          <a href="/blog/lkg-vs-ukg-pp1-vs-pp2/"> LKG vs UKG</a> guides can help
+          you prepare the right questions before the visit.
+        </p>
+      </div>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/child-reading.jpg"
+          alt="A child reading independently during the school day at Arkley Schools"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="serilingampally-approach-heading">
+    <div class="container approach-grid">
+      <div class="reveal">
+        <p class="eyebrow">What the Search Result Cannot Show</p>
+        <h2 id="serilingampally-approach-heading" class="title-lg">
+          Montessori-inspired and intentionally screen-free.
+        </h2>
+        <p class="location__body">
+          Arkley describes its classrooms as Montessori-inspired rather than
+          Montessori-certified. Children work with real materials in ordered
+          spaces, make meaningful choices within clear limits, and learn through
+          conversation, movement, stories, and purposeful play.
+        </p>
+        <p class="location__body">
+          The classrooms are intentionally screen-free. Parents can read the
+          complete <a href="/approach/">learning approach</a>, see the
+          <a href="/blog/preschool-daily-routine/">preschool daily routine guide</a>,
+          and then visit to see whether the practice matches what they value.
+        </p>
+      </div>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/home-story-time.jpg"
+          alt="Children listening and talking together during story time at Arkley Schools"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="serilingampally-faq-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Questions From Local Families</p>
+        <h2 id="serilingampally-faq-heading" class="title-lg">
+          Location, stages, approach, and visiting.
+        </h2>
+      </div>
+      <div class="faq reveal">
+        {
+          faqs.map((faq) => (
+            <details class="faq__item">
+              <summary class="faq__q">{faq.q}</summary>
+              <p class="faq__a">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="serilingampally-cta">
+    <div class="container cta-strip__inner">
+      <div>
+        <h2 id="serilingampally-cta" class="title-md">See the Madeenaguda campus yourself.</h2>
+        <p class="cta-strip__note">
+          Book a visit, test the real weekday route, and ask which stage fits your child.
+        </p>
+      </div>
+      <div class="cta-strip__actions">
+        <a href={`tel:${SCHOOL_PHONE_TEL}`} class="btn btn--outline">Call {SCHOOL_PHONE_DISPLAY}</a>
+        <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .location,
+  .learning,
+  .approach-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+  }
+
+  .location .eyebrow,
+  .learning .eyebrow,
+  .approach-grid .eyebrow {
+    margin-bottom: 0.9rem;
+  }
+
+  .location h2,
+  .learning h2,
+  .approach-grid h2 {
+    margin-bottom: 1.1rem;
+  }
+
+  .location__address {
+    font-style: normal;
+    display: grid;
+    gap: 0.15rem;
+    color: var(--ink-muted);
+    max-width: 34rem;
+    margin-top: 1.2rem;
+  }
+
+  .location__address strong {
+    color: var(--pine);
+    margin-bottom: 0.25rem;
+  }
+
+  .location__address a,
+  .location__body a {
+    color: var(--clay);
+    font-weight: 550;
+  }
+
+  .location__actions,
+  .cta-strip__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+  }
+
+  .location__body {
+    color: var(--ink-muted);
+    max-width: 48rem;
+  }
+
+  .location__body + .location__body {
+    margin-top: 1rem;
+  }
+
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .decision {
+    padding: 1.5rem;
+  }
+
+  .decision__number {
+    color: var(--clay);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+  }
+
+  .decision h3 {
+    margin-top: 0.7rem;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--pine);
+  }
+
+  .decision p {
+    margin-top: 0.7rem;
+    color: var(--ink-muted);
+  }
+
+  .comparison-note {
+    margin-top: 1.4rem;
+  }
+
+  .grades {
+    list-style: none;
+    padding: 0;
+    margin: 1.4rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .grades__item {
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--pine-deep);
+    font-size: 0.9375rem;
+    font-weight: 550;
+  }
+
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 52rem;
+  }
+
+  .faq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+
+  .faq__q {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 550;
+    color: var(--pine);
+    cursor: pointer;
+  }
+
+  .faq__a {
+    color: var(--ink-muted);
+    margin-top: 0.75rem;
+  }
+
+  .section--tight {
+    padding-top: 0;
+  }
+
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .cta-strip__note {
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+    max-width: 34rem;
+  }
+
+  .cta-strip__actions {
+    margin-top: 0;
+  }
+
+  @media (max-width: 56rem) {
+    .location,
+    .learning,
+    .approach-grid,
+    .decision-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

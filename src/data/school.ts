@@ -142,4 +142,11 @@ export const LOCATION_PAGES = [
     alternateSpellings: ['Bachupalli', 'Bachupally'],
     navLabel: 'Bachupally',
   },
+  {
+    slug: 'serilingampally',
+    name: 'Serilingampally',
+    campus: false,
+    alternateSpellings: ['Serilingampally', 'Serilingampalle'],
+    navLabel: 'Serilingampally',
+  },
 ] as const;
