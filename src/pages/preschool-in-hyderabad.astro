@@ -1,0 +1,281 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SchoolPhoto from '../components/SchoolPhoto.astro';
+
+const neighbourhoods = [
+  { name: 'Madeenaguda', href: '/locations/madeenaguda/' },
+  { name: 'Miyapur', href: '/locations/miyapur/' },
+  { name: 'Hafeezpet', href: '/locations/hafeezpet/' },
+  { name: 'Chandanagar', href: '/locations/chandanagar/' },
+  { name: 'Bachupally', href: '/locations/bachupally/' },
+];
+---
+
+<BaseLayout
+  title="Preschool & Primary School in Hyderabad | Arkley Schools"
+  description="Learn about Arkley Schools, a Montessori-inspired, screen-free preschool and primary school in Hyderabad, with its current campus in Madeenaguda serving families from west Hyderabad."
+>
+  <PageHero
+    eyebrow="Arkley Schools in Hyderabad"
+    title="A thoughtful preschool and primary school in Hyderabad."
+    lead="Arkley Schools is building a trusted Hyderabad school community from its current Madeenaguda campus, with learning from Playgroup through Grade 2. We welcome families from across west Hyderabad and will announce future campuses when they are open."
+  />
+
+  <section class="section" aria-labelledby="current-campus-heading">
+    <div class="container campus-grid">
+      <div class="reveal">
+        <p class="eyebrow">Start With The Facts</p>
+        <h2 id="current-campus-heading" class="title-lg">One current campus, clearly located.</h2>
+        <p class="body-copy">
+          Arkley Schools currently operates from one campus on Manjeera Pipeline
+          Road in Madeenaguda, Hyderabad. This page is for families searching
+          for a preschool or primary school in Hyderabad, while our
+          <a href="/locations/">neighbourhood pages</a> help families decide
+          whether the real journey from their home works.
+        </p>
+        <p class="body-copy">
+          We will add a dedicated branch page only when a future Arkley campus
+          has a verified location and is ready to welcome families. Until then,
+          no neighbourhood page should be mistaken for a branch.
+        </p>
+        <div class="actions">
+          <a href="/locations/madeenaguda/" class="btn btn--primary">See the Madeenaguda campus</a>
+          <a href="/contact/" class="btn btn--outline">Book a Visit</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/home-child-learning.jpg"
+          alt="A child working with hands-on learning materials at Arkley Schools"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="approach-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What Arkley Offers</p>
+        <h2 id="approach-heading" class="title-lg">A calm, hands-on start for the early years.</h2>
+        <p class="lead">
+          Families comparing schools in Hyderabad can see what Arkley actually
+          offers today, rather than relying on a generic promise.
+        </p>
+      </div>
+      <div class="feature-grid">
+        <article class="card feature reveal">
+          <h3>Playgroup through Grade 2</h3>
+          <p>
+            Children can begin in Playgroup and continue through the early
+            primary years. See the current stages and enrolment steps on
+            <a href="/admissions/">Admissions</a>.
+          </p>
+        </article>
+        <article class="card feature reveal">
+          <h3>Montessori-inspired learning</h3>
+          <p>
+            Children work with real materials, meaningful choices, conversation,
+            movement, and purposeful activity. Read the full
+            <a href="/approach/">Arkley approach</a>.
+          </p>
+        </article>
+        <article class="card feature reveal">
+          <h3>Intentionally screen-free classrooms</h3>
+          <p>
+            The classroom experience is built around people, materials,
+            language, creativity, and active discovery, not screens.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="neighbourhood-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">West Hyderabad Catchment</p>
+        <h2 id="neighbourhood-heading" class="title-lg">See whether the Madeenaguda campus fits your route.</h2>
+        <p class="lead">
+          These pages answer practical questions for families coming from nearby
+          areas. They describe the same school and do not represent separate
+          branches.
+        </p>
+      </div>
+      <ul class="area-grid reveal" aria-label="Arkley Schools neighbourhood pages">
+        {neighbourhoods.map((neighbourhood) => (
+          <li>
+            <a href={neighbourhood.href}>{neighbourhood.name}<span aria-hidden="true"> →</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="future-heading">
+    <div class="container future">
+      <div class="reveal">
+        <p class="eyebrow">Growing Carefully</p>
+        <h2 id="future-heading" class="title-lg">A Hyderabad brand that can grow with the right facts.</h2>
+        <p class="body-copy">
+          A strong school brand is built through a consistent experience, useful
+          guidance for parents, and clear information about every real campus.
+          As Arkley expands, each new branch will receive its own accurate page,
+          local contact details, photos, and visit information.
+        </p>
+        <p class="body-copy">
+          For now, families can explore
+          <a href="/activities/">Arkley activities</a>, learn about the
+          <a href="/life-at-arkley/">school day</a>, and book a visit to the
+          Madeenaguda campus.
+        </p>
+      </div>
+      <div class="future__panel card reveal">
+        <strong>Current campus</strong>
+        <span>Madeenaguda, Hyderabad</span>
+        <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="hyderabad-cta">
+    <div class="container cta-strip__inner">
+      <div>
+        <h2 id="hyderabad-cta" class="title-md">Looking for a school in Hyderabad?</h2>
+        <p class="cta-strip__note">
+          See the campus, ask your questions, and decide whether Arkley is right for your child.
+        </p>
+      </div>
+      <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .body-copy {
+    color: var(--ink-muted);
+    max-width: 43rem;
+  }
+
+  .body-copy + .body-copy {
+    margin-top: 1rem;
+  }
+
+  .campus-grid,
+  .future {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .campus-grid h2,
+  .future h2 {
+    margin-bottom: 1.1rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .feature h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .feature p {
+    color: var(--ink-muted);
+  }
+
+  .area-grid {
+    list-style: none;
+    padding: 0;
+    margin: 1.6rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.85rem;
+  }
+
+  .area-grid a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 4.5rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--pine);
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition: border-color 200ms var(--ease-out), color 200ms var(--ease-out);
+  }
+
+  .area-grid a:hover {
+    border-color: var(--clay);
+    color: var(--clay);
+  }
+
+  .future__panel {
+    display: grid;
+    gap: 0.5rem;
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+  }
+
+  .future__panel strong {
+    color: var(--clay);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .future__panel span {
+    color: var(--pine);
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+  }
+
+  .future__panel .btn {
+    justify-self: start;
+    margin-top: 1rem;
+  }
+
+  .section--tight {
+    padding-top: 0;
+  }
+
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .cta-strip__note {
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+    max-width: 34rem;
+  }
+
+  @media (max-width: 56rem) {
+    .campus-grid,
+    .future,
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
