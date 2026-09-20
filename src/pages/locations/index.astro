@@ -28,8 +28,8 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout
-  title="Preschool Locations in Hyderabad | Arkley Schools"
-  description="Find Arkley Schools in Madeenaguda, Hyderabad, and see how families from Miyapur, Hafeezpet, Chandanagar, Bachupally, Nizampet, and nearby areas reach us."
+  title="Preschool Near Miyapur, Hafeezpet & Chandanagar | Arkley Schools"
+  description="Find Arkley Schools’ Madeenaguda campus and see how families from Miyapur, Hafeezpet, Chandanagar, Bachupally, Nizampet, and nearby west Hyderabad reach us."
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} slot="head" />
 
@@ -38,6 +38,22 @@ const breadcrumbSchema = {
     title="One school, in Madeenaguda."
     lead="Arkley has a single campus on Manjeera Pipeline Road. Families travel to us from across west Hyderabad, and these pages are written for the neighbourhoods they come from."
   />
+
+  <section class="section section--soft" aria-labelledby="hyderabad-heading">
+    <div class="container citywide">
+      <div>
+        <p class="eyebrow">For Families Across Hyderabad</p>
+        <h2 id="hyderabad-heading" class="title-lg">Explore Arkley Schools in Hyderabad.</h2>
+        <p class="citywide__body">
+          Arkley is building a trusted Hyderabad school community from its
+          current Madeenaguda campus. Learn about our learning approach, current
+          grades, activities, and future growth without confusing catchment
+          areas with branches.
+        </p>
+      </div>
+      <a href="/preschool-in-hyderabad/" class="btn btn--primary">Explore Arkley in Hyderabad</a>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="campus-heading">
     <div class="container">
@@ -110,6 +126,20 @@ const breadcrumbSchema = {
 </BaseLayout>
 
 <style>
+  .citywide {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+  }
+
+  .citywide__body {
+    color: var(--ink-muted);
+    max-width: 44rem;
+    margin-top: 0.8rem;
+  }
+
   .campus__address {
     font-style: normal;
     display: grid;
