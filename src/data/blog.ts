@@ -97,5 +97,32 @@ export const blogPosts = [
     "category": "Choosing a School",
     "readingTime": "5 min read",
     "order": 11
+  },
+  {
+    "slug": "preschool-lunchbox-ideas",
+    "title": "Preschool Lunchbox Ideas: A Practical Indian Parent Guide",
+    "h1": "Preschool Lunchbox Ideas: Simple, Safe and Child-Friendly",
+    "description": "Pack a preschool lunchbox your child can manage: simple portions, familiar foods, food safety, allergies, labelling, and questions to ask the school.",
+    "category": "Parent Guide",
+    "readingTime": "6 min read",
+    "order": 12
+  },
+  {
+    "slug": "preschool-sleep-routine",
+    "title": "Preschool Sleep Routine: Calmer Bedtimes and School Mornings",
+    "h1": "Preschool Sleep Routine: Helping Children Wake Ready for School",
+    "description": "Build a preschool sleep routine with a steady wake time, a calm screen-free wind-down, gradual changes, and useful school communication.",
+    "category": "Family Routines",
+    "readingTime": "5 min read",
+    "order": 13
+  },
+  {
+    "slug": "preschool-parent-teacher-meeting-questions",
+    "title": "Preschool Parent-Teacher Meeting: Questions That Help",
+    "h1": "Preschool Parent-Teacher Meeting Questions: A Practical Guide",
+    "description": "Prepare for a useful preschool parent-teacher meeting with questions about adjustment, play, communication, independence, strengths, and next steps.",
+    "category": "Parent Partnership",
+    "readingTime": "6 min read",
+    "order": 14
   }
 ] as const;
