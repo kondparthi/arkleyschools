@@ -8,6 +8,8 @@ import {
   GRADES,
   MADEENAGUDA_ADDRESS_LINES,
   MADEENAGUDA_POSTAL_ADDRESS,
+  SCHOOL_PHONE_DISPLAY,
+  SCHOOL_PHONE_TEL,
 } from '../../data/school';
 
 /**
@@ -89,8 +91,8 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="Preschool near Hafeezpet, Hyderabad | Arkley Schools"
-  description="Looking for a preschool near Hafeezpet? Arkley Schools in Madeenaguda offers Montessori-inspired, screen-free learning from Playgroup to Grade 2."
+  title="Preschool & Primary School near Hafeezpet | Arkley"
+  description="Looking for a preschool, play school or primary school near Hafeezpet (Hafzpet)? Arkley offers Playgroup to Grade 2. Call +91 90635 51185."
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(schoolSchema)} slot="head" />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} slot="head" />
@@ -98,8 +100,8 @@ const faqSchema = {
 
   <PageHero
     eyebrow="For families in Hafeezpet"
-    title="A preschool near Hafeezpet, built around calm."
-    lead="Arkley Schools sits just along the road in Madeenaguda, close enough to Hafeezpet to fit into a normal weekday morning. Playgroup through Grade 2, Montessori-inspired and entirely screen-free."
+    title="Preschool and primary school near Hafeezpet."
+    lead="Arkley Schools in Madeenaguda welcomes Hafeezpet families for Playgroup, Nursery, LKG, UKG, Grade 1 and Grade 2, with Montessori-inspired, entirely screen-free learning."
   />
 
   <section class="section" aria-labelledby="where-heading">
@@ -112,15 +114,18 @@ const faqSchema = {
           rather than in Hafeezpet itself. The two neighbourhoods sit beside one
           another in the Serilingampally part of west Hyderabad, so for most
           families in Hafeezpet we are a short drive along Manjeera Pipeline Road.
+          Parents may also see the area written as Hafizpet or Hafzpet in directories
+          and searches; both refer to the same nearby neighbourhood.
         </p>
         <address class="location__address">
           <strong>Arkley Schools, Madeenaguda</strong>
           {MADEENAGUDA_ADDRESS_LINES.map((line) => <span>{line}</span>)}
         </address>
         <p class="location__note">
-          Look for us beside Vijetha Super Market. Visits are by appointment, and
-          we are glad to talk through the drive from your side of Hafeezpet when
-          you book.
+          Look for us beside Vijetha Super Market. For current admissions or visit
+          questions, call <a href={`tel:${SCHOOL_PHONE_TEL}`}>{SCHOOL_PHONE_DISPLAY}</a>
+          or use the booking form. We are glad to talk through the drive from your
+          side of Hafeezpet when you contact us.
         </p>
         <div class="location__actions">
           <a href="/contact/" class="btn btn--primary">Book a Visit</a>
@@ -140,7 +145,7 @@ const faqSchema = {
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Current Grades</p>
-        <h2 id="grades-heading" class="title-lg">From playgroup to Grade 2.</h2>
+        <h2 id="grades-heading" class="title-lg">Playgroup, Nursery, LKG, UKG and primary grades.</h2>
       </div>
       <ul class="grades reveal" aria-label="Grades currently offered">
         {GRADES.map((grade) => <li class="grades__item">{grade}</li>)}
