@@ -151,7 +151,10 @@ const SCHOOL_INTENT =
  * permanently unconvertible and must never be counted toward the goal.
  * "tadika" is Malay for kindergarten and pulls in Malaysian searches.
  */
-const COLLISION = /ardsley|ackley|panthers|tadika|barnet/i;
+const COLLISION = /ardsley|ackley|panthers|tadika|barnet|ekya|arya school|kriya school|aero kids|aki international|aprs schools/i;
+
+/** Queries that are not prospective parent searches. */
+const NON_PROSPECT = /teacher jobs?|school jobs?|vacanc(?:y|ies)|recruitment|today schools? (?:are )?open|school(?:s)? open(?:ing)? (?:today|tomorrow)|open or not/i;
 
 /** Arkley or the previous identity the school traded under. */
 const BRAND = /arkley|arkely|paatashala|pathashala/i;
@@ -162,6 +165,7 @@ function isLocalQuery(value) {
 
 function classify(query) {
   if (BRAND.test(query)) return "brand";
+  if (NON_PROSPECT.test(query)) return "unrelated";
   if (COLLISION.test(query)) return "collision";
   if (LOCAL_AREA.test(query) || SCHOOL_INTENT.test(query)) return "discovery";
   return "unrelated";
