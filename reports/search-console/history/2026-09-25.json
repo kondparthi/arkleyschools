@@ -1,0 +1,857 @@
+{
+  "generatedAt": "2026-09-28T20:18:11.784Z",
+  "siteUrl": "sc-domain:arkleyschools.com",
+  "aggregation": {
+    "summary": "byProperty",
+    "queries": "byProperty",
+    "pages": "byPage"
+  },
+  "latest": {
+    "startDate": "2026-08-29",
+    "endDate": "2026-09-25",
+    "metrics": {
+      "hasData": true,
+      "clicks": 27,
+      "impressions": 488,
+      "ctr": 0.055327868852459015,
+      "position": 5.850409836065574
+    }
+  },
+  "previous": {
+    "startDate": "2026-08-01",
+    "endDate": "2026-08-28",
+    "metrics": {
+      "hasData": true,
+      "clicks": 33,
+      "impressions": 376,
+      "ctr": 0.08776595744680851,
+      "position": 5.98936170212766
+    }
+  },
+  "goal": {
+    "discoveryQueries": 23,
+    "discoveryImpressions": 29,
+    "discoveryClicks": 0,
+    "onFrontPage": 13,
+    "onFrontPageQueries": [
+      {
+        "query": "play school hyderabad",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "query": "play schools near me",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 8.5
+      },
+      {
+        "query": "pre primary school near me",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 2.5
+      },
+      {
+        "query": "best play school in hyderabad",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "query": "inclusive schools in hyderabad",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "query": "pipeline school near me",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "query": "play school near me",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "query": "playschools near me",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "query": "pre primary schools in hafeezpet hyderabad with phone number",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "query": "pre primary schools near hafzpet, hyderabad with phone number",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "query": "preschools hyderabad",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "query": "schools hyderabad",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "query": "top play schools in hyderabad",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      }
+    ],
+    "strikingDistance": [
+      {
+        "query": "preschool and daycare near me",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 12
+      }
+    ],
+    "bestPosition": 1
+  },
+  "topQueries": [
+    {
+      "query": "arkley schools",
+      "clicks": 5,
+      "impressions": 56,
+      "ctr": 0.08928571428571429,
+      "position": 1.4464285714285714
+    },
+    {
+      "query": "ai ready school",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 7.45
+    },
+    {
+      "query": "arkley school",
+      "clicks": 10,
+      "impressions": 19,
+      "ctr": 0.5263157894736842,
+      "position": 1
+    },
+    {
+      "query": "ekya school hyderabad",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 1.8571428571428572
+    },
+    {
+      "query": "aris school",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 1.3333333333333333
+    },
+    {
+      "query": "schools near me",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 21
+    },
+    {
+      "query": "play school hyderabad",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "play schools near me",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "query": "pre primary school near me",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2.5
+    },
+    {
+      "query": "pre primary school vacancy near me",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "query": "schools in hafeezpet",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 51
+    },
+    {
+      "query": "aca school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "aero kids school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "aki international school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "alice school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "apley nursery",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 52
+    },
+    {
+      "query": "apq school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "aprs schools list",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "aradhya school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "arc schools",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "areca school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "arya school near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "auxiliary school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "beautiful primary school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "best play school in hyderabad",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "early bird school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "eerkkil chool",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "inclusive schools in hyderabad",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "k3 school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "kriya school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "life skills school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "pipeline school near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "play school near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "playschools near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "pre primary schools in hafeezpet hyderabad with phone number",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "pre primary schools in hafzpet hyderabad with phone number",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 41
+    },
+    {
+      "query": "pre primary schools near hafzpet, hyderabad with phone number",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "pre school in madeenaguda, hyderabad with phone number",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 21
+    },
+    {
+      "query": "pre school teacher jobs near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "preschool and daycare near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "preschool lunch box",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 29
+    },
+    {
+      "query": "preschool near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 40
+    },
+    {
+      "query": "preschools hyderabad",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "primary school nearby",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 95
+    },
+    {
+      "query": "qls school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "schools hyderabad",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "schools in serilingampally",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+    },
+    {
+      "query": "tadika",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "today schools are open or not in telangana",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "top play schools in hyderabad",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    }
+  ],
+  "topPages": [
+    {
+      "page": "https://www.arkleyschools.com/",
+      "clicks": 1,
+      "impressions": 379,
+      "ctr": 0.002638522427440633,
+      "position": 6.902374670184696
+    },
+    {
+      "page": "https://arkleyschools.com/locations/madeenaguda/",
+      "clicks": 1,
+      "impressions": 187,
+      "ctr": 0.0053475935828877,
+      "position": 4.6310160427807485
+    },
+    {
+      "page": "https://arkleyschools.com/",
+      "clicks": 23,
+      "impressions": 172,
+      "ctr": 0.13372093023255813,
+      "position": 2.3720930232558137
+    },
+    {
+      "page": "https://arkleyschools.com/locations/",
+      "clicks": 0,
+      "impressions": 121,
+      "ctr": 0,
+      "position": 4.37190082644628
+    },
+    {
+      "page": "https://arkleyschools.com/locations/bachupally/",
+      "clicks": 0,
+      "impressions": 100,
+      "ctr": 0,
+      "position": 3.92
+    },
+    {
+      "page": "https://arkleyschools.com/contact/",
+      "clicks": 2,
+      "impressions": 83,
+      "ctr": 0.024096385542168676,
+      "position": 3.6867469879518073
+    },
+    {
+      "page": "https://arkleyschools.com/about/",
+      "clicks": 0,
+      "impressions": 81,
+      "ctr": 0,
+      "position": 2.4567901234567904
+    },
+    {
+      "page": "https://arkleyschools.com/admissions/",
+      "clicks": 0,
+      "impressions": 80,
+      "ctr": 0,
+      "position": 3.7875
+    },
+    {
+      "page": "https://arkleyschools.com/blog/preschool-sleep-routine/",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 6.2727272727272725
+    },
+    {
+      "page": "https://arkleyschools.com/activities/",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 1.8333333333333335
+    },
+    {
+      "page": "https://arkleyschools.com/blog/preschool-parent-teacher-meeting-questions/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 5.2
+    },
+    {
+      "page": "https://arkleyschools.com/life-at-arkley/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 6.25
+    },
+    {
+      "page": "https://arkleyschools.com/locations/hafeezpet/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "page": "https://arkleyschools.com/preschool-in-hyderabad/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 28
+    },
+    {
+      "page": "https://arkleyschools.com/blog/preschool-lunchbox-ideas/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 29
+    }
+  ],
+  "localQueries": [
+    {
+      "query": "ekya school hyderabad",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 1.8571428571428572
+    },
+    {
+      "query": "play school hyderabad",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "schools in hafeezpet",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 51
+    },
+    {
+      "query": "best play school in hyderabad",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "inclusive schools in hyderabad",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "pre primary schools in hafeezpet hyderabad with phone number",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "pre primary schools in hafzpet hyderabad with phone number",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 41
+    },
+    {
+      "query": "pre primary schools near hafzpet, hyderabad with phone number",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "pre school in madeenaguda, hyderabad with phone number",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 21
+    },
+    {
+      "query": "preschools hyderabad",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "schools hyderabad",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "schools in serilingampally",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+    },
+    {
+      "query": "today schools are open or not in telangana",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "top play schools in hyderabad",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    }
+  ],
+  "devices": [
+    {
+      "device": "MOBILE",
+      "clicks": 20,
+      "impressions": 319,
+      "ctr": 0.06269592476489028,
+      "position": 4.579937304075235
+    },
+    {
+      "device": "DESKTOP",
+      "clicks": 7,
+      "impressions": 169,
+      "ctr": 0.04142011834319527,
+      "position": 8.248520710059172
+    }
+  ],
+  "countries": [
+    {
+      "country": "ind",
+      "clicks": 25,
+      "impressions": 437,
+      "ctr": 0.057208237986270026,
+      "position": 5.368421052631579
+    },
+    {
+      "country": "nld",
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 4
+    },
+    {
+      "country": "nor",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 2
+    },
+    {
+      "country": "bgd",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "country": "bwa",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "country": "can",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "country": "ecu",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "country": "esp",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "country": "eth",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "country": "gbr",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4.666666666666666
+    },
+    {
+      "country": "grd",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3.3333333333333335
+    },
+    {
+      "country": "idn",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "country": "irn",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 21
+    },
+    {
+      "country": "jpn",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4.666666666666666
+    },
+    {
+      "country": "nga",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "country": "per",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "country": "qat",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "country": "rus",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "country": "usa",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 14.833333333333334
+    },
+    {
+      "country": "vnm",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    }
+  ]
+}
