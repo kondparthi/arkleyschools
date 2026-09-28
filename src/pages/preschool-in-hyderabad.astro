@@ -92,6 +92,27 @@ const neighbourhoods = [
     </div>
   </section>
 
+  <section class="section section--soft" aria-labelledby="resources-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Parent Resources</p>
+        <h2 id="resources-heading" class="title-lg">Helpful guides for choosing a preschool.</h2>
+        <p class="lead">
+          Read practical guidance about preschool stages, school visits, daily routines,
+          and screen-free learning before you book a visit.
+        </p>
+      </div>
+      <ul class="resource-links">
+        <li><a href="/blog/how-to-choose-preschool-near-madeenaguda/">How to choose a preschool near Madeenaguda</a></li>
+        <li><a href="/blog/playgroup-vs-nursery/">Playgroup vs Nursery</a></li>
+        <li><a href="/blog/lkg-vs-ukg-pp1-vs-pp2/">LKG, UKG, PP1 and PP2 explained</a></li>
+        <li><a href="/blog/what-montessori-inspired-means/">What Montessori-inspired means</a></li>
+        <li><a href="/blog/screen-free-preschool-what-it-means/">What screen-free preschool means</a></li>
+        <li><a href="/blog/preschool-daily-routine/">A typical preschool daily routine</a></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="neighbourhood-heading">
     <div class="container">
       <div class="section-head">
@@ -250,6 +271,31 @@ const neighbourhoods = [
   .future__panel .btn {
     justify-self: start;
     margin-top: 1rem;
+  }
+
+  .resource-links {
+    list-style: none;
+    padding: 0;
+    margin: 1.6rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  .resource-links a {
+    display: block;
+    height: 100%;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--pine);
+    text-decoration: none;
+  }
+
+  .resource-links a:hover {
+    border-color: var(--clay);
+    color: var(--clay);
   }
 
   .section--tight {
