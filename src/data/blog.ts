@@ -124,5 +124,32 @@ export const blogPosts = [
     "category": "Parent Partnership",
     "readingTime": "6 min read",
     "order": 14
+  },
+  {
+    "slug": "bilingual-child-preschool-language-development",
+    "title": "Bilingual Children at Preschool: Language Development Guide",
+    "h1": "Bilingual Children at Preschool: How to Support Language Development",
+    "description": "Does learning two languages confuse a young child? Learn what is typical, how families can support both languages, and what to ask a preschool.",
+    "category": "Language Development",
+    "readingTime": "6 min read",
+    "order": 15
+  },
+  {
+    "slug": "toilet-training-before-preschool",
+    "title": "Toilet Training Before Preschool: A Calm Parent Guide",
+    "h1": "Toilet Training Before Preschool: Readiness, Accidents and School Questions",
+    "description": "Does a child need to be fully toilet trained before preschool? Prepare calmly, plan for accidents, and ask the school the right practical questions.",
+    "category": "Starting Preschool",
+    "readingTime": "6 min read",
+    "order": 16
+  },
+  {
+    "slug": "positive-discipline-for-preschoolers",
+    "title": "Positive Discipline for Preschoolers: A Practical Guide",
+    "h1": "Positive Discipline for Preschoolers: Clear Limits Without Shame",
+    "description": "Respond to tantrums, hitting and difficult behaviour with clear limits, calm consequences, connection and skills a young child can practise.",
+    "category": "Parent Guide",
+    "readingTime": "7 min read",
+    "order": 17
   }
 ] as const;
