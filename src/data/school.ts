@@ -143,6 +143,13 @@ export const LOCATION_PAGES = [
     navLabel: 'Bachupally',
   },
   {
+    slug: 'nizampet',
+    name: 'Nizampet',
+    campus: false,
+    alternateSpellings: ['Nizampet'],
+    navLabel: 'Nizampet',
+  },
+  {
     slug: 'serilingampally',
     name: 'Serilingampally',
     campus: false,

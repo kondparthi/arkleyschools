@@ -1,0 +1,352 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SchoolPhoto from '../../components/SchoolPhoto.astro';
+import {
+  GRADES,
+  MADEENAGUDA_ADDRESS_LINES,
+  SCHOOL_PHONE_DISPLAY,
+  SCHOOL_PHONE_TEL,
+} from '../../data/school';
+
+/**
+ * Catchment page for Nizampet families considering Arkley's single campus in
+ * Madeenaguda. Do not imply a Nizampet branch, school transport, or a fixed
+ * travel time.
+ */
+
+const stageGroups = [
+  {
+    title: 'Playgroup and Nursery',
+    body: 'A gentle first group experience built around language, movement, practical activity, play, and learning how to participate in a classroom rhythm.',
+  },
+  {
+    title: 'LKG / PP1 and UKG / PP2',
+    body: 'Kindergarten years that strengthen communication, independence, early literacy and numeracy, concentration, and confidence before primary school.',
+  },
+  {
+    title: 'Grade 1 and Grade 2',
+    body: 'The first primary years continue the same emphasis on strong foundations, hands-on learning, clear routines, and individual growth.',
+  },
+];
+
+const visitChecks = [
+  'Travel from your own Nizampet starting point at the time you would normally leave.',
+  'Ask who will handle arrival and collection on an ordinary weekday.',
+  'See whether the classroom stage matches your child’s current readiness.',
+  'Observe how educators speak with children and guide transitions.',
+  'Check whether the school’s screen-free, hands-on approach fits your family.',
+  'Ask what the next stage would look like if your child continues at Arkley.',
+];
+
+const faqs = [
+  {
+    q: 'Does Arkley Schools have a Nizampet branch?',
+    a: 'No. Arkley has one campus in Madeenaguda, on Manjeera Pipeline Road beside Vijetha Super Market. This page is for Nizampet families considering that campus.',
+  },
+  {
+    q: 'Which classes are available for Nizampet families?',
+    a: `Arkley currently offers ${GRADES.join(', ')}. Grade 2 is the highest grade offered today.`,
+  },
+  {
+    q: 'Is Arkley a Montessori school?',
+    a: 'Arkley is Montessori-inspired rather than described as Montessori-certified. Its classrooms use ordered environments, real materials, meaningful choice, repetition, and freedom within clear limits.',
+  },
+  {
+    q: 'How should we decide whether the daily journey works?',
+    a: 'Test the route from your own home during a normal weekday, then visit the Madeenaguda campus by appointment. Arkley does not publish a fixed travel time because it varies by starting point and traffic.',
+  },
+  {
+    q: 'How can we speak with the school?',
+    a: `Use the Book a Visit form or call ${SCHOOL_PHONE_DISPLAY}. The team can explain the current stages and arrange a campus visit.`,
+  },
+];
+---
+
+<BaseLayout
+  title="Preschool near Nizampet | Nursery, LKG & UKG at Arkley"
+  description="Nizampet families can visit Arkley’s Madeenaguda campus for Playgroup, Nursery, LKG, UKG and Grades 1–2 with Montessori-inspired, screen-free learning."
+>
+  <PageHero
+    eyebrow="For families in Nizampet"
+    title="A preschool near Nizampet, at our Madeenaguda campus."
+    lead="Arkley Schools welcomes Nizampet families looking for a calm, hands-on start from Playgroup through Grade 2. There is one Arkley campus, in Madeenaguda, so visit the real school and test the weekday journey before deciding."
+  />
+
+  <section class="section" aria-labelledby="nizampet-location-heading">
+    <div class="container location">
+      <div class="reveal">
+        <p class="eyebrow">One Campus, Clearly Located</p>
+        <h2 id="nizampet-location-heading" class="title-lg">In Madeenaguda, for families coming from Nizampet.</h2>
+        <p class="location__body">
+          Arkley is not a branch in Nizampet. The school is on Manjeera Pipeline
+          Road in Madeenaguda, beside Vijetha Super Market. Families should
+          check the route from their own home at a normal school-travel time
+          rather than relying on a generic distance estimate.
+        </p>
+        <address class="location__address">
+          <strong>Arkley Schools, Madeenaguda</strong>
+          {MADEENAGUDA_ADDRESS_LINES.map((line) => <span>{line}</span>)}
+          <span>
+            Phone: <a href={`tel:${SCHOOL_PHONE_TEL}`}>{SCHOOL_PHONE_DISPLAY}</a>
+          </span>
+        </address>
+        <div class="location__actions">
+          <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+          <a href="/locations/madeenaguda/" class="btn btn--outline">See Campus Details</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/home-child-learning.jpg"
+          alt="A child working with hands-on materials at Arkley Schools in Madeenaguda"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="nizampet-stages-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">A Path Through the Early Years</p>
+        <h2 id="nizampet-stages-heading" class="title-lg">Preschool, kindergarten, and the first primary grades.</h2>
+        <p class="section-head__body">
+          Families searching for a play school, nursery, LKG, or UKG near
+          Nizampet can compare a starting stage and the continuity that follows.
+        </p>
+      </div>
+      <div class="stage-grid">
+        {
+          stageGroups.map((stage) => (
+            <article class="card stage reveal">
+              <h3>{stage.title}</h3>
+              <p>{stage.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="location__body reveal stage-links">
+        See approximate age guidance and the enrolment process on
+        <a href="/admissions/"> Admissions</a>. You can also compare
+        <a href="/blog/playgroup-vs-nursery/"> Playgroup and Nursery</a> or
+        <a href="/blog/lkg-vs-ukg-pp1-vs-pp2/"> LKG/PP1 and UKG/PP2</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="nizampet-visit-heading">
+    <div class="container visit">
+      <div class="reveal">
+        <p class="eyebrow">Make the Visit Useful</p>
+        <h2 id="nizampet-visit-heading" class="title-lg">Test both the classroom and the weekday routine.</h2>
+        <p class="location__body">
+          A school can feel right during a quiet weekend tour but still be hard
+          to reach on an ordinary morning. Use one visit to assess the learning
+          environment and the real journey from Nizampet.
+        </p>
+      </div>
+      <ol class="checklist reveal">
+        {visitChecks.map((check) => <li>{check}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="nizampet-approach-heading">
+    <div class="container learning">
+      <div class="reveal">
+        <p class="eyebrow">What Children Experience</p>
+        <h2 id="nizampet-approach-heading" class="title-lg">Montessori-inspired and intentionally screen-free.</h2>
+        <p class="location__body">
+          Arkley uses real materials, conversation, movement, stories,
+          practical activity, and purposeful play. Children have meaningful
+          choices within a clear classroom rhythm, with educators nearby to
+          guide and observe.
+        </p>
+        <p class="location__body">
+          Learn what <a href="/approach/">Montessori-inspired means at Arkley</a>,
+          see <a href="/life-at-arkley/">how a school day unfolds</a>, and read
+          the <a href="/blog/screen-free-preschool-what-it-means/">screen-free
+          preschool guide</a> before your visit.
+        </p>
+      </div>
+      <div class="reveal">
+        <SchoolPhoto
+          src="/images/school/child-reading.jpg"
+          alt="A child reading independently during a screen-free school day at Arkley"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="nizampet-faq-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Questions From Nizampet Families</p>
+        <h2 id="nizampet-faq-heading" class="title-lg">Location, classes, approach, and visits.</h2>
+      </div>
+      <div class="faq reveal">
+        {
+          faqs.map((faq) => (
+            <details class="faq__item">
+              <summary class="faq__q">{faq.q}</summary>
+              <p class="faq__a">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="nizampet-cta">
+    <div class="container cta-strip__inner">
+      <div>
+        <h2 id="nizampet-cta" class="title-md">See the Madeenaguda campus and test your route.</h2>
+        <p class="cta-strip__note">
+          Visit once on a realistic weekday and decide whether Arkley fits your child and family.
+        </p>
+      </div>
+      <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .location,
+  .learning,
+  .visit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+  }
+
+  .location .eyebrow,
+  .learning .eyebrow,
+  .visit .eyebrow {
+    margin-bottom: 0.9rem;
+  }
+
+  .location h2,
+  .learning h2,
+  .visit h2 {
+    margin-bottom: 1.1rem;
+  }
+
+  .location__address {
+    font-style: normal;
+    display: grid;
+    gap: 0.15rem;
+    color: var(--ink-muted);
+    max-width: 34rem;
+    margin-top: 1.2rem;
+  }
+
+  .location__address strong {
+    color: var(--pine);
+    margin-bottom: 0.25rem;
+  }
+
+  .location__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+  }
+
+  .location__body,
+  .section-head__body {
+    color: var(--ink-muted);
+    max-width: 46rem;
+  }
+
+  .location__body + .location__body {
+    margin-top: 1rem;
+  }
+
+  .stage-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .stage h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .stage p {
+    color: var(--ink-muted);
+  }
+
+  .stage-links {
+    margin-top: 1.5rem;
+  }
+
+  .checklist {
+    margin: 0;
+    padding: 1.5rem 1.5rem 1.5rem 3rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .checklist li + li {
+    margin-top: 0.75rem;
+  }
+
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 50rem;
+  }
+
+  .faq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+
+  .faq__q {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 550;
+    color: var(--pine);
+    cursor: pointer;
+  }
+
+  .faq__a {
+    color: var(--ink-muted);
+    margin-top: 0.75rem;
+  }
+
+  .section--tight {
+    padding-top: 0;
+  }
+
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .cta-strip__note {
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+    max-width: 36rem;
+  }
+
+  @media (max-width: 56rem) {
+    .location,
+    .learning,
+    .visit,
+    .stage-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
