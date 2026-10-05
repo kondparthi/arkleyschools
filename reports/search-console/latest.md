@@ -1,48 +1,56 @@
 # Arkley Schools Search Console report
 
-Generated: 2026-09-28T20:18:11.784Z
+Generated: 2026-10-05T21:26:22.620Z
 Property: `sc-domain:arkleyschools.com`
 
-### Latest period (2026-08-29 to 2026-09-25)
-- Clicks: 27
-- Impressions: 488
-- CTR: 5.53%
-- Average position: 5.85
+### Latest period (2026-09-05 to 2026-10-02)
+- Clicks: 23
+- Impressions: 532
+- CTR: 4.32%
+- Average position: 5.54
 
-### Previous period (2026-08-01 to 2026-08-28)
-- Clicks: 33
-- Impressions: 376
-- CTR: 8.78%
-- Average position: 5.99
+### Previous period (2026-08-08 to 2026-09-04)
+- Clicks: 26
+- Impressions: 401
+- CTR: 6.48%
+- Average position: 7.50
 
 ## Goal: page-one visibility for discovery searches
 
 Brand searches are excluded. This tracks only people looking for a school,
 not people already looking for Arkley by name.
 
-- Discovery queries seen: 23
-- Discovery impressions: 29 (0 clicks)
-- **On page one (position <= 10): 13**
+- Discovery queries seen: 30
+- Discovery impressions: 41 (0 clicks)
+- **On page one (position <= 10): 18**
 - Best discovery position: 1.00
 
 On page one:
 
+- `best preschool near me` — position 5.50, 0 clicks
 - `play school hyderabad` — position 1.00, 0 clicks
 - `play schools near me` — position 8.50, 0 clicks
 - `pre primary school near me` — position 2.50, 0 clicks
 - `best play school in hyderabad` — position 1.00, 0 clicks
+- `best play schools near me` — position 7.00, 0 clicks
+- `best pre schools in hyderabad` — position 1.00, 0 clicks
 - `inclusive schools in hyderabad` — position 3.00, 0 clicks
-- `pipeline school near me` — position 2.00, 0 clicks
+- `kids school hyderabad` — position 1.00, 0 clicks
 - `play school near me` — position 6.00, 0 clicks
 - `playschools near me` — position 1.00, 0 clicks
 - `pre primary schools in hafeezpet hyderabad with phone number` — position 1.00, 0 clicks
 - `pre primary schools near hafzpet, hyderabad with phone number` — position 1.00, 0 clicks
+- `pre primary schools near me` — position 8.00, 0 clicks
+- `pre schools near by me` — position 9.00, 0 clicks
 - `preschools hyderabad` — position 2.00, 0 clicks
 - `schools hyderabad` — position 6.00, 0 clicks
 - `top play schools in hyderabad` — position 1.00, 0 clicks
 
 Striking distance (positions 11–20, closest to breaking through):
 
+- `schools near me` — position 17.00
+- `best school near me` — position 19.00
+- `good schools near me` — position 13.00
 - `preschool and daycare near me` — position 12.00
 
 ## Top queries
@@ -52,26 +60,26 @@ so these will always sum to less than the headline impressions.
 
 | Query | Type | Clicks | Impressions | CTR | Position |
 | --- | --- | ---: | ---: | ---: | ---: |
-| arkley schools | brand | 5 | 56 | 8.93% | 1.45 |
-| ai ready school | unrelated | 0 | 20 | 0.00% | 7.45 |
-| arkley school | brand | 10 | 19 | 52.63% | 1.00 |
-| ekya school hyderabad | collision | 0 | 7 | 0.00% | 1.86 |
+| arkley schools | brand | 5 | 31 | 16.13% | 1.03 |
+| arkley school | brand | 9 | 17 | 52.94% | 1.06 |
+| ai ready school | unrelated | 0 | 16 | 0.00% | 7.63 |
+| schools near me | discovery | 0 | 5 | 0.00% | 17.00 |
 | aris school | unrelated | 0 | 3 | 0.00% | 1.33 |
-| schools near me | discovery | 0 | 3 | 0.00% | 21.00 |
+| schools in hafeezpet | discovery | 0 | 3 | 0.00% | 44.67 |
+| best preschool in chanda nagar | discovery | 0 | 2 | 0.00% | 32.00 |
+| best preschool near me | discovery | 0 | 2 | 0.00% | 5.50 |
 | play school hyderabad | discovery | 0 | 2 | 0.00% | 1.00 |
 | play schools near me | discovery | 0 | 2 | 0.00% | 8.50 |
 | pre primary school near me | discovery | 0 | 2 | 0.00% | 2.50 |
 | pre primary school vacancy near me | unrelated | 0 | 2 | 0.00% | 3.50 |
-| schools in hafeezpet | discovery | 0 | 2 | 0.00% | 51.00 |
-| aca school | unrelated | 0 | 1 | 0.00% | 2.00 |
 | aero kids school | collision | 0 | 1 | 0.00% | 1.00 |
 | aki international school | collision | 0 | 1 | 0.00% | 3.00 |
-| alice school | unrelated | 0 | 1 | 0.00% | 2.00 |
-| apley nursery | discovery | 0 | 1 | 0.00% | 52.00 |
-| apq school | unrelated | 0 | 1 | 0.00% | 2.00 |
 | aprs schools list | collision | 0 | 1 | 0.00% | 4.00 |
 | aradhya school | unrelated | 0 | 1 | 0.00% | 2.00 |
 | arc schools | unrelated | 0 | 1 | 0.00% | 1.00 |
+| arya school near me | collision | 0 | 1 | 0.00% | 1.00 |
+| beautiful primary school | unrelated | 0 | 1 | 0.00% | 4.00 |
+| best play school in hyderabad | discovery | 0 | 1 | 0.00% | 1.00 |
 
 ## Top pages
 
@@ -81,31 +89,39 @@ figures are deliberately larger than the headline and are not comparable to it.
 
 | Page | Clicks | Impressions | CTR | Position |
 | --- | ---: | ---: | ---: | ---: |
-| https://www.arkleyschools.com/ | 1 | 379 | 0.26% | 6.90 |
-| https://arkleyschools.com/locations/madeenaguda/ | 1 | 187 | 0.53% | 4.63 |
-| https://arkleyschools.com/ | 23 | 172 | 13.37% | 2.37 |
-| https://arkleyschools.com/locations/ | 0 | 121 | 0.00% | 4.37 |
-| https://arkleyschools.com/locations/bachupally/ | 0 | 100 | 0.00% | 3.92 |
-| https://arkleyschools.com/contact/ | 2 | 83 | 2.41% | 3.69 |
-| https://arkleyschools.com/about/ | 0 | 81 | 0.00% | 2.46 |
-| https://arkleyschools.com/admissions/ | 0 | 80 | 0.00% | 3.79 |
-| https://arkleyschools.com/blog/preschool-sleep-routine/ | 0 | 22 | 0.00% | 6.27 |
-| https://arkleyschools.com/activities/ | 0 | 6 | 0.00% | 1.83 |
-| https://arkleyschools.com/blog/preschool-parent-teacher-meeting-questions/ | 0 | 5 | 0.00% | 5.20 |
-| https://arkleyschools.com/life-at-arkley/ | 0 | 4 | 0.00% | 6.25 |
+| https://www.arkleyschools.com/ | 0 | 381 | 0.00% | 6.23 |
+| https://arkleyschools.com/locations/madeenaguda/ | 1 | 173 | 0.58% | 4.06 |
+| https://arkleyschools.com/ | 20 | 158 | 12.66% | 2.13 |
+| https://arkleyschools.com/locations/ | 0 | 91 | 0.00% | 5.10 |
+| https://arkleyschools.com/locations/bachupally/ | 0 | 79 | 0.00% | 4.85 |
+| https://arkleyschools.com/contact/ | 2 | 54 | 3.70% | 4.56 |
+| https://arkleyschools.com/about/ | 0 | 52 | 0.00% | 2.71 |
+| https://arkleyschools.com/admissions/ | 0 | 52 | 0.00% | 4.94 |
+| https://arkleyschools.com/preschool-in-hyderabad/ | 0 | 31 | 0.00% | 5.61 |
+| https://arkleyschools.com/blog/preschool-parent-teacher-meeting-questions/ | 0 | 30 | 0.00% | 6.80 |
+| https://arkleyschools.com/blog/preschool-sleep-routine/ | 0 | 26 | 0.00% | 5.96 |
+| https://arkleyschools.com/locations/miyapur/ | 0 | 19 | 0.00% | 10.47 |
+| https://arkleyschools.com/locations/chandanagar/ | 0 | 17 | 0.00% | 14.18 |
+| https://arkleyschools.com/activities/ | 0 | 8 | 0.00% | 1.88 |
+| https://arkleyschools.com/blog/preschool-lunchbox-ideas/ | 0 | 5 | 0.00% | 29.00 |
+| https://arkleyschools.com/life-at-arkley/ | 0 | 4 | 0.00% | 8.75 |
 | https://arkleyschools.com/locations/hafeezpet/ | 0 | 2 | 0.00% | 12.00 |
-| https://arkleyschools.com/preschool-in-hyderabad/ | 0 | 2 | 0.00% | 28.00 |
-| https://arkleyschools.com/blog/preschool-lunchbox-ideas/ | 0 | 1 | 0.00% | 29.00 |
+| https://arkleyschools.com/blog/ | 0 | 1 | 0.00% | 47.00 |
+| https://www.arkleyschools.com/connect/parent-access | 0 | 1 | 0.00% | 1.00 |
+| https://www.arkleyschools.com/connect/set-password | 0 | 1 | 0.00% | 2.00 |
 
 ## Local query matches
 
 | Query | Clicks | Impressions | CTR | Position |
 | --- | ---: | ---: | ---: | ---: |
-| ekya school hyderabad | 0 | 7 | 0.00% | 1.86 |
+| schools in hafeezpet | 0 | 3 | 0.00% | 44.67 |
+| best preschool in chanda nagar | 0 | 2 | 0.00% | 32.00 |
 | play school hyderabad | 0 | 2 | 0.00% | 1.00 |
-| schools in hafeezpet | 0 | 2 | 0.00% | 51.00 |
 | best play school in hyderabad | 0 | 1 | 0.00% | 1.00 |
+| best pre schools in hyderabad | 0 | 1 | 0.00% | 1.00 |
+| ekya school hyderabad | 0 | 1 | 0.00% | 2.00 |
 | inclusive schools in hyderabad | 0 | 1 | 0.00% | 3.00 |
+| kids school hyderabad | 0 | 1 | 0.00% | 1.00 |
 | pre primary schools in hafeezpet hyderabad with phone number | 0 | 1 | 0.00% | 1.00 |
 | pre primary schools in hafzpet hyderabad with phone number | 0 | 1 | 0.00% | 41.00 |
 | pre primary schools near hafzpet, hyderabad with phone number | 0 | 1 | 0.00% | 1.00 |
