@@ -151,5 +151,14 @@ export const blogPosts = [
     "category": "Parent Guide",
     "readingTime": "7 min read",
     "order": 17
+  },
+  {
+    "slug": "nursery-school-syllabus-what-children-learn",
+    "title": "Nursery School Syllabus: What Children Should Learn",
+    "h1": "Nursery School Syllabus: What Should Children Learn?",
+    "description": "What should a nursery school syllabus include? Explore play-based language, early numeracy, movement, independence and questions Hyderabad parents can ask.",
+    "category": "Nursery Learning",
+    "readingTime": "6 min read",
+    "order": 18
   }
 ] as const;
