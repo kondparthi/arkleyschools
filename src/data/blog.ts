@@ -28,9 +28,9 @@ export const blogPosts = [
   },
   {
     "slug": "lkg-vs-ukg-pp1-vs-pp2",
-    "title": "LKG vs UKG: Ages, Learning Goals and Readiness",
-    "h1": "LKG vs UKG: What Changes Between PP1 and PP2?",
-    "description": "Understand LKG/PP1 and UKG/PP2: approximate ages, developmental focus, readiness signs and questions to ask before choosing a kindergarten stage.",
+    "title": "LKG vs UKG (PP1 vs PP2): Meaning, Ages & Which Comes First",
+    "h1": "LKG vs UKG (PP1 vs PP2): Meaning, Ages and Which Comes First",
+    "description": "LKG comes before UKG. PP1 commonly means LKG and PP2 means UKG. Compare ages, learning differences, readiness and which kindergarten stage comes first.",
     "category": "Admissions",
     "readingTime": "4 min read",
     "order": 4

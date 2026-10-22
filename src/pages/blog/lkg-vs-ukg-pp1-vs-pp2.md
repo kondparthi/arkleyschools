@@ -1,17 +1,25 @@
 ---
 layout: '../../layouts/BlogPostLayout.astro'
-title: "LKG vs UKG: Ages, Learning Goals and Readiness"
-description: "Understand LKG/PP1 and UKG/PP2: approximate ages, developmental focus, readiness signs and questions to ask before choosing a kindergarten stage."
+title: "LKG vs UKG (PP1 vs PP2): Meaning, Ages & Which Comes First"
+description: "LKG comes before UKG. PP1 commonly means LKG and PP2 means UKG. Compare ages, learning differences, readiness and which kindergarten stage comes first."
 publishedDate: '2026-09-08'
 category: "Admissions"
 primaryKeyword: "LKG vs UKG"
 readingTime: "4 min read"
 ---
-# LKG vs UKG: What Changes Between PP1 and PP2?
+# LKG vs UKG (PP1 vs PP2): Meaning, Ages and Which Comes First
 
-**LKG and UKG are the two kindergarten stages before primary school.** LKG is also commonly called PP1 or Junior KG; UKG may be called PP2 or Senior KG. LKG introduces a more sustained early-learning rhythm, while UKG helps children consolidate language, early reading and writing, number understanding, independence, and the routines needed for the move toward Grade 1.
+**LKG comes before UKG. At Arkley, LKG is paired with PP1 and UKG with PP2.** LKG is the earlier kindergarten stage; UKG is the later stage before the move toward Grade 1. Schools can use stage labels differently, so parents should always check the school’s own age and placement guidance.
 
 At Arkley Schools, LKG/PP1 is generally around **3.5 to 4.5 years**, and UKG/PP2 around **4.5 to 5.5 years**. These are approximate bands. A child’s development and prior experience matter, especially near a boundary.
+
+## Quick answers: LKG, UKG, PP1 and PP2
+
+- **Which comes first, LKG or UKG?** LKG comes first, followed by UKG.
+- **Is PP1 LKG or UKG?** At Arkley, PP1 is the label paired with LKG.
+- **Is PP2 LKG or UKG?** At Arkley, PP2 is the label paired with UKG.
+- **What does UKG mean?** UKG is Upper Kindergarten, the kindergarten stage that follows LKG.
+- **What does LKG mean?** LKG is Lower Kindergarten, the stage that comes before UKG.
 
 ## What children are building in LKG/PP1
 
