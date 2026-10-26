@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandArt from '../components/BrandArt.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
+import { PROGRAMS } from '../data/programs';
+import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
 
 const trustSignals = [
   { label: 'Montessori-inspired learning', tone: 'sage' },
@@ -32,6 +34,14 @@ const classroomPhotos = [
     caption: 'Music, movement, and joy',
   },
 ] as const;
+
+
+const parentExpectations = [
+  'A personal tour with time for your questions',
+  'Clear answers about our approach, fees, and daily care',
+  'A gradual settling-in plan shaped around your child',
+  'Regular updates and easy appointments once you join',
+];
 
 const pillars = [
   {
@@ -119,6 +129,54 @@ const pillars = [
           ))
         }
       </ul>
+    </div>
+  </section>
+
+  <!-- Defined school facts -->
+  <section class="school-facts" aria-label="Arkley Schools at a glance">
+    <div class="container school-facts__grid">
+      <div class="school-fact">
+        <strong>Playgroup to Grade 2</strong>
+        <span>Early years through primary</span>
+      </div>
+      <div class="school-fact">
+        <strong>Screen-free classrooms</strong>
+        <span>Hands-on learning every day</span>
+      </div>
+      <div class="school-fact">
+        <strong>Madeenaguda, Hyderabad</strong>
+        <span>One current campus</span>
+      </div>
+      <div class="school-fact">
+        <strong>Visits by appointment</strong>
+        <span><a href="/contact/">Plan your visit</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="section section--soft" aria-labelledby="programs-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Programs & Age Groups</p>
+        <h2 id="programs-heading" class="title-lg">A place for every stage.</h2>
+        <p class="lead">
+          From first steps away from home through Grade 2, each stage is designed
+          around the child’s growing independence, curiosity, and confidence.
+        </p>
+      </div>
+      <div class="programs">
+        {PROGRAMS.map((program) => (
+          <article class="card program-card reveal">
+            <p class="program-card__ages">{program.ages}</p>
+            <h3>{program.name}</h3>
+            <p>{program.body}</p>
+          </article>
+        ))}
+      </div>
+      <div class="programs__footer">
+        <a href="/admissions/" class="btn btn--outline">See Admissions & Age Guidance</a>
+      </div>
     </div>
   </section>
 
@@ -250,6 +308,9 @@ const pillars = [
           you would like to talk.
         </p>
       </div>
+      <ul class="expectations reveal" aria-label="What parents can expect">
+        {parentExpectations.map((item) => <li>{item}</li>)}
+      </ul>
     </div>
   </section>
 
@@ -263,7 +324,10 @@ const pillars = [
           Walk through the classrooms, see the daily rhythm, and ask the questions
           that matter to your family. We would love to welcome you.
         </p>
-        <a href="/contact/" class="btn btn--ivory">Book a Visit</a>
+        <div class="cta-panel__actions">
+          <a href="/contact/" class="btn btn--ivory">Book a Visit</a>
+          <a href={`tel:${SCHOOL_PHONE_TEL}`} class="cta-panel__phone">{SCHOOL_PHONE_DISPLAY}</a>
+        </div>
       </div>
     </div>
   </section>
@@ -476,6 +540,127 @@ const pillars = [
     }
   }
 
+  .school-facts {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .school-facts__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .school-fact {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1.35rem 1.25rem;
+    border-right: 1px solid var(--line-soft);
+  }
+
+  .school-fact:first-child {
+    padding-left: 0;
+  }
+
+  .school-fact:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .school-fact strong {
+    color: var(--pine);
+    font-size: 0.95rem;
+  }
+
+  .school-fact span {
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+  }
+
+  .school-fact a {
+    color: var(--clay);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .programs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .program-card {
+    display: grid;
+    align-content: start;
+    gap: 0.7rem;
+  }
+
+  .program-card__ages {
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .program-card h3 {
+    font-size: 1.55rem;
+  }
+
+  .program-card p:last-child {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  .programs__footer {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .expectations {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    align-content: center;
+  }
+
+  .expectations li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    color: var(--pine-deep);
+    font-weight: 550;
+  }
+
+  .expectations li::before {
+    content: '✓';
+    display: grid;
+    place-items: center;
+    flex: 0 0 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--clay-tint);
+    color: var(--clay);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .cta-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .cta-panel__phone {
+    color: var(--surface);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-soft);
+    padding-bottom: 0.15rem;
+  }
+
   .trust {
     background: var(--ivory-soft);
     border-block: 1px solid var(--line-soft);
@@ -634,8 +819,46 @@ const pillars = [
     .hero__grid,
     .purpose__grid,
     .life__grid,
-    .pillars {
+    .pillars,
+    .programs {
       grid-template-columns: 1fr;
+    }
+
+    .school-facts__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .school-fact,
+    .school-fact:first-child,
+    .school-fact:last-child {
+      padding: 1rem 0.75rem;
+      border-right: 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .school-fact:nth-child(odd) {
+      border-right: 1px solid var(--line-soft);
+    }
+
+    .school-fact:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+
+    .hero__card {
+      padding-left: 1rem;
+      gap: 1rem;
+    }
+
+    .hero__card h1 {
+      font-size: clamp(2.55rem, 11vw, 3.7rem);
+    }
+
+    .hero__actions {
+      width: 100%;
+    }
+
+    .hero__actions .btn {
+      width: 100%;
     }
 
     .life__media {
