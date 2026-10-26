@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
+import { PROGRAMS } from '../data/programs';
 
 const steps = [
   {
@@ -18,38 +19,7 @@ const steps = [
   },
 ];
 
-const programs = [
-  {
-    name: 'Playgroup',
-    ages: 'Around 1.5 – 2.5 years',
-    body: 'First steps away from home, taken gently. Sensory play, songs, movement, and lots of individual attention in a small, calm group.',
-  },
-  {
-    name: 'Nursery',
-    ages: 'Around 2.5 – 3.5 years',
-    body: 'Language blossoms and independence takes root. Practical life work, early materials, storytelling, and daily time outdoors.',
-  },
-  {
-    name: 'LKG / PP1',
-    ages: 'Around 3.5 – 4.5 years',
-    body: 'Deeper concentration and early literacy and numeracy through hands-on materials, projects, and rich conversation.',
-  },
-  {
-    name: 'UKG / PP2',
-    ages: 'Around 4.5 – 5.5 years',
-    body: 'A confident bridge to formal school: reading, writing, and number work grounded in understanding, alongside leadership of the younger children.',
-  },
-  {
-    name: 'Grade 1',
-    ages: 'Primary years',
-    body: 'Classroom learning builds on the early years. Children continue with reading, writing, and number work, taught with the same calm, hands-on approach.',
-  },
-  {
-    name: 'Grade 2',
-    ages: 'Primary years',
-    body: 'Our highest grade at present. Steady routines, meaningful practice, and close attention to each child as their confidence and independence grow.',
-  },
-];
+const programs = PROGRAMS;
 
 const expectations = [
   'A personal tour with time for your questions',
