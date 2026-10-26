@@ -226,6 +226,10 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
       display: none;
     }
 
+    .header__inner {
+      padding-block: 0.7rem;
+    }
+
     .header__toggle {
       display: block;
     }
@@ -233,7 +237,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
     .mobile-menu {
       display: block;
       position: fixed;
-      inset: calc(4.9rem) 0 0 0;
+      inset: calc(4.3rem) 0 0 0;
       background: var(--ivory);
       border-top: 1px solid var(--line-soft);
       overflow-y: auto;

@@ -74,14 +74,18 @@ const pillars = [
         <h1 id="hero-heading" class="display">
           A Montessori-inspired preschool and primary school in Madeenaguda.
         </h1>
-        <p class="lead">
+        <p class="lead hero__lead hero__lead--full">
           Arkley welcomes children from Playgroup and Nursery through LKG,
           UKG, Grade 1 and Grade 2 in calm, screen-free classrooms built around
           play, conversation, creativity, and hands-on discovery.
         </p>
+        <p class="lead hero__lead hero__lead--compact">
+          A calm, screen-free school for children from Playgroup through Grade 2,
+          where learning grows through play, conversation, and hands-on discovery.
+        </p>
         <div class="hero__actions">
           <a href="/contact/" class="btn btn--primary">Book a Visit</a>
-          <a href="/approach/" class="btn btn--outline">Explore Our Approach</a>
+          <a href="/approach/" class="btn btn--outline hero__secondary">Explore Our Approach</a>
         </div>
         <p class="hero__location">
           Families looking for a preschool or play school visit our
@@ -397,6 +401,10 @@ const pillars = [
 
   .hero__card .lead {
     max-width: 30rem;
+  }
+
+  .hero__lead--compact {
+    display: none;
   }
 
   .hero__actions {
@@ -844,21 +852,49 @@ const pillars = [
       border-bottom: 0;
     }
 
+    .hero {
+      padding-block: 1rem 2.25rem;
+    }
+
     .hero__card {
-      padding-left: 1rem;
-      gap: 1rem;
+      padding: 0.75rem 0;
+      border-left: 0;
+      gap: 0.85rem;
+    }
+
+    .hero__kicker {
+      padding: 0.65rem 1rem;
+      font-size: 0.9rem;
     }
 
     .hero__card h1 {
-      font-size: clamp(2.55rem, 11vw, 3.7rem);
+      font-size: clamp(2.35rem, 9.6vw, 3.3rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    .hero__lead--full,
+    .hero__secondary,
+    .hero__location {
+      display: none;
+    }
+
+    .hero__lead--compact {
+      display: block;
     }
 
     .hero__actions {
       width: 100%;
+      gap: 0;
     }
 
     .hero__actions .btn {
       width: 100%;
+      min-height: 3.25rem;
+    }
+
+    .hero__media {
+      margin-top: 0.75rem;
     }
 
     .life__media {

@@ -81,7 +81,7 @@ const websiteSchema = {
 
       @media (max-width: 56rem) {
         body {
-          padding-bottom: 4.25rem;
+          padding-bottom: calc(5rem + env(safe-area-inset-bottom));
         }
 
         .mobile-action-bar {
@@ -93,7 +93,7 @@ const websiteSchema = {
           bottom: 0;
           left: 0;
           z-index: 45;
-          padding: 0.65rem var(--gutter) calc(0.65rem + env(safe-area-inset-bottom));
+          padding: 0.55rem var(--gutter) calc(0.55rem + env(safe-area-inset-bottom));
           background: rgba(242, 241, 234, 0.96);
           border-top: 1px solid var(--line);
           box-shadow: 0 -8px 24px -18px rgba(47, 58, 41, 0.45);
@@ -102,7 +102,7 @@ const websiteSchema = {
 
         .mobile-action-bar__link,
         .mobile-action-bar__cta {
-          min-height: 2.9rem;
+          min-height: 3.1rem;
         }
 
         .mobile-action-bar__link {
