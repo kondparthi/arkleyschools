@@ -112,7 +112,7 @@ const pillars = [
               </figure>
             ))}
           </div>
-          <p class="photo-carousel__hint">Swipe or scroll to explore our classrooms</p>
+          <p class="photo-carousel__hint">Explore our classrooms</p>
           <div class="photo-carousel__dots" aria-hidden="true">
             {classroomPhotos.map((_, index) => (
               <span class:list={['photo-carousel__dot', { 'photo-carousel__dot--active': index === 0 }]} />
@@ -345,17 +345,40 @@ const pillars = [
   if (track && dots.length) {
     const slides = Array.from(track.children) as HTMLElement[];
     let ticking = false;
+    let activeIndex = 0;
+    let autoAdvance: number | undefined;
+    let paused = false;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const update = () => {
       ticking = false;
       const position = track.scrollLeft + track.clientWidth * 0.25;
-      let active = 0;
       slides.forEach((slide, index) => {
-        if (slide.offsetLeft <= position) active = index;
+        if (slide.offsetLeft <= position) activeIndex = index;
       });
       dots.forEach((dot, index) =>
-        dot.classList.toggle('photo-carousel__dot--active', index === active)
+        dot.classList.toggle('photo-carousel__dot--active', index === activeIndex)
       );
+    };
+
+    const stopAutoAdvance = () => {
+      if (autoAdvance !== undefined) {
+        window.clearInterval(autoAdvance);
+        autoAdvance = undefined;
+      }
+    };
+
+    const startAutoAdvance = () => {
+      stopAutoAdvance();
+      if (slides.length < 2 || reduceMotion.matches) return;
+      autoAdvance = window.setInterval(() => {
+        if (paused || document.hidden) return;
+        activeIndex = (activeIndex + 1) % slides.length;
+        track.scrollTo({
+          left: slides[activeIndex].offsetLeft,
+          behavior: 'smooth',
+        });
+      }, 5000);
     };
 
     track.addEventListener(
@@ -368,6 +391,26 @@ const pillars = [
       },
       { passive: true }
     );
+
+    track.addEventListener('mouseenter', () => {
+      paused = true;
+    });
+    track.addEventListener('mouseleave', () => {
+      paused = false;
+    });
+    track.addEventListener('focusin', () => {
+      paused = true;
+    });
+    track.addEventListener('focusout', () => {
+      paused = false;
+    });
+    document.addEventListener('visibilitychange', () => {
+      paused = document.hidden;
+    });
+    reduceMotion.addEventListener?.('change', startAutoAdvance);
+
+    update();
+    startAutoAdvance();
   }
 </script>
 
