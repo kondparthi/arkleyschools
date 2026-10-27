@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SchoolPhoto from '../components/SchoolPhoto.astro';
+import { GRADES, MADEENAGUDA_ADDRESS_LINES } from '../data/school';
+
+const faqs = [
+  {
+    q: 'Does Arkley Schools provide daycare?',
+    a: 'Families can ask Arkley about current daycare and early-years care availability. The school confirms the appropriate age, timings, care arrangements, and enrolment details directly with each family.',
+  },
+  {
+    q: 'Where is Arkley Schools located?',
+    a: 'Arkley Schools has one current campus on Manjeera Pipeline Road in Madeenaguda, Hyderabad, beside Vijetha Super Market. It is not a separate Miyapur, Hafeezpet, or Chandanagar branch.',
+  },
+  {
+    q: 'Which school stages does Arkley offer?',
+    a: 'Arkley currently offers Playgroup, Nursery, LKG / PP1, UKG / PP2, Grade 1, and Grade 2. Daycare questions can be discussed alongside the school stage that suits your child.',
+  },
+  {
+    q: 'Can families from Miyapur, Hafeezpet, and Chandanagar enquire?',
+    a: 'Yes. Arkley welcomes enquiries from families in Madeenaguda and nearby west Hyderabad neighbourhoods, including Miyapur, Hafeezpet, Chandanagar, Bachupally, Nizampet, and Serilingampally.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Daycare in Madeenaguda, Hyderabad | Arkley Schools"
+  description="Looking for daycare near Madeenaguda, Miyapur, Hafeezpet or Chandanagar? Ask Arkley Schools about current daycare availability alongside Playgroup through Grade 2."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <PageHero
+    eyebrow="Daycare & Early Years Care"
+    title="Daycare near Madeenaguda for growing families."
+    lead="Families looking for daycare near Madeenaguda, Miyapur, Hafeezpet, or Chandanagar can speak with Arkley Schools about current early-years care availability and the right school stage for their child."
+  />
+
+  <section class="section" aria-labelledby="care-heading">
+    <div class="container care-intro">
+      <div>
+        <p class="eyebrow">A considered beginning</p>
+        <h2 id="care-heading" class="title-lg">Care, conversation, and a calm place to grow.</h2>
+        <p class="care-intro__body">
+          Choosing daycare is about more than finding a place for the day. Families
+          want to understand the adults, the rhythm, the environment, communication,
+          and how the setting will feel for their child. Arkley’s approach is built
+          around warm relationships, purposeful play, real materials, movement,
+          conversation, and time to settle.
+        </p>
+        <p class="care-intro__body">
+          Daycare availability, starting age, timings, care arrangements, and
+          enrolment details are confirmed directly with the school so families
+          receive current and accurate information.
+        </p>
+        <div class="cta-actions">
+          <a href="/contact/" class="btn btn--primary">Ask About Daycare</a>
+          <a href="tel:+919063551185" class="btn btn--outline">Call +91 90635 51185</a>
+        </div>
+      </div>
+      <SchoolPhoto
+        src="/images/school/home-painting.jpg"
+        alt="Children learning with a teacher in an Arkley classroom"
+      />
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="questions-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Before You Enrol</p>
+        <h2 id="questions-heading" class="title-lg">Questions worth asking about daycare.</h2>
+      </div>
+      <div class="questions">
+        <article class="question reveal">
+          <h3>Which age and stage suits my child?</h3>
+          <p>Ask how the care arrangement connects with your child’s age, routines, independence, and possible transition into Playgroup or Nursery.</p>
+        </article>
+        <article class="question reveal">
+          <h3>What does an ordinary day feel like?</h3>
+          <p>Ask about arrival, play, outdoor time, meals, rest, toileting, transitions, communication, and how children are supported when they need reassurance.</p>
+        </article>
+        <article class="question reveal">
+          <h3>How will we communicate?</h3>
+          <p>Agree how the school will share updates, questions, settling-in observations, and anything important about your child’s day.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stages-heading">
+    <div class="container stages">
+      <div>
+        <p class="eyebrow">School Stages</p>
+        <h2 id="stages-heading" class="title-lg">Daycare questions alongside the right next step.</h2>
+        <p class="stages__body">
+          Arkley currently welcomes children from Playgroup through Grade 2 at its
+          Madeenaguda campus. Families can discuss care needs and the appropriate
+          school stage together rather than making separate decisions without context.
+        </p>
+        <ul class="stage-list">
+          {GRADES.map((grade) => <li>{grade}</li>)}
+        </ul>
+      </div>
+      <div class="visit-card">
+        <p class="eyebrow">Visit Us</p>
+        <h3>See the environment for yourself.</h3>
+        <address>
+          <strong>Arkley Schools, Madeenaguda</strong>
+          {MADEENAGUDA_ADDRESS_LINES.map((line) => <span>{line}</span>)}
+        </address>
+        <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Daycare Questions</p>
+        <h2 id="faq-heading" class="title-lg">Clear answers before you decide.</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((faq) => (
+          <details class="faq__item">
+            <summary class="faq__q">{faq.q}</summary>
+            <p class="faq__a">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="daycare-cta">
+    <div class="container cta-strip__inner">
+      <div>
+        <h2 id="daycare-cta" class="title-md">Looking for daycare near you?</h2>
+        <p class="cta-strip__note">
+          Tell us about your child and ask about current daycare availability.
+        </p>
+      </div>
+      <a href="/contact/" class="btn btn--primary">Send an Enquiry</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .care-intro,
+  .stages {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .care-intro__body,
+  .stages__body {
+    color: var(--ink-muted);
+    max-width: 42rem;
+    margin-top: 1rem;
+  }
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+  }
+  .questions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .question {
+    border-top: 1px solid var(--line);
+    padding-top: 1.1rem;
+  }
+  .question h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.6rem;
+  }
+  .question p {
+    color: var(--ink-muted);
+  }
+  .stage-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.4rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .stage-list li {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.45rem 0.85rem;
+    color: var(--pine-deep);
+    background: var(--surface);
+    font-size: 0.95rem;
+    font-weight: 550;
+  }
+  .visit-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--surface);
+  }
+  .visit-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .visit-card address {
+    font-style: normal;
+    display: grid;
+    gap: 0.2rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+  }
+  .visit-card address strong {
+    color: var(--pine);
+    margin-bottom: 0.25rem;
+  }
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 52rem;
+  }
+  .faq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+  .faq__q {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 550;
+    color: var(--pine);
+    cursor: pointer;
+  }
+  .faq__a {
+    color: var(--ink-muted);
+    margin-top: 0.75rem;
+  }
+  .section--tight {
+    padding-top: 0;
+  }
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+  .cta-strip__note {
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+    max-width: 30rem;
+  }
+  @media (max-width: 56rem) {
+    .care-intro,
+    .stages,
+    .questions {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

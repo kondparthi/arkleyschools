@@ -51,7 +51,10 @@ const breadcrumbSchema = {
           areas with branches.
         </p>
       </div>
-      <a href="/preschool-in-hyderabad/" class="btn btn--primary">Explore Arkley in Hyderabad</a>
+      <div class="citywide__actions">
+        <a href="/preschool-in-hyderabad/" class="btn btn--primary">Explore Arkley in Hyderabad</a>
+        <a href="/daycare-in-madeenaguda/" class="btn btn--outline">Explore Daycare</a>
+      </div>
     </div>
   </section>
 
@@ -133,6 +136,13 @@ const breadcrumbSchema = {
     align-items: end;
     justify-content: space-between;
     gap: 1.25rem 2rem;
+  }
+
+  .citywide__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
   }
 
   .citywide__body {
