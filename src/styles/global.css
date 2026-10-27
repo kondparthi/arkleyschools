@@ -32,7 +32,7 @@
   /* Layout rhythm */
   --container: 76rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --section-y: clamp(3.25rem, 5vw, 4.75rem);
+  --section-y: clamp(2.5rem, 4vw, 4rem);
   --radius: 0.875rem;
   --radius-lg: 1.15rem;
 
