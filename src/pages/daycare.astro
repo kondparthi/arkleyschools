@@ -1,0 +1,458 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SchoolPhoto from '../components/SchoolPhoto.astro';
+import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
+
+const stages = [
+  {
+    age: 'Around 18 months – 2.5 years',
+    title: 'Toddler care',
+    body: 'A gentle first step away from home, with close attention, purposeful play, movement, language, and the confidence to do small things independently.',
+  },
+  {
+    age: 'Around 2.5 – 3.5 years',
+    title: 'Nursery',
+    body: 'Children build language, practical-life skills, friendships, and concentration through a calm daily rhythm and hands-on learning.',
+  },
+  {
+    age: 'From 3.5 years',
+    title: 'The preschool pathway',
+    body: 'As children are ready, they move through LKG, UKG, and into the primary years with familiar values and a steady sense of belonging.',
+  },
+];
+
+const dayRhythm = [
+  {
+    title: 'A calm arrival',
+    body: 'Children are welcomed by name and given time to separate, settle, and begin the day in a way that feels secure.',
+  },
+  {
+    title: 'Play, work, and discovery',
+    body: 'The day balances purposeful play, Montessori-inspired materials, conversation, creative work, and time outdoors.',
+  },
+  {
+    title: 'Rest and everyday care',
+    body: 'We talk with families about routines such as snacks, rest, toileting, and transitions so care feels consistent between home and school.',
+  },
+  {
+    title: 'A clear handover',
+    body: 'Families should know how their child’s day went. We make space for practical updates and questions at collection.',
+  },
+];
+
+const questions = [
+  'What are the available full-day and half-day timings?',
+  'How do meals, snacks, rest, and toileting routines work?',
+  'How will my child settle in during the first weeks?',
+  'What happens when my child is ready for Nursery?',
+  'Is extended care or holiday care available?',
+];
+
+const careSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ChildCare',
+  name: 'Arkley Early Years Care',
+  description:
+    'Early years care and daycare at Arkley Schools in Madeenaguda, Hyderabad, for children from around 18 months.',
+  url: 'https://arkleyschools.com/daycare/',
+  telephone: SCHOOL_PHONE_TEL,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Hyderabad',
+    addressRegion: 'Telangana',
+    addressCountry: 'IN',
+  },
+};
+---
+
+<BaseLayout
+  title="Early Years Care & Daycare in Madeenaguda | Arkley Schools"
+  description="Early years care and daycare at Arkley Schools in Madeenaguda, Hyderabad, for children from around 18 months. Ask about routines, timings, settling in, and the path into Nursery."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(careSchema)} slot="head" />
+
+  <PageHero
+    eyebrow="Early Years Care"
+    title="A gentle beginning, with care and learning held together."
+    lead="Arkley’s early years care is designed for children from around 18 months: a calm, nurturing start for families who want more than supervision and a smoother path into Nursery."
+  />
+
+  <section class="section section--soft" aria-labelledby="intro-heading">
+    <div class="container care-intro">
+      <div class="care-intro__copy reveal">
+        <p class="eyebrow">More than a place to stay</p>
+        <h2 id="intro-heading" class="title-lg">Care that prepares children for school without rushing childhood.</h2>
+        <p class="lead">
+          Young children need consistency, warm relationships, and time to become
+          capable. Our approach brings those needs into the same calm environment
+          as Arkley’s preschool years.
+        </p>
+        <p>
+          We will help you understand the right starting point for your child,
+          how the day is shaped, and what the settling-in period can look like.
+          Availability, timings, meals, rest, and extended-care arrangements are
+          discussed directly with each family.
+        </p>
+      </div>
+      <div class="care-intro__media reveal">
+        <SchoolPhoto
+          src="/images/school/home-child-learning.jpg"
+          alt="A young child exploring learning materials with an educator"
+        />
+        <p class="photo-caption">A calm start, close to the adults who know them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="care-scenes-heading">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">A Feel for the Day</p>
+        <h2 id="care-scenes-heading" class="title-lg">Warm care, purposeful play, and room to settle.</h2>
+        <p class="lead">
+          These are the moments families should picture when they think about
+          their child at Arkley: being welcomed, discovering something new, and
+          feeling part of a small community.
+        </p>
+      </div>
+      <div class="care-scenes">
+        <figure class="care-scene reveal">
+          <SchoolPhoto
+            src="/images/school/home-child-learning.jpg"
+            alt="A young child exploring learning materials with an educator"
+          />
+          <figcaption>
+            <strong>Close attention</strong>
+            <span>An educator nearby as confidence grows.</span>
+          </figcaption>
+        </figure>
+        <figure class="care-scene reveal">
+          <SchoolPhoto
+            src="/images/school/home-story-time.jpg"
+            alt="Young children listening to a story together in the classroom"
+          />
+          <figcaption>
+            <strong>Shared rhythms</strong>
+            <span>Stories and conversation woven into the day.</span>
+          </figcaption>
+        </figure>
+        <figure class="care-scene reveal">
+          <SchoolPhoto
+            src="/images/school/home-painting.jpg"
+            alt="Children creating with paint alongside an educator"
+          />
+          <figcaption>
+            <strong>Hands-on discovery</strong>
+            <span>Making, trying, and learning through real experiences.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stages-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Age & Stage</p>
+        <h2 id="stages-heading" class="title-lg">A clear path from first care to primary school.</h2>
+        <p class="lead">
+          Ages are approximate. We look at the child, their readiness, and the
+          family’s needs rather than treating a birthday as a hard boundary.
+        </p>
+      </div>
+      <div class="stages">
+        {
+          stages.map((stage, index) => (
+            <article class="stage reveal">
+              <span class="stage__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <p class="stage__age">{stage.age}</p>
+                <h3>{stage.title}</h3>
+                <p>{stage.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--leafy" aria-labelledby="rhythm-heading">
+    <div class="container rhythm">
+      <div class="rhythm__media reveal">
+        <SchoolPhoto
+          src="/images/school/home-story-time.jpg"
+          alt="Children listening to a story together in an Arkley classroom"
+        />
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">The Daily Rhythm</p>
+        <h2 id="rhythm-heading" class="title-lg">Predictable enough to feel safe. Open enough to feel like childhood.</h2>
+        <div class="rhythm__list">
+          {
+            dayRhythm.map((item) => (
+              <article>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="questions-heading">
+    <div class="container questions">
+      <div class="reveal">
+        <p class="eyebrow">Before You Decide</p>
+        <h2 id="questions-heading" class="title-lg">The practical questions deserve clear answers.</h2>
+        <p class="lead">
+          Daycare decisions are personal. Bring us the details of your family’s
+          routine and we will talk through what is currently possible.
+        </p>
+        <a href="/contact/" class="btn btn--primary">Ask About Early Years Care</a>
+      </div>
+      <ul class="questions__list reveal">
+        {questions.map((question) => <li>{question}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="visit-heading">
+    <div class="container cta-strip__inner">
+      <div>
+        <h2 id="visit-heading" class="title-md">Come and see how the day feels.</h2>
+        <p class="cta-strip__note">
+          Visit the classrooms, talk through your child’s routine, and understand
+          the next step before you decide.
+        </p>
+      </div>
+      <div class="cta-strip__actions">
+        <a href="/contact/" class="btn btn--primary">Book a Visit</a>
+        <a href={`tel:${SCHOOL_PHONE_TEL}`} class="btn btn--outline">{SCHOOL_PHONE_DISPLAY}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .care-intro,
+  .rhythm,
+  .questions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(1.5rem, 4vw, 3.75rem);
+    align-items: center;
+  }
+
+  .care-intro__copy,
+  .questions > div {
+    max-width: 38rem;
+  }
+
+  .care-intro h2,
+  .rhythm h2,
+  .questions h2 {
+    margin-bottom: 1.15rem;
+  }
+
+  .care-intro__copy p:not(.eyebrow):not(.lead),
+  .rhythm__list p {
+    color: var(--ink-muted);
+  }
+
+  .care-intro__media,
+  .rhythm__media {
+    min-width: 0;
+  }
+
+  .photo-caption {
+    margin-top: 0.7rem;
+    color: var(--pine-soft);
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-style: italic;
+  }
+
+  .section-head--center {
+    max-width: 42rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .care-scenes {
+    display: grid;
+    grid-template-columns: 1.15fr 0.9fr 0.9fr;
+    gap: clamp(0.85rem, 2vw, 1.5rem);
+    align-items: start;
+  }
+
+  .care-scene {
+    margin: 0;
+  }
+
+  .care-scene:nth-child(2) {
+    margin-top: 1.75rem;
+  }
+
+  .care-scene:nth-child(3) {
+    margin-top: 3.5rem;
+  }
+
+  .care-scene figcaption {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.8rem;
+  }
+
+  .care-scene figcaption strong {
+    color: var(--pine-deep);
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .care-scene figcaption span {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .stage {
+    display: grid;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+  }
+
+  .stage__number {
+    color: var(--gold);
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+  }
+
+  .stage__age {
+    color: var(--clay);
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .stage h3 {
+    font-size: 1.6rem;
+    margin-block: 0.45rem 0.65rem;
+  }
+
+  .stage p:last-child {
+    color: var(--ink-muted);
+  }
+
+  .rhythm__list {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .rhythm__list article {
+    border-bottom: 1px solid var(--line-soft);
+    padding-bottom: 0.75rem;
+  }
+
+  .rhythm__list article:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .rhythm__list h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .questions__list {
+    display: grid;
+    gap: 0.8rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.9rem 0 0.9rem 1.25rem;
+    border-left: 1px solid var(--gold-soft);
+  }
+
+  .questions__list li {
+    color: var(--pine-deep);
+    font-weight: 550;
+  }
+
+  .questions__list li::before {
+    content: '→';
+    color: var(--clay);
+    margin-right: 0.7rem;
+  }
+
+  .section--tight {
+    padding-top: 0;
+  }
+
+  .cta-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .cta-strip__note {
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+    max-width: 30rem;
+  }
+
+  .cta-strip__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  @media (max-width: 56rem) {
+    .care-intro,
+    .rhythm,
+    .questions,
+    .stages {
+      grid-template-columns: 1fr;
+    }
+
+    .care-scenes {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .care-scene:nth-child(2),
+    .care-scene:nth-child(3) {
+      margin-top: 0;
+    }
+
+    .rhythm__media {
+      order: 2;
+    }
+
+    .questions__list {
+      padding-left: 1rem;
+    }
+
+    .cta-strip__actions {
+      width: 100%;
+    }
+
+    .cta-strip__actions .btn {
+      flex: 1 1 12rem;
+    }
+  }
+</style>
