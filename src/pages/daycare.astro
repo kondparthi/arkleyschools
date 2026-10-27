@@ -105,6 +105,52 @@ const careSchema = {
     </div>
   </section>
 
+  <section class="section" aria-labelledby="care-scenes-heading">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">A Feel for the Day</p>
+        <h2 id="care-scenes-heading" class="title-lg">Warm care, purposeful play, and room to settle.</h2>
+        <p class="lead">
+          These are the moments families should picture when they think about
+          their child at Arkley: being welcomed, discovering something new, and
+          feeling part of a small community.
+        </p>
+      </div>
+      <div class="care-scenes">
+        <figure class="care-scene reveal">
+          <SchoolPhoto
+            src="/images/school/home-child-learning.jpg"
+            alt="A young child exploring learning materials with an educator"
+          />
+          <figcaption>
+            <strong>Close attention</strong>
+            <span>An educator nearby as confidence grows.</span>
+          </figcaption>
+        </figure>
+        <figure class="care-scene reveal">
+          <SchoolPhoto
+            src="/images/school/home-story-time.jpg"
+            alt="Young children listening to a story together in the classroom"
+          />
+          <figcaption>
+            <strong>Shared rhythms</strong>
+            <span>Stories and conversation woven into the day.</span>
+          </figcaption>
+        </figure>
+        <figure class="care-scene reveal">
+          <SchoolPhoto
+            src="/images/school/home-painting.jpg"
+            alt="Children creating with paint alongside an educator"
+          />
+          <figcaption>
+            <strong>Hands-on discovery</strong>
+            <span>Making, trying, and learning through real experiences.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="stages-heading">
     <div class="container">
       <div class="section-head">
@@ -230,6 +276,49 @@ const careSchema = {
     font-style: italic;
   }
 
+  .section-head--center {
+    max-width: 42rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .care-scenes {
+    display: grid;
+    grid-template-columns: 1.15fr 0.9fr 0.9fr;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    align-items: start;
+  }
+
+  .care-scene {
+    margin: 0;
+  }
+
+  .care-scene:nth-child(2) {
+    margin-top: 2.5rem;
+  }
+
+  .care-scene:nth-child(3) {
+    margin-top: 5rem;
+  }
+
+  .care-scene figcaption {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.8rem;
+  }
+
+  .care-scene figcaption strong {
+    color: var(--pine-deep);
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .care-scene figcaption span {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+
   .stages {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -338,6 +427,16 @@ const careSchema = {
     .questions,
     .stages {
       grid-template-columns: 1fr;
+    }
+
+    .care-scenes {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .care-scene:nth-child(2),
+    .care-scene:nth-child(3) {
+      margin-top: 0;
     }
 
     .rhythm__media {
