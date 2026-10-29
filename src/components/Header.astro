@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 
 const navItems = [
   { href: '/approach/', label: 'Our Approach' },
-  { href: '/admissions/#programs-heading', label: 'Programs', noCurrent: true },
+  { href: '/admissions/#programs-heading', label: 'Programs' },
   { href: '/life-at-arkley/', label: 'Life at Arkley' },
   { href: '/admissions/', label: 'Admissions' },
   { href: '/contact/', label: 'Contact' },
@@ -26,7 +26,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
               <a
                 href={item.href}
                 class="header__link"
-                aria-current={!item.noCurrent && currentPath.startsWith(item.href) ? 'page' : undefined}
+                aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
               >
                 {item.label}
               </a>
@@ -59,7 +59,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
               <a
                 href={item.href}
                 class="mobile-menu__link"
-                aria-current={!item.noCurrent && currentPath.startsWith(item.href) ? 'page' : undefined}
+                aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
               >
                 {item.label}
               </a>
@@ -161,7 +161,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
     white-space: nowrap;
     font-size: clamp(0.8rem, 0.86vw, 0.9875rem);
     font-weight: 500;
-    color: var(--pine);
+    color: var(--pine-deep);
     text-decoration: none;
     padding-block: 0.4rem;
     border-bottom: 1.5px solid transparent;
@@ -224,6 +224,10 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
       display: none;
     }
 
+    .header__inner {
+      padding-block: 0.7rem;
+    }
+
     .header__toggle {
       display: block;
     }
@@ -231,7 +235,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
     .mobile-menu {
       display: block;
       position: fixed;
-      inset: calc(4.9rem) 0 0 0;
+      inset: calc(4.3rem) 0 0 0;
       background: var(--ivory);
       border-top: 1px solid var(--line-soft);
       overflow-y: auto;
@@ -253,7 +257,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
       font-family: var(--font-serif);
       font-size: 1.75rem;
       font-weight: 500;
-      color: var(--pine);
+      color: var(--pine-deep);
       text-decoration: none;
       border-bottom: 1px solid var(--line-soft);
     }
