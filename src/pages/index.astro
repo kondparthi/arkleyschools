@@ -2,8 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandArt from '../components/BrandArt.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
-import { PROGRAMS } from '../data/programs';
-import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
 
 const trustSignals = [
   { label: 'Montessori-inspired learning', tone: 'sage' },
@@ -35,14 +33,6 @@ const classroomPhotos = [
   },
 ] as const;
 
-
-const parentExpectations = [
-  'A personal tour with time for your questions',
-  'Clear answers about our approach, fees, and daily care',
-  'A gradual settling-in plan shaped around your child',
-  'Regular updates and easy appointments once you join',
-];
-
 const pillars = [
   {
     title: 'Learning through play',
@@ -64,7 +54,8 @@ const pillars = [
 
 <BaseLayout
   title="Arkley Schools | Preschool & Primary in Madeenaguda, Hyderabad"
-  description="Montessori-inspired, screen-free preschool and primary school in Madeenaguda, Hyderabad, offering Playgroup, Nursery, LKG, UKG and Grades 1–2."
+  description="Discover Arkley Schools in Madeenaguda, Hyderabad, offering preschool and primary education from Playgroup to Grade 2 through screen-free, hands-on learning."
+  keywords="Preschool in Madeenaguda, Primary School in Madeenaguda, Best Preschool in Madeenaguda, Hyderabad, Preschool & Primary in Madeenaguda, Hyderabad, Play School in Madeenaguda, Best Play School in Madeenaguda, Nursery School in Madeenaguda"
 >
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-heading">
@@ -74,18 +65,14 @@ const pillars = [
         <h1 id="hero-heading" class="display">
           A Montessori-inspired preschool and primary school in Madeenaguda.
         </h1>
-        <p class="lead hero__lead hero__lead--full">
+        <p class="lead">
           Arkley welcomes children from Playgroup and Nursery through LKG,
           UKG, Grade 1 and Grade 2 in calm, screen-free classrooms built around
           play, conversation, creativity, and hands-on discovery.
         </p>
-        <p class="lead hero__lead hero__lead--compact">
-          A calm, screen-free school for children from Playgroup through Grade 2,
-          where learning grows through play, conversation, and hands-on discovery.
-        </p>
         <div class="hero__actions">
           <a href="/contact/" class="btn btn--primary">Book a Visit</a>
-          <a href="/approach/" class="btn btn--outline hero__secondary">Explore Our Approach</a>
+          <a href="/approach/" class="btn btn--outline">Explore Our Approach</a>
         </div>
         <p class="hero__location">
           Families looking for a preschool or play school visit our
@@ -112,7 +99,7 @@ const pillars = [
               </figure>
             ))}
           </div>
-          <p class="photo-carousel__hint">Explore our classrooms</p>
+          <p class="photo-carousel__hint">Swipe or scroll to explore our classrooms</p>
           <div class="photo-carousel__dots" aria-hidden="true">
             {classroomPhotos.map((_, index) => (
               <span class:list={['photo-carousel__dot', { 'photo-carousel__dot--active': index === 0 }]} />
@@ -133,54 +120,6 @@ const pillars = [
           ))
         }
       </ul>
-    </div>
-  </section>
-
-  <!-- Defined school facts -->
-  <section class="school-facts" aria-label="Arkley Schools at a glance">
-    <div class="container school-facts__grid">
-      <div class="school-fact">
-        <strong>Playgroup to Grade 2</strong>
-        <span>Early years through primary</span>
-      </div>
-      <div class="school-fact">
-        <strong>Screen-free classrooms</strong>
-        <span>Hands-on learning every day</span>
-      </div>
-      <div class="school-fact">
-        <strong>Madeenaguda, Hyderabad</strong>
-        <span>One current campus</span>
-      </div>
-      <div class="school-fact">
-        <strong>Visits by appointment</strong>
-        <span><a href="/contact/">Plan your visit</a></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Programs -->
-  <section class="section section--soft" aria-labelledby="programs-heading">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Programs & Age Groups</p>
-        <h2 id="programs-heading" class="title-lg">A place for every stage.</h2>
-        <p class="lead">
-          From first steps away from home through Grade 2, each stage is designed
-          around the child’s growing independence, curiosity, and confidence.
-        </p>
-      </div>
-      <div class="programs">
-        {PROGRAMS.map((program) => (
-          <article class="card program-card reveal">
-            <p class="program-card__ages">{program.ages}</p>
-            <h3>{program.name}</h3>
-            <p>{program.body}</p>
-          </article>
-        ))}
-      </div>
-      <div class="programs__footer">
-        <a href="/admissions/" class="btn btn--outline">See Admissions & Age Guidance</a>
-      </div>
     </div>
   </section>
 
@@ -312,9 +251,6 @@ const pillars = [
           you would like to talk.
         </p>
       </div>
-      <ul class="expectations reveal" aria-label="What parents can expect">
-        {parentExpectations.map((item) => <li>{item}</li>)}
-      </ul>
     </div>
   </section>
 
@@ -328,10 +264,7 @@ const pillars = [
           Walk through the classrooms, see the daily rhythm, and ask the questions
           that matter to your family. We would love to welcome you.
         </p>
-        <div class="cta-panel__actions">
-          <a href="/contact/" class="btn btn--ivory">Book a Visit</a>
-          <a href={`tel:${SCHOOL_PHONE_TEL}`} class="cta-panel__phone">{SCHOOL_PHONE_DISPLAY}</a>
-        </div>
+        <a href="/contact/" class="btn btn--ivory">Book a Visit</a>
       </div>
     </div>
   </section>
@@ -345,40 +278,17 @@ const pillars = [
   if (track && dots.length) {
     const slides = Array.from(track.children) as HTMLElement[];
     let ticking = false;
-    let activeIndex = 0;
-    let autoAdvance: number | undefined;
-    let paused = false;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const update = () => {
       ticking = false;
       const position = track.scrollLeft + track.clientWidth * 0.25;
+      let active = 0;
       slides.forEach((slide, index) => {
-        if (slide.offsetLeft <= position) activeIndex = index;
+        if (slide.offsetLeft <= position) active = index;
       });
       dots.forEach((dot, index) =>
-        dot.classList.toggle('photo-carousel__dot--active', index === activeIndex)
+        dot.classList.toggle('photo-carousel__dot--active', index === active)
       );
-    };
-
-    const stopAutoAdvance = () => {
-      if (autoAdvance !== undefined) {
-        window.clearInterval(autoAdvance);
-        autoAdvance = undefined;
-      }
-    };
-
-    const startAutoAdvance = () => {
-      stopAutoAdvance();
-      if (slides.length < 2 || reduceMotion.matches) return;
-      autoAdvance = window.setInterval(() => {
-        if (paused || document.hidden) return;
-        activeIndex = (activeIndex + 1) % slides.length;
-        track.scrollTo({
-          left: slides[activeIndex].offsetLeft,
-          behavior: 'smooth',
-        });
-      }, 5000);
     };
 
     track.addEventListener(
@@ -391,26 +301,6 @@ const pillars = [
       },
       { passive: true }
     );
-
-    track.addEventListener('mouseenter', () => {
-      paused = true;
-    });
-    track.addEventListener('mouseleave', () => {
-      paused = false;
-    });
-    track.addEventListener('focusin', () => {
-      paused = true;
-    });
-    track.addEventListener('focusout', () => {
-      paused = false;
-    });
-    document.addEventListener('visibilitychange', () => {
-      paused = document.hidden;
-    });
-    reduceMotion.addEventListener?.('change', startAutoAdvance);
-
-    update();
-    startAutoAdvance();
   }
 </script>
 
@@ -422,8 +312,8 @@ const pillars = [
 
   .hero__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: clamp(1.5rem, 3vw, 3rem);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 5rem);
     align-items: center;
   }
 
@@ -442,17 +332,8 @@ const pillars = [
     font-weight: 600;
   }
 
-  .hero__card h1 {
-    font-size: clamp(2.75rem, 5.4vw, 4.15rem);
-    line-height: 1.02;
-  }
-
   .hero__card .lead {
     max-width: 30rem;
-  }
-
-  .hero__lead--compact {
-    display: none;
   }
 
   .hero__actions {
@@ -594,127 +475,6 @@ const pillars = [
         transform: none;
       }
     }
-  }
-
-  .school-facts {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line-soft);
-  }
-
-  .school-facts__grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .school-fact {
-    display: grid;
-    gap: 0.2rem;
-    padding: 1.35rem 1.25rem;
-    border-right: 1px solid var(--line-soft);
-  }
-
-  .school-fact:first-child {
-    padding-left: 0;
-  }
-
-  .school-fact:last-child {
-    border-right: 0;
-    padding-right: 0;
-  }
-
-  .school-fact strong {
-    color: var(--pine);
-    font-size: 0.95rem;
-  }
-
-  .school-fact span {
-    color: var(--ink-muted);
-    font-size: 0.85rem;
-  }
-
-  .school-fact a {
-    color: var(--clay);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .programs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .program-card {
-    display: grid;
-    align-content: start;
-    gap: 0.7rem;
-  }
-
-  .program-card__ages {
-    color: var(--gold);
-    font-size: 0.78rem;
-    font-weight: 650;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .program-card h3 {
-    font-size: 1.55rem;
-  }
-
-  .program-card p:last-child {
-    color: var(--ink-muted);
-    font-size: 0.95rem;
-  }
-
-  .programs__footer {
-    margin-top: 2rem;
-    text-align: center;
-  }
-
-  .expectations {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: 0.75rem;
-    align-content: center;
-  }
-
-  .expectations li {
-    display: flex;
-    gap: 0.7rem;
-    align-items: flex-start;
-    color: var(--pine-deep);
-    font-weight: 550;
-  }
-
-  .expectations li::before {
-    content: '✓';
-    display: grid;
-    place-items: center;
-    flex: 0 0 1.35rem;
-    height: 1.35rem;
-    border-radius: 50%;
-    background: var(--clay-tint);
-    color: var(--clay);
-    font-size: 0.8rem;
-    font-weight: 700;
-  }
-
-  .cta-panel__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-  }
-
-  .cta-panel__phone {
-    color: var(--surface);
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px solid var(--gold-soft);
-    padding-bottom: 0.15rem;
   }
 
   .trust {
@@ -875,68 +635,8 @@ const pillars = [
     .hero__grid,
     .purpose__grid,
     .life__grid,
-    .pillars,
-    .programs {
+    .pillars {
       grid-template-columns: 1fr;
-    }
-
-    .school-facts__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .school-fact,
-    .school-fact:first-child,
-    .school-fact:last-child {
-      padding: 1rem 0.75rem;
-      border-right: 0;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .school-fact:nth-child(odd) {
-      border-right: 1px solid var(--line-soft);
-    }
-
-    .school-fact:nth-last-child(-n + 2) {
-      border-bottom: 0;
-    }
-
-    .hero {
-      padding-block: 1rem 2.25rem;
-    }
-
-    .hero__card {
-      padding: 0.75rem 0;
-      border-left: 0;
-      gap: 0.85rem;
-    }
-
-    .hero__kicker {
-      padding: 0.65rem 1rem;
-      font-size: 0.9rem;
-    }
-
-    .hero__card h1 {
-      font-size: clamp(2.35rem, 9.6vw, 3.3rem);
-      line-height: 0.98;
-      letter-spacing: -0.02em;
-    }
-
-    .hero__lead--full,
-    .hero__secondary,
-    .hero__location {
-      display: none;
-    }
-
-    .hero__lead--compact {
-      display: block;
-    }
-
-    .hero__actions {
-      display: none;
-    }
-
-    .hero__media {
-      margin-top: 0.75rem;
     }
 
     .life__media {

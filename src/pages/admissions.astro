@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
-import { PROGRAMS } from '../data/programs';
 
 const steps = [
   {
@@ -19,7 +18,38 @@ const steps = [
   },
 ];
 
-const programs = PROGRAMS;
+const programs = [
+  {
+    name: 'Playgroup',
+    ages: 'Around 1.5 – 2.5 years',
+    body: 'First steps away from home, taken gently. Sensory play, songs, movement, and lots of individual attention in a small, calm group.',
+  },
+  {
+    name: 'Nursery',
+    ages: 'Around 2.5 – 3.5 years',
+    body: 'Language blossoms and independence takes root. Practical life work, early materials, storytelling, and daily time outdoors.',
+  },
+  {
+    name: 'LKG / PP1',
+    ages: 'Around 3.5 – 4.5 years',
+    body: 'Deeper concentration and early literacy and numeracy through hands-on materials, projects, and rich conversation.',
+  },
+  {
+    name: 'UKG / PP2',
+    ages: 'Around 4.5 – 5.5 years',
+    body: 'A confident bridge to formal school: reading, writing, and number work grounded in understanding, alongside leadership of the younger children.',
+  },
+  {
+    name: 'Grade 1',
+    ages: 'Primary years',
+    body: 'Classroom learning builds on the early years. Children continue with reading, writing, and number work, taught with the same calm, hands-on approach.',
+  },
+  {
+    name: 'Grade 2',
+    ages: 'Primary years',
+    body: 'Our highest grade at present. Steady routines, meaningful practice, and close attention to each child as their confidence and independence grow.',
+  },
+];
 
 const expectations = [
   'A personal tour with time for your questions',
@@ -77,8 +107,9 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="Preschool Admissions Hyderabad | Playgroup to Grade 2 | Arkley"
-  description="Preschool admissions at Arkley Schools in Madeenaguda, Hyderabad. Check Playgroup, Nursery, LKG, UKG and Grade 1–2, ask about fees, and book a visit."
+  title="Preschool & Primary School Admissions Hyderabad | Arkley"
+  description="Explore preschool and primary school admissions at Arkley Schools in Hyderabad, from Playgroup to Grade 2. Discover screen-free learning and book a school visit"
+  keywords="Nursery Admissions in Madeenaguda, Preschool Admissions in Hyderabad, Play School Admissions in Hyderabad, Primary School Admissions in Hyderabad, Nursery Admissions in Hyderabad"
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
 
@@ -126,7 +157,7 @@ const faqSchema = {
           and chess, are part of the experience across the grades. If you are
           deciding between stages, compare <a href="/blog/playgroup-vs-nursery/"
             >Playgroup and Nursery</a
-          >. Families also exploring early-years care can <a href="/daycare-in-madeenaguda/">ask about daycare near Madeenaguda</a> before choosing the right starting point, or read our guide to <a href="/blog/lkg-vs-ukg-pp1-vs-pp2/"
+          > or read our guide to <a href="/blog/lkg-vs-ukg-pp1-vs-pp2/"
             >LKG vs UKG (PP1 vs PP2)</a
           >.
         </p>
