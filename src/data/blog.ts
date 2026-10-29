@@ -161,4 +161,13 @@ export const blogPosts = [
     "readingTime": "6 min read",
     "order": 18
   }
+  {
+    "slug": "how-to-choose-daycare-in-madeenaguda",
+    "title": "How to Choose Daycare in Madeenaguda: Questions to Ask Before Enrolling",
+    "h1": "How to Choose Daycare in Madeenaguda: Questions to Ask Before Enrolling",
+    "description": "Looking for daycare in Madeenaguda, Miyapur, Hafeezpet or Chandanagar? Use this practical parent checklist to compare routines, safety, communication, meals, rest and early learning.",
+    "category": "Daycare & Early Years",
+    "readingTime": "7 min read",
+    "order": 19
+  },
 ] as const;
