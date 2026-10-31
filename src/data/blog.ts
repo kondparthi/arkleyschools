@@ -160,7 +160,7 @@ export const blogPosts = [
     "category": "Nursery Learning",
     "readingTime": "6 min read",
     "order": 18
-  }
+  },
   {
     "slug": "how-to-choose-daycare-in-madeenaguda",
     "title": "How to Choose Daycare in Madeenaguda: Questions to Ask Before Enrolling",
