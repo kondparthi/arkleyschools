@@ -170,4 +170,13 @@ export const blogPosts = [
     "readingTime": "7 min read",
     "order": 19
   },
+  {
+    "slug": "daycare-vs-preschool-difference",
+    "title": "Daycare vs Preschool: Differences, Overlap and Questions to Ask",
+    "h1": "Daycare vs Preschool: What Is the Difference for Families?",
+    "description": "Daycare and preschool can overlap, but they are not always the same. Compare purpose, routine, learning, care needs and questions to ask before choosing.",
+    "category": "Daycare & Early Years",
+    "readingTime": "7 min read",
+    "order": 20
+  },
 ] as const;
