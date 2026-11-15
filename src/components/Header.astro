@@ -218,6 +218,18 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
     display: none;
   }
 
+  @media (min-width: 56.01rem) {
+    .header .logo__mark {
+      width: 3.15rem;
+      height: 3.15rem;
+    }
+
+    .header .logo__wordmark {
+      font-size: 1.9rem;
+      color: var(--pine-deep);
+    }
+  }
+
   @media (max-width: 56rem) {
     .header__nav,
     .header__cta {
