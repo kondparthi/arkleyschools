@@ -11,6 +11,8 @@ readingTime: "4 min read"
 
 **LKG comes before UKG. At Arkley, LKG is paired with PP1 and UKG with PP2.** LKG is the earlier kindergarten stage; UKG is the later stage before the move toward Grade 1. Schools can use stage labels differently, so parents should always check the school’s own age and placement guidance.
 
+If you are comparing kindergarten options near Madeenaguda, Miyapur or Chandanagar, see Arkley’s [Hyderabad preschool guide](/preschool-in-hyderabad/) and [Madeenaguda campus page](/locations/madeenaguda/) before booking a visit.
+
 At Arkley Schools, LKG/PP1 is generally around **3.5 to 4.5 years**, and UKG/PP2 around **4.5 to 5.5 years**. These are approximate bands. A child’s development and prior experience matter, especially near a boundary.
 
 ## Quick answers: LKG, UKG, PP1 and PP2
