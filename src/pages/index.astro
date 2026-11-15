@@ -36,13 +36,6 @@ const classroomPhotos = [
 ] as const;
 
 
-const parentExpectations = [
-  'A personal tour with time for your questions',
-  'Clear answers about our approach, fees, and daily care',
-  'A gradual settling-in plan shaped around your child',
-  'Regular updates and easy appointments once you join',
-];
-
 const pillars = [
   {
     title: 'Learning through play',
@@ -113,7 +106,6 @@ const pillars = [
               </figure>
             ))}
           </div>
-          <p class="photo-carousel__hint">Explore our classrooms</p>
           <div class="photo-carousel__dots" aria-hidden="true">
             {classroomPhotos.map((_, index) => (
               <span class:list={['photo-carousel__dot', { 'photo-carousel__dot--active': index === 0 }]} />
@@ -301,24 +293,6 @@ const pillars = [
     </div>
   </section>
 
-  <!-- Parent partnership -->
-  <section class="section section--soft" aria-labelledby="parents-heading">
-    <div class="container partnership">
-      <div class="section-head section-head--center">
-        <p class="eyebrow">In Partnership With Parents</p>
-        <h2 id="parents-heading" class="title-lg">A school partnership you can feel.</h2>
-        <p class="lead">
-          Your child's educators are partners in the journey. We share meaningful
-          updates, make time for questions, and welcome conversations whenever
-          you would like to talk.
-        </p>
-      </div>
-      <ul class="expectations reveal" aria-label="What parents can expect">
-        {parentExpectations.map((item) => <li>{item}</li>)}
-      </ul>
-    </div>
-  </section>
-
   <!-- CTA panel -->
   <section class="section" aria-labelledby="cta-heading">
     <div class="container">
@@ -423,8 +397,8 @@ const pillars = [
 
   .hero__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: clamp(1.5rem, 3vw, 3rem);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 2.5vw, 2.25rem);
     align-items: center;
   }
 
@@ -444,7 +418,7 @@ const pillars = [
   }
 
   .hero__card h1 {
-    font-size: clamp(2.75rem, 5.4vw, 4.15rem);
+    font-size: clamp(2.55rem, 4.8vw, 3.8rem);
     line-height: 1.02;
   }
 
@@ -492,9 +466,9 @@ const pillars = [
 
   .photo-carousel__track {
     display: flex;
-    gap: 1rem;
+    gap: 0;
     overflow-x: auto;
-    padding: 0 0 0.8rem;
+    padding: 0 0 0.45rem;
     scroll-snap-type: x mandatory;
     overscroll-behavior-inline: contain;
     scrollbar-color: var(--sage) transparent;
@@ -509,13 +483,13 @@ const pillars = [
   }
 
   .photo-carousel__slide {
-    flex: 0 0 min(94%, 37rem);
+    flex: 0 0 100%;
     scroll-snap-align: start;
     margin: 0;
   }
 
   .photo-carousel__slide :global(.school-photo) {
-    box-shadow: 0 1rem 2.5rem rgba(47, 58, 41, 0.14);
+    box-shadow: 0 0.8rem 2rem rgba(47, 58, 41, 0.12);
   }
 
   .photo-carousel__slide figcaption {
@@ -527,17 +501,10 @@ const pillars = [
   }
 
   .photo-carousel__hint {
-    margin: 0.55rem 0 0;
-    color: var(--ink-muted);
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
   .photo-carousel__dots {
     display: flex;
     gap: 0.35rem;
-    margin-top: 0.65rem;
+    margin-top: 0.45rem;
   }
 
   .photo-carousel__dot {
