@@ -1,7 +1,7 @@
 ---
 layout: '../../layouts/BlogPostLayout.astro'
-title: "LKG vs UKG (PP1 vs PP2): Meaning, Ages & Which Comes First"
-description: "LKG comes before UKG. PP1 commonly means LKG and PP2 means UKG. Compare ages, learning differences, readiness and which kindergarten stage comes first."
+title: "LKG vs UKG in Hyderabad: PP1 vs PP2 Ages & Meaning"
+description: "Comparing LKG and UKG in Hyderabad? Learn whether PP1 means LKG, PP2 means UKG, typical age bands, readiness and the next school stage."
 publishedDate: '2026-09-08'
 category: "Admissions"
 primaryKeyword: "LKG vs UKG"
