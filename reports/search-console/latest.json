@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-09T23:12:12.665Z",
+  "generatedAt": "2026-11-16T23:05:22.602Z",
   "siteUrl": "sc-domain:arkleyschools.com",
   "aggregation": {
     "summary": "byProperty",
@@ -7,151 +7,172 @@
     "pages": "byPage"
   },
   "latest": {
-    "startDate": "2026-10-10",
-    "endDate": "2026-11-06",
+    "startDate": "2026-10-17",
+    "endDate": "2026-11-13",
     "metrics": {
       "hasData": true,
-      "clicks": 35,
-      "impressions": 2509,
-      "ctr": 0.013949780789159028,
-      "position": 11.692307692307692
+      "clicks": 39,
+      "impressions": 2871,
+      "ctr": 0.013584117032392894,
+      "position": 12.214907697666318
     }
   },
   "previous": {
-    "startDate": "2026-09-12",
-    "endDate": "2026-10-09",
+    "startDate": "2026-09-19",
+    "endDate": "2026-10-16",
     "metrics": {
       "hasData": true,
-      "clicks": 21,
-      "impressions": 592,
-      "ctr": 0.03547297297297297,
-      "position": 6.782094594594595
+      "clicks": 23,
+      "impressions": 993,
+      "ctr": 0.023162134944612285,
+      "position": 9.261832829808661
     }
   },
   "goal": {
-    "discoveryQueries": 151,
-    "discoveryImpressions": 798,
-    "discoveryClicks": 2,
-    "onFrontPage": 67,
+    "discoveryQueries": 141,
+    "discoveryImpressions": 915,
+    "discoveryClicks": 3,
+    "onFrontPage": 66,
     "onFrontPageQueries": [
       {
         "query": "lkg vs ukg",
         "clicks": 0,
-        "impressions": 51,
-        "ctr": 0,
-        "position": 8.470588235294118
-      },
-      {
-        "query": "pp1 and pp2 full form in school",
-        "clicks": 0,
-        "impressions": 32,
-        "ctr": 0,
-        "position": 7.28125
-      },
-      {
-        "query": "ukg vs lkg",
-        "clicks": 0,
-        "impressions": 22,
+        "impressions": 55,
         "ctr": 0,
         "position": 7.909090909090909
       },
       {
         "query": "what is lkg and ukg",
         "clicks": 0,
-        "impressions": 21,
+        "impressions": 25,
         "ctr": 0,
-        "position": 8.714285714285715
+        "position": 8.2
+      },
+      {
+        "query": "lkg and ukg meaning",
+        "clicks": 0,
+        "impressions": 20,
+        "ctr": 0,
+        "position": 8.55
+      },
+      {
+        "query": "pp1 and pp2 full form in school",
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 7.5625
+      },
+      {
+        "query": "ukg vs lkg",
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 7.625
+      },
+      {
+        "query": "junior kg means lkg or ukg",
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 7.4
       },
       {
         "query": "pp1 means lkg",
         "clicks": 0,
         "impressions": 15,
         "ctr": 0,
-        "position": 4.2
+        "position": 4.266666666666667
       },
       {
         "query": "what is pp1 and pp2 in school",
         "clicks": 0,
         "impressions": 15,
         "ctr": 0,
-        "position": 5.733333333333333
+        "position": 5.466666666666667
       },
       {
-        "query": "junior kg means lkg or ukg",
+        "query": "montessori-inspired",
         "clicks": 0,
         "impressions": 14,
         "ctr": 0,
-        "position": 7.928571428571429
-      },
-      {
-        "query": "ukg is pp1 or pp2",
-        "clicks": 0,
-        "impressions": 13,
-        "ctr": 0,
-        "position": 1.9230769230769231
-      },
-      {
-        "query": "lkg and ukg meaning",
-        "clicks": 0,
-        "impressions": 10,
-        "ctr": 0,
-        "position": 8.8
+        "position": 9.642857142857142
       },
       {
         "query": "pp1 is lkg or ukg",
         "clicks": 0,
-        "impressions": 10,
+        "impressions": 14,
         "ctr": 0,
-        "position": 2.8
+        "position": 2.7142857142857144
       },
       {
-        "query": "pp1 pp2 means in school",
+        "query": "ukg is pp1 or pp2",
         "clicks": 0,
-        "impressions": 10,
+        "impressions": 14,
         "ctr": 0,
-        "position": 5.7
-      },
-      {
-        "query": "ukg meaning in school",
-        "clicks": 0,
-        "impressions": 10,
-        "ctr": 0,
-        "position": 8.1
-      },
-      {
-        "query": "pp1 class means",
-        "clicks": 0,
-        "impressions": 7,
-        "ctr": 0,
-        "position": 8.714285714285715
+        "position": 1.8571428571428572
       },
       {
         "query": "nursery syllabus",
         "clicks": 0,
-        "impressions": 5,
+        "impressions": 8,
         "ctr": 0,
-        "position": 10
+        "position": 9.75
       },
       {
-        "query": "playgroup or nursery",
+        "query": "difference between lkg and ukg",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 7.571428571428571
+      },
+      {
+        "query": "pp1 pp2 means in school",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 5.428571428571429
+      },
+      {
+        "query": "how do i know if a preschool’s daily routine is a good fit for my child?",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 3.8333333333333335
+      },
+      {
+        "query": "pre schools near me",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 5.666666666666667
+      },
+      {
+        "query": "what is ukg and lkg",
         "clicks": 0,
         "impressions": 5,
         "ctr": 0,
-        "position": 8
+        "position": 8.8
       },
       {
-        "query": "playgroup vs nursery",
+        "query": "difference between ukg and lkg",
         "clicks": 0,
-        "impressions": 5,
+        "impressions": 4,
         "ctr": 0,
-        "position": 10
+        "position": 9.25
       },
       {
-        "query": "what is the meaning of pp1 in school",
+        "query": "lkg is bigger or ukg",
         "clicks": 0,
-        "impressions": 5,
+        "impressions": 4,
         "ctr": 0,
-        "position": 7.6
+        "position": 7
+      },
+      {
+        "query": "meaning of pp1 in school",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 6.75
       },
       {
         "query": "nursery school near me",
@@ -161,39 +182,32 @@
         "position": 4.25
       },
       {
-        "query": "pp1 pp2 means",
+        "query": "ukg and lkg meaning",
         "clicks": 0,
         "impressions": 4,
         "ctr": 0,
-        "position": 8.5
+        "position": 8.25
       },
       {
-        "query": "pre schools near me",
+        "query": "what is ukg and lkg in school",
         "clicks": 0,
         "impressions": 4,
         "ctr": 0,
-        "position": 5.5
+        "position": 7.5
       },
       {
-        "query": "how do i know if a preschool’s daily routine is a good fit for my child?",
+        "query": "lkg means",
         "clicks": 0,
         "impressions": 3,
         "ctr": 0,
-        "position": 1
+        "position": 9.333333333333334
       },
       {
-        "query": "lkg is bigger or ukg",
+        "query": "lkg ukg",
         "clicks": 0,
         "impressions": 3,
         "ctr": 0,
-        "position": 7
-      },
-      {
-        "query": "meaning of lkg and ukg",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 10
+        "position": 9
       },
       {
         "query": "near by pre school",
@@ -203,18 +217,32 @@
         "position": 5
       },
       {
-        "query": "nursery vs playgroup",
+        "query": "play schools near me",
         "clicks": 0,
         "impressions": 3,
         "ctr": 0,
-        "position": 8.666666666666668
+        "position": 9.333333333333334
       },
       {
-        "query": "ukg and lkg meaning",
+        "query": "pp1 pp2 means",
         "clicks": 0,
         "impressions": 3,
         "ctr": 0,
-        "position": 9
+        "position": 7.666666666666667
+      },
+      {
+        "query": "ukg and lkg",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 9.666666666666666
+      },
+      {
+        "query": "what is the meaning of pp1 in school",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 7.333333333333333
       },
       {
         "query": "what is the meaning of ukg and lkg",
@@ -245,18 +273,18 @@
         "position": 7
       },
       {
-        "query": "lkg and ukg",
+        "query": "lkg or ukg",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
-        "position": 7
+        "position": 7.5
       },
       {
-        "query": "lkg ukg",
+        "query": "lkg ukg difference",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
-        "position": 8.5
+        "position": 9.5
       },
       {
         "query": "lkg ukg school",
@@ -266,34 +294,6 @@
         "position": 7.5
       },
       {
-        "query": "meaning of pp1 in school",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 8.5
-      },
-      {
-        "query": "nursery or playgroup",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 10
-      },
-      {
-        "query": "play schools near me",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 3.5
-      },
-      {
-        "query": "pre primary schools near me",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 2
-      },
-      {
         "query": "preschool daily routine",
         "clicks": 0,
         "impressions": 2,
@@ -301,18 +301,11 @@
         "position": 8.5
       },
       {
-        "query": "ukg and lkg",
+        "query": "schools nearby",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
-        "position": 8.5
-      },
-      {
-        "query": "ukg is bigger or lkg",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 6
+        "position": 4
       },
       {
         "query": "ukg lkg difference",
@@ -333,7 +326,7 @@
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
-        "position": 6.5
+        "position": 3.5
       },
       {
         "query": "playschool near me",
@@ -344,6 +337,27 @@
       },
       {
         "query": "apple tree school near me",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "query": "best preschool near me",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "query": "daycare and preschool combined",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "query": "good school near me",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -364,11 +378,11 @@
         "position": 9
       },
       {
-        "query": "lkg and ukg difference",
+        "query": "lkg and ukg",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 10
+        "position": 8
       },
       {
         "query": "meaning of ukg and lkg",
@@ -392,6 +406,20 @@
         "position": 5
       },
       {
+        "query": "nursery vs playgroup",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "playgroup or nursery",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
         "query": "pp1 meaning",
         "clicks": 0,
         "impressions": 1,
@@ -406,53 +434,32 @@
         "position": 9
       },
       {
-        "query": "pp2 means in school",
+        "query": "pp2 means",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "query": "preschool near me",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "query": "preschools near me",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 10
       },
       {
-        "query": "pre primary school near me",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 4
-      },
-      {
-        "query": "pre school near by me",
+        "query": "school near me",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 10
-      },
-      {
-        "query": "preschool communication skills checklist",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 5
-      },
-      {
-        "query": "preschool readiness skills starter kit",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 1
-      },
-      {
-        "query": "preschools in hyderabad",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 1
-      },
-      {
-        "query": "schools nearby",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 1
       },
       {
         "query": "ukg",
@@ -469,25 +476,11 @@
         "position": 9
       },
       {
-        "query": "ukg lkg",
+        "query": "what does lkg and ukg stand for",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 10
-      },
-      {
-        "query": "ukg/kg2/pp1",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 1
-      },
-      {
-        "query": "what comes first ukg or lkg",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 6
       },
       {
         "query": "what is lkg and ukg in school",
@@ -497,76 +490,76 @@
         "position": 7
       },
       {
-        "query": "what is ukg and lkg in school",
+        "query": "what is the meaning of lkg and ukg",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 10
+        "position": 8
       }
     ],
     "strikingDistance": [
       {
         "query": "best preschool in chanda nagar",
         "clicks": 0,
-        "impressions": 63,
+        "impressions": 80,
         "ctr": 0,
-        "position": 18.015873015873016
-      },
-      {
-        "query": "playgroup and nursery",
-        "clicks": 0,
-        "impressions": 19,
-        "ctr": 0,
-        "position": 14.526315789473685
+        "position": 17.2375
       },
       {
         "query": "schools near me",
         "clicks": 0,
-        "impressions": 17,
+        "impressions": 31,
         "ctr": 0,
-        "position": 15.588235294117647
+        "position": 15.064516129032258
       },
       {
         "query": "serilingampally schools",
         "clicks": 0,
+        "impressions": 21,
+        "ctr": 0,
+        "position": 15.095238095238095
+      },
+      {
+        "query": "ukg meaning in school",
+        "clicks": 0,
+        "impressions": 19,
+        "ctr": 0,
+        "position": 16.94736842105263
+      },
+      {
+        "query": "preschool and daycare",
+        "clicks": 0,
         "impressions": 15,
         "ctr": 0,
-        "position": 14
+        "position": 13.266666666666667
       },
       {
-        "query": "difference between lkg and ukg",
+        "query": "what is the meaning of ukg",
         "clicks": 0,
-        "impressions": 9,
+        "impressions": 12,
         "ctr": 0,
-        "position": 16.444444444444443
-      },
-      {
-        "query": "montessori-inspired",
-        "clicks": 0,
-        "impressions": 8,
-        "ctr": 0,
-        "position": 10.625
-      },
-      {
-        "query": "difference between ukg and lkg",
-        "clicks": 0,
-        "impressions": 7,
-        "ctr": 0,
-        "position": 13.428571428571429
-      },
-      {
-        "query": "lkg ukg meaning",
-        "clicks": 0,
-        "impressions": 7,
-        "ctr": 0,
-        "position": 11.285714285714286
+        "position": 17.5
       },
       {
         "query": "nursery class syllabus",
         "clicks": 0,
-        "impressions": 4,
+        "impressions": 8,
         "ctr": 0,
-        "position": 16.5
+        "position": 15.375
+      },
+      {
+        "query": "meaning of lkg and ukg",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 11.666666666666666
+      },
+      {
+        "query": "playgroup and nursery",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 15.2
       },
       {
         "query": "potty training preschool readiness",
@@ -576,53 +569,11 @@
         "position": 17.5
       },
       {
-        "query": "what is ukg and lkg",
-        "clicks": 0,
-        "impressions": 4,
-        "ctr": 0,
-        "position": 10.75
-      },
-      {
-        "query": "what is the meaning of lkg and ukg",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 10.666666666666666
-      },
-      {
-        "query": "difference between play group and nursery",
+        "query": "curriculum of nursery class",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
-        "position": 11
-      },
-      {
-        "query": "is playgroup and nursery same",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 11
-      },
-      {
-        "query": "lkg or ukg",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 11.5
-      },
-      {
-        "query": "nursery play group",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 13.5
-      },
-      {
-        "query": "preschool and daycare",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 19.5
+        "position": 13
       },
       {
         "query": "syllabus for nursery class",
@@ -660,46 +611,11 @@
         "position": 14
       },
       {
-        "query": "curriculum of nursery class",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 17
-      },
-      {
-        "query": "difference between playgroup and nursery",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 11
-      },
-      {
-        "query": "inclusive school in hyderabad",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 13
-      },
-      {
-        "query": "lkg means",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 11
-      },
-      {
         "query": "lkg schools",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 11
-      },
-      {
-        "query": "lkg ukg means",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 15
       },
       {
         "query": "nearby best schools",
@@ -709,21 +625,14 @@
         "position": 13
       },
       {
-        "query": "nursery and playgroup",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 16
-      },
-      {
-        "query": "play group and nursery difference",
+        "query": "nursery school curriculum",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 11
       },
       {
-        "query": "playgroup and nursery age",
+        "query": "nursery syllabus for kids",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -737,6 +646,13 @@
         "position": 11
       },
       {
+        "query": "pre school near me",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 20
+      },
+      {
         "query": "preschool bilingual",
         "clicks": 0,
         "impressions": 1,
@@ -744,25 +660,11 @@
         "position": 16
       },
       {
-        "query": "preschools near me",
+        "query": "zumba classes in madinaguda",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 15
-      },
-      {
-        "query": "ukg lkg which one is first",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 11
-      },
-      {
-        "query": "ukg means",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 11
+        "position": 20
       }
     ],
     "bestPosition": 1
@@ -771,135 +673,184 @@
     {
       "query": "best preschool in chanda nagar",
       "clicks": 0,
-      "impressions": 63,
+      "impressions": 80,
       "ctr": 0,
-      "position": 18.015873015873016
+      "position": 17.2375
     },
     {
       "query": "best preschool in hafeezpet",
       "clicks": 0,
-      "impressions": 58,
+      "impressions": 70,
       "ctr": 0,
-      "position": 37.758620689655174
+      "position": 42.128571428571426
     },
     {
       "query": "lkg vs ukg",
       "clicks": 0,
-      "impressions": 51,
-      "ctr": 0,
-      "position": 8.470588235294118
-    },
-    {
-      "query": "arkley schools",
-      "clicks": 11,
-      "impressions": 43,
-      "ctr": 0.2558139534883721,
-      "position": 1.4186046511627908
-    },
-    {
-      "query": "pp1 and pp2 full form in school",
-      "clicks": 0,
-      "impressions": 32,
-      "ctr": 0,
-      "position": 7.28125
-    },
-    {
-      "query": "schools in serilingampally",
-      "clicks": 0,
-      "impressions": 27,
-      "ctr": 0,
-      "position": 50.74074074074074
-    },
-    {
-      "query": "best pre school in serilingampally",
-      "clicks": 0,
-      "impressions": 26,
-      "ctr": 0,
-      "position": 32.84615384615385
-    },
-    {
-      "query": "arkley school",
-      "clicks": 10,
-      "impressions": 24,
-      "ctr": 0.4166666666666667,
-      "position": 1.375
-    },
-    {
-      "query": "ukg vs lkg",
-      "clicks": 0,
-      "impressions": 22,
+      "impressions": 55,
       "ctr": 0,
       "position": 7.909090909090909
     },
     {
-      "query": "what is lkg and ukg",
-      "clicks": 0,
-      "impressions": 21,
-      "ctr": 0,
-      "position": 8.714285714285715
-    },
-    {
-      "query": "playgroup and nursery",
-      "clicks": 0,
-      "impressions": 19,
-      "ctr": 0,
-      "position": 14.526315789473685
+      "query": "arkley schools",
+      "clicks": 14,
+      "impressions": 52,
+      "ctr": 0.2692307692307692,
+      "position": 1.3461538461538463
     },
     {
       "query": "schools near me",
       "clicks": 0,
-      "impressions": 17,
+      "impressions": 31,
       "ctr": 0,
-      "position": 15.588235294117647
+      "position": 15.064516129032258
+    },
+    {
+      "query": "best pre school in serilingampally",
+      "clicks": 0,
+      "impressions": 29,
+      "ctr": 0,
+      "position": 31.655172413793103
+    },
+    {
+      "query": "schools in serilingampally",
+      "clicks": 0,
+      "impressions": 29,
+      "ctr": 0,
+      "position": 58.62068965517241
     },
     {
       "query": "bilingual education in preschool",
       "clicks": 0,
-      "impressions": 16,
+      "impressions": 27,
       "ctr": 0,
-      "position": 64.4375
+      "position": 64.62962962962962
+    },
+    {
+      "query": "arkley school",
+      "clicks": 10,
+      "impressions": 26,
+      "ctr": 0.38461538461538464,
+      "position": 1.3461538461538463
+    },
+    {
+      "query": "what is lkg and ukg",
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 8.2
     },
     {
       "query": "language development for preschoolers",
       "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 38.17391304347826
+    },
+    {
+      "query": "serilingampally schools",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 15.095238095238095
+    },
+    {
+      "query": "lkg and ukg meaning",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 8.55
+    },
+    {
+      "query": "ukg meaning in school",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 16.94736842105263
+    },
+    {
+      "query": "what ukg means",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 32.15789473684211
+    },
+    {
+      "query": "pp1 and pp2 full form in school",
+      "clicks": 0,
       "impressions": 16,
       "ctr": 0,
-      "position": 40.6875
+      "position": 7.5625
+    },
+    {
+      "query": "ukg vs lkg",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 7.625
+    },
+    {
+      "query": "junior kg means lkg or ukg",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 7.4
     },
     {
       "query": "pp1 means lkg",
       "clicks": 0,
       "impressions": 15,
       "ctr": 0,
-      "position": 4.2
+      "position": 4.266666666666667
     },
     {
-      "query": "serilingampally schools",
+      "query": "preschool and daycare",
       "clicks": 0,
       "impressions": 15,
       "ctr": 0,
-      "position": 14
+      "position": 13.266666666666667
     },
     {
       "query": "what is pp1 and pp2 in school",
       "clicks": 0,
       "impressions": 15,
       "ctr": 0,
-      "position": 5.733333333333333
+      "position": 5.466666666666667
     },
     {
-      "query": "junior kg means lkg or ukg",
+      "query": "montessori-inspired",
       "clicks": 0,
       "impressions": 14,
       "ctr": 0,
-      "position": 7.928571428571429
+      "position": 9.642857142857142
+    },
+    {
+      "query": "pp1 is lkg or ukg",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 2.7142857142857144
+    },
+    {
+      "query": "preschool language",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 29.857142857142858
     },
     {
       "query": "ukg is pp1 or pp2",
       "clicks": 0,
-      "impressions": 13,
+      "impressions": 14,
       "ctr": 0,
-      "position": 1.9230769230769231
+      "position": 1.8571428571428572
+    },
+    {
+      "query": "montessori inspired",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 21.083333333333332
     },
     {
       "query": "preschool daily routines",
@@ -909,95 +860,95 @@
       "position": 24.916666666666668
     },
     {
-      "query": "lkg and ukg meaning",
+      "query": "what is the meaning of ukg",
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 12,
       "ctr": 0,
-      "position": 8.8
+      "position": 17.5
     },
     {
-      "query": "montessori inspired",
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 23.3
-    },
-    {
-      "query": "pp1 is lkg or ukg",
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 2.8
-    },
-    {
-      "query": "pp1 pp2 means in school",
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 5.7
-    },
-    {
-      "query": "preschool readiness checklist",
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 35.5
-    },
-    {
-      "query": "ukg meaning in school",
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 8.1
-    },
-    {
-      "query": "what ukg means",
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 36.2
-    },
-    {
-      "query": "difference between lkg and ukg",
+      "query": "daycare vs preschool",
       "clicks": 0,
       "impressions": 9,
       "ctr": 0,
-      "position": 16.444444444444443
+      "position": 22.77777777777778
     },
     {
-      "query": "montessori-inspired",
+      "query": "daily routine at a premium nursery",
       "clicks": 0,
       "impressions": 8,
       "ctr": 0,
-      "position": 10.625
-    },
-    {
-      "query": "difference between ukg and lkg",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 13.428571428571429
+      "position": 24.125
     },
     {
       "query": "lkg ukg meaning",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 8,
       "ctr": 0,
-      "position": 11.285714285714286
+      "position": 30.875
     },
     {
-      "query": "pp1 class means",
+      "query": "nursery class syllabus",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 15.375
+    },
+    {
+      "query": "nursery syllabus",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 9.75
+    },
+    {
+      "query": "difference between lkg and ukg",
       "clicks": 0,
       "impressions": 7,
       "ctr": 0,
-      "position": 8.714285714285715
+      "position": 7.571428571428571
     },
     {
-      "query": "preschool checklist for parents",
+      "query": "pp1 pp2 means in school",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 5.428571428571429
+    },
+    {
+      "query": "how do i know if a preschool’s daily routine is a good fit for my child?",
       "clicks": 0,
       "impressions": 6,
       "ctr": 0,
-      "position": 30.333333333333332
+      "position": 3.8333333333333335
+    },
+    {
+      "query": "meaning of lkg and ukg",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 11.666666666666666
+    },
+    {
+      "query": "play school syllabus",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 33.833333333333336
+    },
+    {
+      "query": "pre schools near me",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 5.666666666666667
+    },
+    {
+      "query": "arkley",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7
     },
     {
       "query": "bilingual language development in early childhood",
@@ -1007,20 +958,6 @@
       "position": 17.6
     },
     {
-      "query": "daily routine at a premium nursery",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 35
-    },
-    {
-      "query": "language acquisition in preschool",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 31.2
-    },
-    {
       "query": "language development in preschoolers",
       "clicks": 0,
       "impressions": 5,
@@ -1028,53 +965,67 @@
       "position": 47.4
     },
     {
-      "query": "nursery syllabus",
+      "query": "playgroup and nursery",
       "clicks": 0,
       "impressions": 5,
       "ctr": 0,
-      "position": 10
+      "position": 15.2
     },
     {
-      "query": "playgroup or nursery",
+      "query": "preschool readiness checklist",
       "clicks": 0,
       "impressions": 5,
       "ctr": 0,
-      "position": 8
+      "position": 32
     },
     {
-      "query": "playgroup vs nursery",
+      "query": "syllabus for playgroup class",
       "clicks": 0,
       "impressions": 5,
       "ctr": 0,
-      "position": 10
+      "position": 40
     },
     {
-      "query": "preschool language",
+      "query": "what is ukg and lkg",
       "clicks": 0,
       "impressions": 5,
       "ctr": 0,
-      "position": 34.6
+      "position": 8.8
     },
     {
-      "query": "what is the meaning of pp1 in school",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 7.6
-    },
-    {
-      "query": "arkley",
+      "query": "difference between ukg and lkg",
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
-      "position": 7.75
+      "position": 9.25
     },
     {
-      "query": "nursery class syllabus",
+      "query": "junior kg means",
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
-      "position": 16.5
+      "position": 69
+    },
+    {
+      "query": "language acquisition in preschool",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 31.75
+    },
+    {
+      "query": "lkg is bigger or ukg",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "meaning of pp1 in school",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 6.75
     },
     {
       "query": "nursery school near me",
@@ -1084,11 +1035,11 @@
       "position": 4.25
     },
     {
-      "query": "play school syllabus",
+      "query": "playgroup monthly syllabus",
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
-      "position": 26.75
+      "position": 24.25
     },
     {
       "query": "potty training preschool readiness",
@@ -1098,46 +1049,25 @@
       "position": 17.5
     },
     {
-      "query": "pp1 pp2 means",
+      "query": "preschool checklist for parents",
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
-      "position": 8.5
+      "position": 30.75
     },
     {
-      "query": "pre kg full form",
+      "query": "ukg and lkg meaning",
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
-      "position": 77.75
+      "position": 8.25
     },
     {
-      "query": "pre schools near me",
+      "query": "what is ukg and lkg in school",
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
-      "position": 5.5
-    },
-    {
-      "query": "preschool readiness",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 44.75
-    },
-    {
-      "query": "what is the meaning of ukg",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 27.75
-    },
-    {
-      "query": "what is ukg and lkg",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 10.75
+      "position": 7.5
     },
     {
       "query": "\"young children learning multiple languages\"",
@@ -1147,39 +1077,18 @@
       "position": 11
     },
     {
-      "query": "how do i know if a preschool’s daily routine is a good fit for my child?",
+      "query": "lkg means",
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 1
+      "position": 9.333333333333334
     },
     {
-      "query": "jr kg full form",
+      "query": "lkg ukg",
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 69.33333333333333
-    },
-    {
-      "query": "lkg is bigger or ukg",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "query": "lkg ukg difference",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 31
-    },
-    {
-      "query": "meaning of lkg and ukg",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 10
+      "position": 9
     },
     {
       "query": "near by pre school",
@@ -1189,11 +1098,25 @@
       "position": 5
     },
     {
-      "query": "nursery vs playgroup",
+      "query": "play schools near me",
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 8.666666666666668
+      "position": 9.333333333333334
+    },
+    {
+      "query": "pp1 pp2 means",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7.666666666666667
+    },
+    {
+      "query": "preschool readiness",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 47.333333333333336
     },
     {
       "query": "preschool skills checklist",
@@ -1203,25 +1126,25 @@
       "position": 33
     },
     {
-      "query": "schools near by me",
+      "query": "ukg and lkg",
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 1
+      "position": 9.666666666666666
     },
     {
-      "query": "ukg and lkg meaning",
+      "query": "ukg meaning",
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 9
+      "position": 74.33333333333333
     },
     {
-      "query": "what is the meaning of lkg and ukg",
+      "query": "what is the meaning of pp1 in school",
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 10.666666666666666
+      "position": 7.333333333333333
     },
     {
       "query": "what is the meaning of ukg and lkg",
@@ -1245,42 +1168,28 @@
       "position": 9
     },
     {
-      "query": "daycare vs preschool",
+      "query": "curriculum of nursery class",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 24
+      "position": 13
     },
     {
-      "query": "difference between play group and nursery",
+      "query": "early learning spaces in hyderabad",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 11
+      "position": 47
     },
     {
-      "query": "is playgroup and nursery same",
+      "query": "jr kg full form",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 11
-    },
-    {
-      "query": "junior kg means",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 48
+      "position": 89.5
     },
     {
       "query": "kg lkg",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "query": "lkg and ukg",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
@@ -1291,14 +1200,14 @@
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 11.5
+      "position": 7.5
     },
     {
-      "query": "lkg ukg",
+      "query": "lkg ukg difference",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 8.5
+      "position": 9.5
     },
     {
       "query": "lkg ukg school",
@@ -1308,39 +1217,11 @@
       "position": 7.5
     },
     {
-      "query": "meaning of pp1 in school",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8.5
-    },
-    {
       "query": "meaning of ukg",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 75
-    },
-    {
-      "query": "nursery lkg ukg meaning",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 78.5
-    },
-    {
-      "query": "nursery or playgroup",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "nursery play group",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 13.5
     },
     {
       "query": "nursery subject",
@@ -1350,11 +1231,18 @@
       "position": 26
     },
     {
-      "query": "play schools near me",
+      "query": "play class syllabus",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 3.5
+      "position": 54
+    },
+    {
+      "query": "pre kg full form",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 64.5
     },
     {
       "query": "pre primary school syllabus",
@@ -1371,18 +1259,11 @@
       "position": 21
     },
     {
-      "query": "pre primary schools near me",
+      "query": "pre-school language",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 2
-    },
-    {
-      "query": "preschool and daycare",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 19.5
+      "position": 29.5
     },
     {
       "query": "preschool daily routine",
@@ -1403,7 +1284,14 @@
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 27.5
+      "position": 28.5
+    },
+    {
+      "query": "preschool near chandanagar, hyderabad",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 21
     },
     {
       "query": "preschool readiness assessment",
@@ -1411,6 +1299,20 @@
       "impressions": 2,
       "ctr": 0,
       "position": 40.5
+    },
+    {
+      "query": "preschool routine",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 33.5
+    },
+    {
+      "query": "preschool vs daycare",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 79.5
     },
     {
       "query": "school",
@@ -1427,11 +1329,11 @@
       "position": 1
     },
     {
-      "query": "senior kg full form",
+      "query": "schools nearby",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 65.5
+      "position": 4
     },
     {
       "query": "syllabus for nursery class",
@@ -1448,13 +1350,6 @@
       "position": 50
     },
     {
-      "query": "ukg and lkg",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8.5
-    },
-    {
       "query": "ukg and lkg difference",
       "clicks": 0,
       "impressions": 2,
@@ -1462,18 +1357,18 @@
       "position": 10.5
     },
     {
-      "query": "ukg is bigger or lkg",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
       "query": "ukg lkg difference",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 10
+    },
+    {
+      "query": "ukg means",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 51
     },
     {
       "query": "ukg means senior kg",
@@ -1490,18 +1385,18 @@
       "position": 10
     },
     {
+      "query": "upper kindergarten meaning",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 67
+    },
+    {
       "query": "what is ukg in school",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 6.5
-    },
-    {
-      "query": "which is first lkg or ukg",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 27
+      "position": 3.5
     },
     {
       "query": "playschool near me",
@@ -1511,14 +1406,21 @@
       "position": 1
     },
     {
-      "query": "ai ready school",
+      "query": "schools in hafeezpet",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 21
+    },
+    {
+      "query": "ai ready schools",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 26
+      "position": 4
     },
     {
-      "query": "akl school",
+      "query": "already school",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
@@ -1546,11 +1448,25 @@
       "position": 1
     },
     {
+      "query": "average day in preschool",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 87
+    },
+    {
       "query": "best lkg school in nursery school in hyderabad",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 42
+    },
+    {
+      "query": "best preschool near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
     },
     {
       "query": "best school near me",
@@ -1588,32 +1504,18 @@
       "position": 40
     },
     {
-      "query": "curriculum of nursery class",
+      "query": "daycare and preschool combined",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 17
+      "position": 1
     },
     {
-      "query": "difference between playgroup and nursery",
+      "query": "good school near me",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 11
-    },
-    {
-      "query": "early learning spaces in hyderabad",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 48
-    },
-    {
-      "query": "full form of l.k.g and u.k.g",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 3
+      "position": 1
     },
     {
       "query": "grade school",
@@ -1630,11 +1532,11 @@
       "position": 8
     },
     {
-      "query": "inclusive school in hyderabad",
+      "query": "is daycare different from preschool",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 13
+      "position": 50
     },
     {
       "query": "k3 near me",
@@ -1642,6 +1544,13 @@
       "impressions": 1,
       "ctr": 0,
       "position": 9
+    },
+    {
+      "query": "kg1 full form in school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 67
     },
     {
       "query": "kg1 kg2 full form",
@@ -1658,32 +1567,11 @@
       "position": 93
     },
     {
-      "query": "lkg and ukg difference",
+      "query": "lkg and ukg",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "lkg and ukg full form",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 29
-    },
-    {
-      "query": "lkg means",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
-      "query": "lkg near me",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 121
+      "position": 8
     },
     {
       "query": "lkg schools",
@@ -1691,13 +1579,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 11
-    },
-    {
-      "query": "lkg ukg means",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 15
     },
     {
       "query": "meaning of ukg and lkg",
@@ -1728,6 +1609,13 @@
       "position": 1
     },
     {
+      "query": "near school",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 33
+    },
+    {
       "query": "near school to me",
       "clicks": 0,
       "impressions": 1,
@@ -1749,20 +1637,6 @@
       "position": 13
     },
     {
-      "query": "nursery admission in hyderabad",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 46
-    },
-    {
-      "query": "nursery and playgroup",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 16
-    },
-    {
       "query": "nursery kids syllabus",
       "clicks": 0,
       "impressions": 1,
@@ -1770,25 +1644,32 @@
       "position": 5
     },
     {
-      "query": "pg lkg ukg full form",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 21
-    },
-    {
-      "query": "play group and nursery difference",
+      "query": "nursery school curriculum",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 11
     },
     {
-      "query": "playgroup and nursery age",
+      "query": "nursery syllabus for kids",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 11
+    },
+    {
+      "query": "nursery vs playgroup",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "playgroup or nursery",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
     },
     {
       "query": "potty training before preschool",
@@ -1803,6 +1684,13 @@
       "impressions": 1,
       "ctr": 0,
       "position": 3
+    },
+    {
+      "query": "pp-2 means",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "pp1 age",
@@ -1826,11 +1714,11 @@
       "position": 9
     },
     {
-      "query": "pp2 means in school",
+      "query": "pp2 means",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 10
+      "position": 2
     },
     {
       "query": "pre k readiness",
@@ -1840,39 +1728,18 @@
       "position": 50
     },
     {
-      "query": "pre kg lkg ukg full form",
+      "query": "pre school near me",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 81
+      "position": 20
     },
     {
-      "query": "pre primary school near me",
+      "query": "preschool admissions hyderabad",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 4
-    },
-    {
-      "query": "pre school near by me",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "pre-k readiness",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 50
-    },
-    {
-      "query": "pre-school language",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 31
+      "position": 33
     },
     {
       "query": "preschool bilingual",
@@ -1882,39 +1749,11 @@
       "position": 16
     },
     {
-      "query": "preschool communication skills checklist",
+      "query": "preschool near me",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 5
-    },
-    {
-      "query": "preschool readiness skills starter kit",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "preschool routine",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 47
-    },
-    {
-      "query": "preschool vs daycare",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 89
-    },
-    {
-      "query": "preschools in hyderabad",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
+      "position": 7
     },
     {
       "query": "preschools in kondapur",
@@ -1928,14 +1767,28 @@
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 15
+      "position": 10
     },
     {
-      "query": "primary schools near my location",
+      "query": "school near me",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 2
+      "position": 10
+    },
+    {
+      "query": "school vacancy near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "schools around me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 15
     },
     {
       "query": "schools hyderabad",
@@ -1945,6 +1798,13 @@
       "position": 23
     },
     {
+      "query": "schools in chanda nagar hyderabad",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 46
+    },
+    {
       "query": "schools in serilingampally hyderabad",
       "clicks": 0,
       "impressions": 1,
@@ -1952,11 +1812,18 @@
       "position": 27
     },
     {
-      "query": "schools nearby",
+      "query": "schools under lighthouse learning",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 1
+      "position": 5
+    },
+    {
+      "query": "senior kg full form",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 66
     },
     {
       "query": "syllabus for kids",
@@ -1973,6 +1840,13 @@
       "position": 5
     },
     {
+      "query": "u k g class full form",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 90
+    },
+    {
       "query": "ukg",
       "clicks": 0,
       "impressions": 1,
@@ -1987,32 +1861,11 @@
       "position": 9
     },
     {
-      "query": "ukg lkg",
+      "query": "ukg lkg full form",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "ukg lkg which one is first",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
-      "query": "ukg meaning",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 48
-    },
-    {
-      "query": "ukg means",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
+      "position": 34
     },
     {
       "query": "ukg school full form",
@@ -2022,18 +1875,18 @@
       "position": 74
     },
     {
-      "query": "ukg/kg2/pp1",
+      "query": "what does lkg and ukg stand for",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 1
+      "position": 10
     },
     {
-      "query": "what comes first ukg or lkg",
+      "query": "what is daycare",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 6
+      "position": 54
     },
     {
       "query": "what is lkg and ukg in school",
@@ -2043,25 +1896,32 @@
       "position": 7
     },
     {
-      "query": "what is lkg and ukg stands for",
+      "query": "what is meant by lkg and ukg",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 82
+      "position": 85
     },
     {
-      "query": "what is ukg and lkg in school",
+      "query": "what is the meaning of lkg and ukg",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 10
+      "position": 8
     },
     {
-      "query": "what skills should a child build and how can parents assess readiness?",
+      "query": "yes second one",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 62
+      "position": 2
+    },
+    {
+      "query": "zumba classes in madinaguda",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 20
     },
     {
       "query": "పాఠశాల",
@@ -2075,205 +1935,212 @@
     {
       "page": "https://arkleyschools.com/blog/lkg-vs-ukg-pp1-vs-pp2/",
       "clicks": 0,
-      "impressions": 1190,
+      "impressions": 1215,
       "ctr": 0,
-      "position": 8.43109243697479
+      "position": 8.551440329218106
     },
     {
       "page": "https://www.arkleyschools.com/",
-      "clicks": 10,
-      "impressions": 393,
-      "ctr": 0.02544529262086514,
-      "position": 6.7735368956743
+      "clicks": 12,
+      "impressions": 471,
+      "ctr": 0.025477707006369428,
+      "position": 7.571125265392781
     },
     {
       "page": "https://arkleyschools.com/",
-      "clicks": 19,
-      "impressions": 195,
-      "ctr": 0.09743589743589744,
-      "position": 3.6256410256410256
-    },
-    {
-      "page": "https://arkleyschools.com/locations/madeenaguda/",
-      "clicks": 1,
-      "impressions": 170,
-      "ctr": 0.0058823529411764705,
-      "position": 4.605882352941176
+      "clicks": 21,
+      "impressions": 239,
+      "ctr": 0.08786610878661087,
+      "position": 3.912133891213389
     },
     {
       "page": "https://arkleyschools.com/blog/preschool-parent-teacher-meeting-questions/",
       "clicks": 2,
-      "impressions": 131,
-      "ctr": 0.015267175572519083,
-      "position": 7.3893129770992365
+      "impressions": 209,
+      "ctr": 0.009569377990430622,
+      "position": 6.956937799043062
+    },
+    {
+      "page": "https://arkleyschools.com/locations/madeenaguda/",
+      "clicks": 1,
+      "impressions": 208,
+      "ctr": 0.004807692307692308,
+      "position": 5.283653846153846
     },
     {
       "page": "https://arkleyschools.com/locations/serilingampally/",
       "clicks": 0,
-      "impressions": 116,
+      "impressions": 130,
       "ctr": 0,
-      "position": 26
+      "position": 26.907692307692308
     },
     {
       "page": "https://arkleyschools.com/blog/bilingual-child-preschool-language-development/",
-      "clicks": 1,
-      "impressions": 90,
-      "ctr": 0.011111111111111112,
-      "position": 32.16666666666667
+      "clicks": 0,
+      "impressions": 123,
+      "ctr": 0,
+      "position": 33.19512195121951
     },
     {
       "page": "https://arkleyschools.com/locations/chandanagar/",
       "clicks": 0,
-      "impressions": 85,
+      "impressions": 113,
       "ctr": 0,
-      "position": 18.858823529411765
-    },
-    {
-      "page": "https://arkleyschools.com/locations/hafeezpet/",
-      "clicks": 0,
-      "impressions": 77,
-      "ctr": 0,
-      "position": 31.181818181818183
-    },
-    {
-      "page": "https://arkleyschools.com/contact/",
-      "clicks": 0,
-      "impressions": 76,
-      "ctr": 0,
-      "position": 3.210526315789474
-    },
-    {
-      "page": "https://arkleyschools.com/preschool-in-hyderabad/",
-      "clicks": 0,
-      "impressions": 70,
-      "ctr": 0,
-      "position": 7.571428571428571
+      "position": 17.95575221238938
     },
     {
       "page": "https://arkleyschools.com/blog/nursery-school-syllabus-what-children-learn/",
       "clicks": 0,
-      "impressions": 63,
+      "impressions": 102,
       "ctr": 0,
-      "position": 12
+      "position": 14.72549019607843
     },
     {
-      "page": "https://arkleyschools.com/blog/playgroup-vs-nursery/",
+      "page": "https://arkleyschools.com/locations/hafeezpet/",
       "clicks": 0,
-      "impressions": 60,
+      "impressions": 96,
       "ctr": 0,
-      "position": 10.916666666666666
+      "position": 33.791666666666664
+    },
+    {
+      "page": "https://arkleyschools.com/preschool-in-hyderabad/",
+      "clicks": 0,
+      "impressions": 91,
+      "ctr": 0,
+      "position": 8.175824175824175
+    },
+    {
+      "page": "https://arkleyschools.com/contact/",
+      "clicks": 0,
+      "impressions": 84,
+      "ctr": 0,
+      "position": 3.2142857142857144
     },
     {
       "page": "https://arkleyschools.com/admissions/",
       "clicks": 0,
-      "impressions": 53,
+      "impressions": 71,
       "ctr": 0,
-      "position": 19.150943396226417
+      "position": 16.591549295774648
     },
     {
       "page": "https://arkleyschools.com/blog/what-montessori-inspired-means/",
       "clicks": 1,
-      "impressions": 46,
-      "ctr": 0.021739130434782608,
-      "position": 10.391304347826088
-    },
-    {
-      "page": "https://arkleyschools.com/locations/",
-      "clicks": 0,
-      "impressions": 38,
-      "ctr": 0,
-      "position": 7.421052631578948
-    },
-    {
-      "page": "https://arkleyschools.com/blog/preschool-readiness-checklist/",
-      "clicks": 0,
-      "impressions": 37,
-      "ctr": 0,
-      "position": 33.054054054054056
+      "impressions": 60,
+      "ctr": 0.016666666666666666,
+      "position": 9.316666666666666
     },
     {
       "page": "https://arkleyschools.com/blog/preschool-daily-routine/",
       "clicks": 0,
-      "impressions": 36,
+      "impressions": 54,
       "ctr": 0,
-      "position": 19.194444444444443
+      "position": 18.444444444444443
     },
     {
-      "page": "https://arkleyschools.com/about/",
+      "page": "https://arkleyschools.com/locations/",
       "clicks": 0,
-      "impressions": 33,
+      "impressions": 35,
       "ctr": 0,
-      "position": 5.303030303030303
-    },
-    {
-      "page": "https://arkleyschools.com/locations/bachupally/",
-      "clicks": 0,
-      "impressions": 16,
-      "ctr": 0,
-      "position": 7.625
-    },
-    {
-      "page": "https://arkleyschools.com/locations/nizampet/",
-      "clicks": 0,
-      "impressions": 16,
-      "ctr": 0,
-      "position": 27.3125
-    },
-    {
-      "page": "https://arkleyschools.com/locations/miyapur/",
-      "clicks": 0,
-      "impressions": 14,
-      "ctr": 0,
-      "position": 25.785714285714285
-    },
-    {
-      "page": "https://arkleyschools.com/blog/preschool-to-grade-1-transition/",
-      "clicks": 0,
-      "impressions": 12,
-      "ctr": 0,
-      "position": 6.666666666666667
-    },
-    {
-      "page": "https://arkleyschools.com/approach/",
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 7
+      "position": 7.514285714285714
     },
     {
       "page": "https://arkleyschools.com/blog/daycare-vs-preschool-difference/",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 33,
       "ctr": 0,
-      "position": 43
+      "position": 25.363636363636363
+    },
+    {
+      "page": "https://arkleyschools.com/locations/bachupally/",
+      "clicks": 0,
+      "impressions": 29,
+      "ctr": 0,
+      "position": 7.482758620689655
+    },
+    {
+      "page": "https://arkleyschools.com/about/",
+      "clicks": 0,
+      "impressions": 28,
+      "ctr": 0,
+      "position": 5.392857142857143
+    },
+    {
+      "page": "https://arkleyschools.com/blog/preschool-readiness-checklist/",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 34.5
+    },
+    {
+      "page": "https://arkleyschools.com/locations/nizampet/",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 23.047619047619047
+    },
+    {
+      "page": "https://arkleyschools.com/approach/",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 6.882352941176471
+    },
+    {
+      "page": "https://arkleyschools.com/blog/preschool-to-grade-1-transition/",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 6.411764705882353
+    },
+    {
+      "page": "https://arkleyschools.com/locations/miyapur/",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 21.823529411764707
+    },
+    {
+      "page": "https://arkleyschools.com/blog/playgroup-vs-nursery/",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 9.866666666666667
     },
     {
       "page": "https://arkleyschools.com/blog/preschool-lunchbox-ideas/",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 9,
       "ctr": 0,
-      "position": 9.285714285714286
+      "position": 9.222222222222221
     },
     {
       "page": "https://arkleyschools.com/blog/screen-free-preschool-what-it-means/",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 9,
       "ctr": 0,
-      "position": 7
+      "position": 6.888888888888889
     },
     {
       "page": "https://arkleyschools.com/blog/toilet-training-before-preschool/",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 9,
       "ctr": 0,
-      "position": 16
+      "position": 14
+    },
+    {
+      "page": "https://arkleyschools.com/privacy-policy/",
+      "clicks": 2,
+      "impressions": 7,
+      "ctr": 0.2857142857142857,
+      "position": 3.857142857142857
     },
     {
       "page": "https://arkleyschools.com/activities/",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 4.4
+      "position": 6
     },
     {
       "page": "https://arkleyschools.com/blog/",
@@ -2287,14 +2154,14 @@
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
-      "position": 12.25
+      "position": 8
     },
     {
-      "page": "https://arkleyschools.com/privacy-policy/",
-      "clicks": 1,
-      "impressions": 3,
-      "ctr": 0.3333333333333333,
-      "position": 3.3333333333333335
+      "page": "https://arkleyschools.com/life-at-arkley/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 5.25
     },
     {
       "page": "https://arkleyschools.com/blog/preschool-sleep-routine/",
@@ -2304,18 +2171,18 @@
       "position": 5
     },
     {
-      "page": "https://arkleyschools.com/life-at-arkley/",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 5.666666666666667
-    },
-    {
       "page": "https://arkleyschools.com/blog/how-to-choose-daycare-in-madeenaguda/",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 9.5
+    },
+    {
+      "page": "https://arkleyschools.com/daycare-in-madeenaguda/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5.5
     },
     {
       "page": "https://arkleyschools.com/admissions/#programs-heading",
@@ -2325,55 +2192,62 @@
       "position": 2
     },
     {
+      "page": "https://arkleyschools.com/blog/play-based-foundational-literacy-numeracy/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
       "page": "https://arkleyschools.com/blog/preschool-separation-anxiety-drop-off/",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 11
-    },
-    {
-      "page": "https://arkleyschools.com/daycare-in-madeenaguda/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
     }
   ],
   "localQueries": [
     {
       "query": "best preschool in chanda nagar",
       "clicks": 0,
-      "impressions": 63,
+      "impressions": 80,
       "ctr": 0,
-      "position": 18.015873015873016
+      "position": 17.2375
     },
     {
       "query": "best preschool in hafeezpet",
       "clicks": 0,
-      "impressions": 58,
+      "impressions": 70,
       "ctr": 0,
-      "position": 37.758620689655174
-    },
-    {
-      "query": "schools in serilingampally",
-      "clicks": 0,
-      "impressions": 27,
-      "ctr": 0,
-      "position": 50.74074074074074
+      "position": 42.128571428571426
     },
     {
       "query": "best pre school in serilingampally",
       "clicks": 0,
-      "impressions": 26,
+      "impressions": 29,
       "ctr": 0,
-      "position": 32.84615384615385
+      "position": 31.655172413793103
+    },
+    {
+      "query": "schools in serilingampally",
+      "clicks": 0,
+      "impressions": 29,
+      "ctr": 0,
+      "position": 58.62068965517241
     },
     {
       "query": "serilingampally schools",
       "clicks": 0,
-      "impressions": 15,
+      "impressions": 21,
       "ctr": 0,
-      "position": 14
+      "position": 15.095238095238095
+    },
+    {
+      "query": "early learning spaces in hyderabad",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 47
     },
     {
       "query": "pre primary schools in chanda nagar, hyderabad",
@@ -2390,6 +2264,20 @@
       "position": 26
     },
     {
+      "query": "preschool near chandanagar, hyderabad",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 21
+    },
+    {
+      "query": "schools in hafeezpet",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 21
+    },
+    {
       "query": "best lkg school in nursery school in hyderabad",
       "clicks": 0,
       "impressions": 1,
@@ -2404,32 +2292,11 @@
       "position": 40
     },
     {
-      "query": "early learning spaces in hyderabad",
+      "query": "preschool admissions hyderabad",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 48
-    },
-    {
-      "query": "inclusive school in hyderabad",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 13
-    },
-    {
-      "query": "nursery admission in hyderabad",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 46
-    },
-    {
-      "query": "preschools in hyderabad",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
+      "position": 33
     },
     {
       "query": "preschools in kondapur",
@@ -2446,64 +2313,78 @@
       "position": 23
     },
     {
+      "query": "schools in chanda nagar hyderabad",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 46
+    },
+    {
       "query": "schools in serilingampally hyderabad",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 27
+    },
+    {
+      "query": "zumba classes in madinaguda",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 20
     }
   ],
   "devices": [
     {
       "device": "MOBILE",
-      "clicks": 21,
-      "impressions": 1494,
-      "ctr": 0.014056224899598393,
-      "position": 6.92235609103079
+      "clicks": 23,
+      "impressions": 1674,
+      "ctr": 0.013739545997610514,
+      "position": 6.945639187574671
     },
     {
       "device": "DESKTOP",
-      "clicks": 14,
-      "impressions": 1000,
-      "ctr": 0.014,
-      "position": 18.89
+      "clicks": 16,
+      "impressions": 1166,
+      "ctr": 0.0137221269296741,
+      "position": 19.935677530017152
     },
     {
       "device": "TABLET",
       "clicks": 0,
-      "impressions": 15,
+      "impressions": 31,
       "ctr": 0,
-      "position": 6.933333333333334
+      "position": 6.354838709677419
     }
   ],
   "countries": [
     {
       "country": "ind",
-      "clicks": 30,
-      "impressions": 1753,
-      "ctr": 0.017113519680547633,
-      "position": 10.9937250427838
-    },
-    {
-      "country": "can",
-      "clicks": 2,
-      "impressions": 49,
-      "ctr": 0.04081632653061224,
-      "position": 20.448979591836736
+      "clicks": 35,
+      "impressions": 1908,
+      "ctr": 0.018343815513626835,
+      "position": 11.452830188679245
     },
     {
       "country": "usa",
       "clicks": 2,
-      "impressions": 235,
-      "ctr": 0.00851063829787234,
-      "position": 16.778723404255317
+      "impressions": 298,
+      "ctr": 0.006711409395973154,
+      "position": 17.140939597315437
     },
     {
-      "country": "pak",
+      "country": "can",
       "clicks": 1,
-      "impressions": 40,
-      "ctr": 0.025,
-      "position": 7.85
+      "impressions": 60,
+      "ctr": 0.016666666666666666,
+      "position": 20.05
+    },
+    {
+      "country": "deu",
+      "clicks": 1,
+      "impressions": 4,
+      "ctr": 0.25,
+      "position": 5.75
     },
     {
       "country": "ago",
@@ -2517,14 +2398,21 @@
       "clicks": 0,
       "impressions": 20,
       "ctr": 0,
-      "position": 7.15
+      "position": 6.95
+    },
+    {
+      "country": "arg",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 76
     },
     {
       "country": "aus",
       "clicks": 0,
-      "impressions": 35,
+      "impressions": 51,
       "ctr": 0,
-      "position": 15.057142857142857
+      "position": 14.254901960784315
     },
     {
       "country": "aut",
@@ -2536,9 +2424,9 @@
     {
       "country": "aze",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 5
+      "position": 6
     },
     {
       "country": "bel",
@@ -2550,9 +2438,16 @@
     {
       "country": "bgd",
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 11,
       "ctr": 0,
-      "position": 14
+      "position": 18.272727272727273
+    },
+    {
+      "country": "bhr",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
     },
     {
       "country": "bhs",
@@ -2564,16 +2459,16 @@
     {
       "country": "bra",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 10,
       "ctr": 0,
-      "position": 20.625
+      "position": 29.7
     },
     {
       "country": "che",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 10,
       "ctr": 0,
-      "position": 29.5
+      "position": 19.6
     },
     {
       "country": "chn",
@@ -2606,44 +2501,37 @@
     {
       "country": "cyp",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 6
-    },
-    {
-      "country": "deu",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 8.75
+      "position": 7.5
     },
     {
       "country": "egy",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 9,
       "ctr": 0,
-      "position": 6.333333333333333
+      "position": 5.333333333333333
     },
     {
       "country": "esp",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 4,
       "ctr": 0,
-      "position": 2.666666666666667
+      "position": 2.25
     },
     {
       "country": "eth",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 6,
       "ctr": 0,
-      "position": 5
+      "position": 3.6666666666666665
     },
     {
       "country": "fin",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 3,
       "ctr": 0,
-      "position": 15
+      "position": 23.333333333333332
     },
     {
       "country": "fji",
@@ -2655,16 +2543,16 @@
     {
       "country": "fra",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 7,
       "ctr": 0,
-      "position": 7.5
+      "position": 6.857142857142857
     },
     {
       "country": "gbr",
       "clicks": 0,
-      "impressions": 56,
+      "impressions": 79,
       "ctr": 0,
-      "position": 7.732142857142857
+      "position": 8.151898734177216
     },
     {
       "country": "geo",
@@ -2674,11 +2562,25 @@
       "position": 11
     },
     {
+      "country": "ggy",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
       "country": "gha",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 8
+      "position": 9
+    },
+    {
+      "country": "grc",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
     },
     {
       "country": "gtm",
@@ -2690,16 +2592,16 @@
     {
       "country": "guy",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 7
+      "position": 7.5
     },
     {
       "country": "hkg",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 6,
       "ctr": 0,
-      "position": 9
+      "position": 7.5
     },
     {
       "country": "hnd",
@@ -2718,23 +2620,23 @@
     {
       "country": "idn",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 5,
       "ctr": 0,
-      "position": 4.25
+      "position": 6.2
     },
     {
       "country": "irl",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 7
+      "position": 9
     },
     {
       "country": "irn",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 8
+      "position": 4
     },
     {
       "country": "isl",
@@ -2744,18 +2646,11 @@
       "position": 9.75
     },
     {
-      "country": "isr",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "country": "ita",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 12
+      "position": 8.333333333333332
     },
     {
       "country": "jam",
@@ -2769,35 +2664,42 @@
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
-      "position": 6.75
+      "position": 9.5
     },
     {
       "country": "ken",
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 13,
       "ctr": 0,
-      "position": 5.428571428571429
+      "position": 5.769230769230769
+    },
+    {
+      "country": "khm",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
     },
     {
       "country": "kor",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 4,
       "ctr": 0,
-      "position": 6
+      "position": 5.25
     },
     {
       "country": "kwt",
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 14,
       "ctr": 0,
-      "position": 6.4
+      "position": 5.928571428571429
     },
     {
       "country": "lka",
       "clicks": 0,
-      "impressions": 36,
+      "impressions": 56,
       "ctr": 0,
-      "position": 8
+      "position": 9.517857142857142
     },
     {
       "country": "lso",
@@ -2805,6 +2707,13 @@
       "impressions": 1,
       "ctr": 0,
       "position": 4
+    },
+    {
+      "country": "ltu",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 91
     },
     {
       "country": "lva",
@@ -2828,13 +2737,6 @@
       "position": 9.714285714285714
     },
     {
-      "country": "mex",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "country": "moz",
       "clicks": 0,
       "impressions": 1,
@@ -2842,39 +2744,53 @@
       "position": 6
     },
     {
+      "country": "mwi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
       "country": "mys",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 7
+      "position": 3.5
     },
     {
       "country": "nga",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 6,
       "ctr": 0,
-      "position": 6
+      "position": 8.833333333333332
     },
     {
       "country": "nld",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 6,
       "ctr": 0,
-      "position": 12.75
+      "position": 15.5
     },
     {
       "country": "npl",
       "clicks": 0,
       "impressions": 8,
       "ctr": 0,
-      "position": 10.125
+      "position": 11
     },
     {
       "country": "nzl",
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
-      "position": 5.25
+      "position": 5.75
+    },
+    {
+      "country": "pak",
+      "clicks": 0,
+      "impressions": 34,
+      "ctr": 0,
+      "position": 7.294117647058823
     },
     {
       "country": "pan",
@@ -2886,30 +2802,37 @@
     {
       "country": "phl",
       "clicks": 0,
-      "impressions": 27,
+      "impressions": 37,
       "ctr": 0,
-      "position": 7.814814814814815
+      "position": 7.837837837837838
+    },
+    {
+      "country": "pol",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 5.666666666666667
     },
     {
       "country": "prt",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 5
+      "position": 3.6666666666666665
     },
     {
       "country": "qat",
       "clicks": 0,
       "impressions": 6,
       "ctr": 0,
-      "position": 7.166666666666667
+      "position": 6.666666666666667
     },
     {
       "country": "rus",
       "clicks": 0,
       "impressions": 5,
       "ctr": 0,
-      "position": 33.4
+      "position": 51.2
     },
     {
       "country": "rwa",
@@ -2921,23 +2844,23 @@
     {
       "country": "sau",
       "clicks": 0,
-      "impressions": 17,
+      "impressions": 19,
       "ctr": 0,
-      "position": 9.470588235294118
+      "position": 8.68421052631579
     },
     {
       "country": "sgp",
       "clicks": 0,
-      "impressions": 35,
+      "impressions": 45,
       "ctr": 0,
-      "position": 28.742857142857144
+      "position": 27.6
     },
     {
       "country": "som",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 9
+      "position": 5
     },
     {
       "country": "srb",
@@ -2956,72 +2879,51 @@
     {
       "country": "svn",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 7
+      "position": 9
     },
     {
       "country": "swe",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 4,
       "ctr": 0,
-      "position": 13.333333333333334
-    },
-    {
-      "country": "syr",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8.5
+      "position": 12.5
     },
     {
       "country": "tha",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 5,
       "ctr": 0,
-      "position": 7
+      "position": 14.2
     },
     {
       "country": "tto",
       "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6.5
-    },
-    {
-      "country": "tun",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 7
-    },
-    {
-      "country": "tur",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
+      "position": 5
     },
     {
       "country": "twn",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 10
+      "position": 7
     },
     {
       "country": "tza",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 5,
       "ctr": 0,
-      "position": 9.25
+      "position": 8.8
     },
     {
       "country": "uga",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 7,
       "ctr": 0,
-      "position": 7.4
+      "position": 8.714285714285715
     },
     {
       "country": "ukr",
@@ -3033,16 +2935,16 @@
     {
       "country": "uzb",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 4,
       "ctr": 0,
-      "position": 6
+      "position": 7.25
     },
     {
       "country": "ven",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 30
+      "position": 17.5
     },
     {
       "country": "vnm",
@@ -3052,11 +2954,18 @@
       "position": 1
     },
     {
+      "country": "xkk",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
       "country": "zaf",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 7,
       "ctr": 0,
-      "position": 5.666666666666667
+      "position": 5.857142857142857
     }
   ]
 }
