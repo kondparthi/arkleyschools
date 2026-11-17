@@ -28,7 +28,7 @@ export const blogPosts = [
   },
   {
     "slug": "lkg-vs-ukg-pp1-vs-pp2",
-    "title": "LKG vs UKG (PP1 vs PP2): Meaning, Ages & Which Comes First",
+    "title": "LKG vs UKG in Hyderabad: PP1 vs PP2 Ages & Meaning",
     "h1": "LKG vs UKG (PP1 vs PP2): Meaning, Ages and Which Comes First",
     "description": "LKG comes before UKG. PP1 commonly means LKG and PP2 means UKG. Compare ages, learning differences, readiness and which kindergarten stage comes first.",
     "category": "Admissions",
@@ -178,5 +178,14 @@ export const blogPosts = [
     "category": "Daycare & Early Years",
     "readingTime": "7 min read",
     "order": 20
+  },
+  {
+    "slug": "preschool-fees-hyderabad-parent-checklist",
+    "title": "Preschool Fees in Hyderabad: What Parents Should Ask",
+    "h1": "Preschool Fees in Hyderabad: What Should Parents Ask Before Admission?",
+    "description": "Comparing preschool fees in Hyderabad? Learn which charges to ask about, what may be included, payment terms, refund questions and total value.",
+    "category": "Admissions",
+    "readingTime": "7 min read",
+    "order": 21
   },
 ] as const;
