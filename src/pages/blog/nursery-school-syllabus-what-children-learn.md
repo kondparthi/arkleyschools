@@ -1,7 +1,7 @@
 ---
 layout: '../../layouts/BlogPostLayout.astro'
-title: "Nursery School Syllabus: What Children Should Learn"
-description: "What should a nursery school syllabus include? Explore play-based language, early numeracy, movement, independence and questions Hyderabad parents can ask."
+title: "Nursery School in Hyderabad: Syllabus and What Children Learn"
+description: "Looking for a nursery school in Hyderabad? Learn what children build through play, language, early numeracy, movement and independence before choosing a school."
 publishedDate: '2026-10-13'
 category: "Nursery Learning"
 primaryKeyword: "nursery school syllabus"
@@ -123,4 +123,4 @@ If you are still choosing a stage, compare [Playgroup and Nursery](/blog/playgro
 
 A written plan can tell you what a school intends. A visit shows you how children actually experience it.
 
-Arkley Schools offers Nursery as part of its current Playgroup-to-Grade-2 journey at the [Madeenaguda campus](/locations/madeenaguda/). Its approach is Montessori-inspired and intentionally screen-free, with real materials, conversation, movement, purposeful play, and educators nearby. Explore the [learning approach](/approach/) or [book a visit](/contact/) to ask how Nursery learning looks in the classroom.
+Arkley Schools offers Nursery as part of its current Playgroup-to-Grade-2 journey at the [Madeenaguda campus](/locations/madeenaguda/). Its approach is Montessori-inspired and intentionally screen-free, with real materials, conversation, movement, purposeful play, and educators nearby. Families also comparing early-years care can review [daycare near Madeenaguda](/daycare-in-madeenaguda/) before they [book a visit](/contact/).
