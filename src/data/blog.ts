@@ -30,7 +30,7 @@ export const blogPosts = [
     "slug": "lkg-vs-ukg-pp1-vs-pp2",
     "title": "LKG vs UKG in Hyderabad: PP1 vs PP2 Ages & Meaning",
     "h1": "LKG vs UKG (PP1 vs PP2): Meaning, Ages and Which Comes First",
-    "description": "LKG comes before UKG. PP1 commonly means LKG and PP2 means UKG. Compare ages, learning differences, readiness and which kindergarten stage comes first.",
+    "description": "Comparing LKG and UKG in Hyderabad? Learn whether PP1 means LKG, PP2 means UKG, typical age bands, readiness and the next school stage.",
     "category": "Admissions",
     "readingTime": "4 min read",
     "order": 4
@@ -154,9 +154,9 @@ export const blogPosts = [
   },
   {
     "slug": "nursery-school-syllabus-what-children-learn",
-    "title": "Nursery School Syllabus: What Children Should Learn",
+    "title": "Nursery School in Hyderabad: Syllabus and What Children Learn",
     "h1": "Nursery School Syllabus: What Should Children Learn?",
-    "description": "What should a nursery school syllabus include? Explore play-based language, early numeracy, movement, independence and questions Hyderabad parents can ask.",
+    "description": "Looking for a nursery school in Hyderabad? Learn what children build through play, language, early numeracy, movement and independence before choosing a school.",
     "category": "Nursery Learning",
     "readingTime": "6 min read",
     "order": 18
@@ -187,5 +187,23 @@ export const blogPosts = [
     "category": "Admissions",
     "readingTime": "7 min read",
     "order": 21
+  },
+  {
+    "slug": "daycare-settling-in-checklist-hyderabad",
+    "title": "Daycare Settling-In Checklist for Parents in Hyderabad",
+    "h1": "Daycare Settling-In Checklist for Parents in Hyderabad",
+    "description": "Starting daycare can feel easier with a practical settling-in checklist. Learn what Hyderabad parents should ask about routines, communication, comfort and early-years care.",
+    "category": "Daycare & Early Years",
+    "readingTime": "6 min read",
+    "order": 22
+  },
+  {
+    "slug": "preschool-admission-documents-hyderabad-checklist",
+    "title": "Preschool Admission Documents in Hyderabad: Checklist",
+    "h1": "Preschool Admission Documents in Hyderabad: A Parent Checklist",
+    "description": "Preparing for preschool admission in Hyderabad? Organise common documents, prevent name and date mismatches, and confirm each school's current requirements.",
+    "category": "Admissions",
+    "readingTime": "7 min read",
+    "order": 23
   },
 ] as const;
