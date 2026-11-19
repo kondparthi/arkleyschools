@@ -75,7 +75,14 @@ const websiteSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />\
+    <meta name="google-site-verification" content="x6ui4Bf8uyuXpPzVaylO-IgTa1zEWTAZReiAHndEnN0" />
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N3RM6QD2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
     <slot name="head" />
     <script is:inline>
       document.documentElement.classList.add('js');
