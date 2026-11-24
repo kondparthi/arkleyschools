@@ -206,4 +206,13 @@ export const blogPosts = [
     "readingTime": "7 min read",
     "order": 23
   },
+  {
+    "slug": "when-to-start-preschool-admissions-hyderabad",
+    "title": "When to Start Preschool Admissions in Hyderabad: Timeline",
+    "h1": "When Should Parents Start Preschool Admissions in Hyderabad?",
+    "description": "When should you begin preschool admissions in Hyderabad? Use a practical timeline to shortlist schools, plan visits, compare stages and prepare documents.",
+    "category": "Admissions",
+    "readingTime": "7 min read",
+    "order": 24
+  },
 ] as const;
