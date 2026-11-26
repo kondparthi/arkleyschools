@@ -224,4 +224,13 @@ export const blogPosts = [
     "readingTime": "7 min read",
     "order": 25
   },
+  {
+    "slug": "grade-1-admission-readiness-hyderabad",
+    "title": "Grade 1 Admission Readiness in Hyderabad: Parent Checklist",
+    "h1": "Grade 1 Admission Readiness in Hyderabad: A Parent Checklist",
+    "description": "Preparing for Grade 1 admission in Hyderabad? Use this practical checklist to compare readiness, school fit, documents, visits and the next step without rushing your child.",
+    "category": "Admissions",
+    "readingTime": "7 min read",
+    "order": 26
+  },
 ] as const;
