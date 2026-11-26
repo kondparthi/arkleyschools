@@ -215,4 +215,13 @@ export const blogPosts = [
     "readingTime": "7 min read",
     "order": 24
   },
+  {
+    "slug": "what-to-pack-for-preschool-first-day",
+    "title": "What to Pack for Preschool: First-Day Bag Checklist",
+    "h1": "What Should You Pack for Preschool? A First-Day Bag Checklist",
+    "description": "Use this preschool first-day bag checklist to pack spare clothes, food, water and comfort items—while confirming your school's current rules first.",
+    "category": "Starting Preschool",
+    "readingTime": "7 min read",
+    "order": 25
+  },
 ] as const;
