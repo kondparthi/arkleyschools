@@ -1,13 +1,13 @@
 ---
 layout: '../../layouts/BlogPostLayout.astro'
-title: "LKG vs UKG in Hyderabad: PP1 vs PP2 Ages & Meaning"
-description: "Comparing LKG and UKG in Hyderabad? Learn whether PP1 means LKG, PP2 means UKG, typical age bands, readiness and the next school stage."
+title: "LKG vs UKG in Hyderabad (PP1 vs PP2): Ages, Meaning & Difference"
+description: "LKG vs UKG in Hyderabad? Learn whether PP1 is LKG, PP2 is UKG, typical ages, the key differences and how to choose the right stage before Grade 1."
 publishedDate: '2026-09-08'
 category: "Admissions"
 primaryKeyword: "LKG vs UKG"
 readingTime: "4 min read"
 ---
-# LKG vs UKG (PP1 vs PP2): Meaning, Ages and Which Comes First
+# LKG vs UKG in Hyderabad (PP1 vs PP2): Meaning, Ages and Difference
 
 **LKG comes before UKG. At Arkley, LKG is paired with PP1 and UKG with PP2.** LKG is the earlier kindergarten stage; UKG is the later stage before the move toward Grade 1. Schools can use stage labels differently, so parents should always check the school’s own age and placement guidance.
 
