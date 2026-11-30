@@ -233,4 +233,13 @@ export const blogPosts = [
     "readingTime": "7 min read",
     "order": 26
   },
+  {
+    "slug": "preschool-admission-interview-questions",
+    "title": "Preschool Admission Interview Questions: Parent Guide",
+    "h1": "Preschool Admission Interview Questions: How Parents and Children Can Prepare Calmly",
+    "description": "Prepare for a preschool admission interaction with practical questions for parents and children, calm answers, and checks before enrolling in Hyderabad.",
+    "category": "Admissions",
+    "readingTime": "7 min read",
+    "order": 27
+  },
 ] as const;
