@@ -91,11 +91,11 @@ export const blogPosts = [
   },
   {
     "slug": "preschool-daily-routine",
-    "title": "A Preschool Daily Routine: What Parents Should Look For",
-    "h1": "A Preschool Daily Routine: What Parents Should Look For",
-    "description": "What does a good preschool day look like? Learn how arrival, focused play, outdoor time, stories, practical life and rest can create a calm rhythm for young children.",
+    "title": "Preschool Daily Routine: How Parents Can Judge a Good Fit",
+    "h1": "Is a Preschool Daily Routine a Good Fit for Your Child?",
+    "description": "Learn how to judge a preschool daily routine by its balance of play, movement, stories, outdoor time, transitions, rest and responsive teaching.",
     "category": "Choosing a School",
-    "readingTime": "5 min read",
+    "readingTime": "8 min read",
     "order": 11
   },
   {
@@ -243,3 +243,4 @@ export const blogPosts = [
     "order": 27
   },
 ] as const;
+
