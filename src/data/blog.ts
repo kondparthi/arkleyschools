@@ -1,11 +1,11 @@
 export const blogPosts = [
   {
     "slug": "playgroup-vs-nursery",
-    "title": "Playgroup vs Nursery: Age, Readiness and the Right Start",
-    "h1": "Playgroup vs Nursery: Which Stage Is Right for Your Child?",
-    "description": "Compare Playgroup and Nursery by age, routine, learning and readiness. A practical guide for Hyderabad parents choosing their child’s first school stage.",
+    "title": "Preschool Admission Age in Hyderabad: Playgroup vs Nursery",
+    "h1": "Preschool Admission Age in Hyderabad: Playgroup or Nursery?",
+    "description": "Compare Playgroup and Nursery admission ages in Hyderabad, understand school-specific cut-offs, and choose the stage that fits your child’s age and readiness.",
     "category": "Admissions",
-    "readingTime": "4 min read",
+    "readingTime": "8 min read",
     "order": 1
   },
   {
