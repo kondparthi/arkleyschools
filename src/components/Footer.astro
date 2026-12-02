@@ -3,6 +3,30 @@ import Logo from './Logo.astro';
 import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
 
 const year = new Date().getFullYear();
+
+const WHATSAPP_NUMBER = '919063551185';
+const WHATSAPP_MESSAGE = encodeURIComponent(
+  'Hello Arkley Schools, I would like to know more about admissions.'
+);
+const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`;
+
+const socials = [
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/ArkleySchool/',
+    path: 'M13.5 21v-7.5h2.53l.38-2.94H13.5V8.68c0-.85.24-1.43 1.46-1.43h1.56V4.62a20.9 20.9 0 0 0-2.27-.12c-2.25 0-3.79 1.37-3.79 3.9v2.16H7.92v2.94h2.54V21h3.04Z',
+  },
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/arkleyschools.madeenaguda/',
+    path: 'M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2Zm6.1-8.1a1.12 1.12 0 1 1-2.24 0 1.12 1.12 0 0 1 2.24 0ZM21.4 8.1c-.07-1.5-.41-2.83-1.51-3.92-1.1-1.1-2.42-1.44-3.92-1.51-1.54-.09-6.16-.09-7.7 0-1.5.07-2.82.41-3.92 1.5C3.25 5.27 2.92 6.6 2.84 8.1c-.09 1.54-.09 6.16 0 7.7.07 1.5.41 2.83 1.51 3.92 1.1 1.1 2.42 1.44 3.92 1.51 1.54.09 6.16.09 7.7 0 1.5-.07 2.83-.41 3.92-1.51 1.1-1.1 1.44-2.42 1.51-3.92.09-1.54.09-6.15 0-7.7Zm-2 9.35a3.15 3.15 0 0 1-1.77 1.77c-1.23.49-4.14.38-5.5.38s-4.28.11-5.5-.38a3.15 3.15 0 0 1-1.77-1.77c-.49-1.23-.38-4.14-.38-5.5s-.11-4.28.38-5.5A3.15 3.15 0 0 1 6.6 4.68c1.23-.49 4.14-.38 5.5-.38s4.28-.11 5.5.38a3.15 3.15 0 0 1 1.77 1.77c.49 1.23.38 4.14.38 5.5s.11 4.28-.38 5.5Z',
+  },
+  {
+    name: 'YouTube',
+    href: 'https://www.youtube.com/@ArkleySchools',
+    path: 'M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.42 7.2C2 8.76 2 12 2 12s0 3.24.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.42-4.81ZM10 15V9l5.2 3L10 15Z',
+  },
+];
 ---
 
 <footer class="footer">
@@ -14,6 +38,23 @@ const year = new Date().getFullYear();
       <p class="footer__tagline">
         A considered beginning for confident, curious children.
       </p>
+
+      <ul class="footer__social" aria-label="Arkley Schools on social media">
+        {socials.map((s) => (
+          <li>
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Arkley Schools on ${s.name} (opens in a new tab)`}
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d={s.path} />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
 
     <nav class="footer__nav" aria-label="Footer">
@@ -62,6 +103,23 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 
+<!-- Floating WhatsApp button (fixed, appears on every page that uses the footer) -->
+<a
+  href={whatsappHref}
+  class="whatsapp-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with Arkley Schools on WhatsApp, +91 90635 51185 (opens in a new tab)"
+>
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+    <path
+      fill="currentColor"
+      d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.96 12.96 0 0 0 16.04 29C23.2 29 29.04 23.18 29.04 16S23.2 3 16.04 3Zm0 23.8c-2 0-3.95-.54-5.66-1.55l-.4-.24-3.97 1.04 1.06-3.87-.26-.4A10.76 10.76 0 0 1 5.2 16c0-5.97 4.86-10.82 10.84-10.82 5.97 0 10.82 4.85 10.82 10.82 0 5.98-4.85 10.8-10.82 10.8Zm5.94-8.1c-.33-.16-1.93-.95-2.23-1.06-.3-.11-.52-.16-.74.16-.22.33-.85 1.06-1.04 1.28-.19.22-.38.25-.71.08-.33-.16-1.38-.51-2.63-1.62-.97-.87-1.63-1.94-1.82-2.27-.19-.33-.02-.5.14-.67.15-.15.33-.38.49-.57.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.33-1.14 1.12-1.14 2.72s1.17 3.16 1.33 3.38c.16.22 2.3 3.5 5.56 4.91.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.93-.79 2.2-1.55.27-.76.27-1.42.19-1.55-.08-.14-.3-.22-.63-.38Z"
+    />
+  </svg>
+  <span class="whatsapp-float__label">Chat with us</span>
+</a>
+
 <style>
   .footer {
     background: var(--pine);
@@ -88,6 +146,40 @@ const year = new Date().getFullYear();
     font-style: italic;
     color: rgba(250, 249, 244, 0.72);
     max-width: 22rem;
+  }
+
+  /* Social links */
+  .footer__social {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .footer__social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid rgba(250, 249, 244, 0.28);
+    color: rgba(250, 249, 244, 0.85);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .footer__social a:hover,
+  .footer__social a:focus-visible {
+    background: var(--gold-soft);
+    border-color: var(--gold-soft);
+    color: var(--pine);
+  }
+
+  .footer__social a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
   }
 
   .footer__heading {
@@ -167,9 +259,81 @@ const year = new Date().getFullYear();
     text-underline-offset: 0.25em;
   }
 
+  /* Floating WhatsApp button */
+  .whatsapp-float {
+    position: fixed;
+    right: max(1.25rem, env(safe-area-inset-right));
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3.5rem;
+    min-width: 3.5rem;
+    padding: 0 0.8rem;
+    border-radius: 999px;
+    background: #25d366;
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .whatsapp-float:hover {
+    background: #1ebe5b;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  }
+
+  .whatsapp-float:focus-visible {
+    outline: 3px solid var(--gold-soft, #fff);
+    outline-offset: 3px;
+  }
+
+  .whatsapp-float svg {
+    flex-shrink: 0;
+  }
+
+  /* Label is hidden by default, slides out on hover/focus (desktop) */
+  .whatsapp-float__label {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width 0.25s ease, padding 0.25s ease;
+  }
+
+  .whatsapp-float:hover .whatsapp-float__label,
+  .whatsapp-float:focus-visible .whatsapp-float__label {
+    max-width: 8rem;
+    padding-right: 0.35rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .whatsapp-float,
+    .whatsapp-float__label,
+    .footer__social a {
+      transition: none;
+    }
+    .whatsapp-float:hover {
+      transform: none;
+    }
+  }
+
   @media (max-width: 56rem) {
     .footer__inner {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .whatsapp-float {
+      height: 3.25rem;
+      min-width: 3.25rem;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
     }
   }
 </style>
