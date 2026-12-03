@@ -127,11 +127,11 @@ export const blogPosts = [
   },
   {
     "slug": "bilingual-child-preschool-language-development",
-    "title": "Bilingual Children at Preschool: Language Development Guide",
-    "h1": "Bilingual Children at Preschool: How to Support Language Development",
-    "description": "Does learning two languages confuse a young child? Learn what is typical, how families can support both languages, and what to ask a preschool.",
+    "title": "How Preschools Support Bilingual Children: Parent Guide",
+    "h1": "How Can a Preschool Support a Bilingual Child?",
+    "description": "Learn how preschool can support bilingual and multilingual children through routines, visuals, play and family partnership—and what parents should ask during a visit.",
     "category": "Language Development",
-    "readingTime": "6 min read",
+    "readingTime": "8 min read",
     "order": 15
   },
   {
