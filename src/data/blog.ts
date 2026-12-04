@@ -55,11 +55,11 @@ export const blogPosts = [
   },
   {
     "slug": "what-montessori-inspired-means",
-    "title": "What “Montessori-Inspired” Means at a Preschool",
-    "h1": "What Does “Montessori-Inspired” Mean—and What Should Parents Look For?",
-    "description": "Montessori-inspired is not the same as Montessori-certified. Learn what to look for in the environment, materials, choices, concentration and adult guidance.",
+    "title": "Montessori-Inspired Preschool: What Parents Should Look For",
+    "h1": "What Does Montessori-Inspired Mean at a Preschool?",
+    "description": "What does Montessori-inspired mean? Learn how to assess the environment, materials, educator role, child choice and daily rhythm during a preschool visit.",
     "category": "Our Approach",
-    "readingTime": "4 min read",
+    "readingTime": "8 min read",
     "order": 7
   },
   {
