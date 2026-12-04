@@ -13,6 +13,8 @@ readingTime: "4 min read"
 
 At Arkley Schools, LKG/PP1 is generally around **3.5 to 4.5 years**, and UKG/PP2 around **4.5 to 5.5 years**. These are approximate bands. A child’s development and prior experience matter, especially near a boundary.
 
+Looking for LKG/PP1 or UKG/PP2 near Madeenaguda? See the [Admissions age guide](/admissions/) or [book a visit](/contact/) to talk through the right stage for your child.
+
 ## Quick answers: LKG, UKG, PP1 and PP2
 
 - **Which comes first, LKG or UKG?** LKG comes first, followed by UKG.
