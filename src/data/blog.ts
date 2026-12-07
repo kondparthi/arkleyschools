@@ -181,11 +181,11 @@ export const blogPosts = [
   },
   {
     "slug": "preschool-fees-hyderabad-parent-checklist",
-    "title": "Preschool Fees in Hyderabad: What Parents Should Ask",
-    "h1": "Preschool Fees in Hyderabad: What Should Parents Ask Before Admission?",
-    "description": "Comparing preschool fees in Hyderabad? Learn which charges to ask about, what may be included, payment terms, refund questions and total value.",
+    "title": "Preschool Fees in Hyderabad: Fee Breakdown & Checklist",
+    "h1": "Preschool Fees in Hyderabad: What to Include in Your First-Year Budget",
+    "description": "Compare preschool fees in Hyderabad by separating tuition, admission charges and extras. Use a first-year worksheet and ask Arkley for current fees.",
     "category": "Admissions",
-    "readingTime": "7 min read",
+    "readingTime": "5 min read",
     "order": 21
   },
   {
