@@ -172,11 +172,11 @@ export const blogPosts = [
   },
   {
     "slug": "daycare-vs-preschool-difference",
-    "title": "Daycare vs Preschool: Differences, Overlap and Questions to Ask",
-    "h1": "Daycare vs Preschool: What Is the Difference for Families?",
-    "description": "Daycare and preschool can overlap, but they are not always the same. Compare purpose, routine, learning, care needs and questions to ask before choosing.",
+    "title": "Daycare vs Preschool: What If You Need Both?",
+    "h1": "Daycare vs Preschool: How to Choose When You Need Both",
+    "description": "Compare preschool, daycare and combined programmes. Check coverage, the handover after class and what to ask before choosing care in west Hyderabad.",
     "category": "Daycare & Early Years",
-    "readingTime": "7 min read",
+    "readingTime": "5 min read",
     "order": 20
   },
   {
