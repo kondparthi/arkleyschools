@@ -9,7 +9,7 @@ readingTime: "6 min read"
 ---
 # Nursery School Syllabus: What Should Children Learn?
 
-Parents searching for a nursery school syllabus often expect a list of letters, numbers, colours, shapes, and worksheets. Those items may appear, but they are not the whole curriculum. **A strong Nursery programme should help a young child grow across language, movement, early mathematical thinking, relationships, independence, creativity, and curiosity—mainly through play, conversation, stories, real materials, and everyday routines.**
+A Nursery syllabus usually covers language, early number and shape ideas, movement, creative expression, social skills and everyday independence. Children might retell a story, share materials or count out a cup for each person. When comparing schools, ask for an example that shows what the child does, what the teacher is looking for and how the activity changes as the child gains confidence.
 
 The [NCERT Preschool Curriculum](https://ncert.nic.in/dee/pdf/Combined_Pre_school_curriculumEng.pdf) describes a progressive three-year preschool programme for children before Class I. India’s [National Curriculum Framework for the Foundational Stage](https://ncert.nic.in/pdf/focus-group/NCF-FS_2022EN.pdf) covers ages 3–8 and places play at the centre of curriculum, pedagogy, time, and learning experiences. For parents, the practical message is simple: Nursery should be purposeful, but it should not feel like a smaller version of primary school.
 
@@ -76,20 +76,18 @@ Art, music, pretend play, nature, and local experiences should not be treated as
 
 A Nursery curriculum might use a story, garden observation, kitchen object, local festival, song, or building challenge to connect several areas of learning. The Foundational Stage framework emphasises connecting learning with children’s familiar language, culture, family, and community rather than treating knowledge as isolated worksheet topics.
 
-## What might a balanced Nursery week look like?
+## What can one Nursery activity teach?
 
-The exact timetable will vary, but parents should expect a mix rather than one repeated mode of teaching. Across a week, children might experience:
+Imagine children setting a table in a pretend café. One child gives each guest a cup. Another asks for two more plates. The teacher might ask, “Do we have enough?” and wait while the children move the cups and check. This example shows how the same activity can develop several skills.
 
-- stories, rhymes, and conversation;
-- hands-on early number and language materials;
-- practical-life tasks and classroom responsibilities;
-- free and guided play;
-- art, music, and movement;
-- outdoor exploration;
-- individual choices and small-group activity;
-- quiet moments and predictable transitions.
+| What to watch | What the child is practising |
+| --- | --- |
+| Gives each guest one cup | Matches one object to one person and notices when an extra cup is needed. |
+| Takes an order or explains what is missing | Uses language for a purpose and listens to another child's reply. |
+| Carries a tray or returns unused cups | Coordinates movement and follows a simple routine with growing independence. |
+| Finds a role when someone else is already serving | Negotiates, shares materials and takes turns with support. |
 
-The [preschool daily routine guide](/blog/preschool-daily-routine/) explains how these experiences can fit into a steady day without making the routine rigid.
+Ask how the teacher would adapt this sort of activity. A child who is still observing might start by handing a cup to one person. A child already matching cups to guests might be asked to work out how many are missing. Comparing the help each child needs gives you a clearer picture of the curriculum than a list of weekly topics. This is an illustrative activity. The [preschool daily routine guide](/blog/preschool-daily-routine/) shows how different kinds of play and learning can fit across a school day.
 
 ## Signs a Nursery programme may be too academic
 
@@ -106,21 +104,17 @@ This does not mean letters, numbers, or teacher-guided activities should be abse
 
 ## Questions to ask about the Nursery curriculum
 
-Take these questions on a school visit:
+Take these questions on a school visit and write down one example from each school.
 
-1. What are the main goals for children during the Nursery year?
-2. How are language, early literacy, and numeracy introduced?
-3. How much of the day includes play, movement, stories, real materials, and outdoor activity?
-4. What kinds of work do children choose independently?
-5. How do educators adapt when children develop at different rates?
-6. How are social confidence, independence, and emotional development supported?
-7. How do you share a child’s progress with parents?
-8. How does Nursery connect with Playgroup before it and LKG after it?
+1. **What will my child do?** Ask for one example each for language, number sense and everyday independence. Ask where children get to choose what to do.
+2. **What does the teacher do when a child gets stuck?** Ask the teacher to describe the prompt, demonstration or change of materials they might use.
+3. **How will I see progress?** Ask what the school shares with parents. A useful example might show a child moving from repeating a line of a story to describing what happened in their own words.
+4. **How does the approach change in LKG?** Ask for a concrete example of how a familiar Nursery activity might become more challenging in the next stage.
 
-If you are still choosing a stage, compare [Playgroup and Nursery](/blog/playgroup-vs-nursery/) and review the approximate stage guidance on [Admissions](/admissions/).
+If you are still choosing a stage, compare [Playgroup and Nursery](/blog/playgroup-vs-nursery/) and check Arkley’s [programme and age guidance](/admissions/#programs-heading).
 
-## See the Nursery experience, not only the syllabus
+## Ask about Nursery at Arkley
 
 A written plan can tell you what a school intends. A visit shows you how children actually experience it.
 
-Arkley Schools offers Nursery as part of its current Playgroup-to-Grade-2 journey at the [Madeenaguda campus](/locations/madeenaguda/). Its approach is Montessori-inspired and intentionally screen-free, with real materials, conversation, movement, purposeful play, and educators nearby. Families also comparing early-years care can review [daycare near Madeenaguda](/daycare-in-madeenaguda/) before they [book a visit](/contact/).
+At Arkley’s [Madeenaguda campus](/locations/madeenaguda/), the Montessori-inspired, screen-free Nursery programme uses stories, early learning materials, practical-life activities and time outdoors. [Book a visit to discuss Nursery](/contact/#enquiry-form). Share your child’s age and one thing they enjoy doing, then ask the team for an example of what they might try in class. If your family also needs care alongside the school session, [ask about current daycare availability](/daycare-in-madeenaguda/).
