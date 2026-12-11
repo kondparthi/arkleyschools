@@ -1,4 +1,5 @@
 ---
+import { IMAGES } from '../../data/images';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SchoolPhoto from '../../components/SchoolPhoto.astro';
@@ -102,7 +103,7 @@ const breadcrumbSchema = {
       </div>
       <div class="reveal">
         <SchoolPhoto
-          src="/images/school/home-story-time.jpg"
+          {...IMAGES.locChandanagar1}
           alt="Children listening and participating during story time at Arkley Schools"
         />
       </div>
@@ -147,7 +148,7 @@ const breadcrumbSchema = {
       </div>
       <div class="reveal">
         <SchoolPhoto
-          src="/images/school/home-painting.jpg"
+          {...IMAGES.locChandanagar2}
           alt="Children using paint and real art materials with an Arkley educator"
         />
       </div>

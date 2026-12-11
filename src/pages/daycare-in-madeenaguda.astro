@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import { IMAGES } from '../data/images';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
 import { GRADES, MADEENAGUDA_ADDRESS_LINES } from '../data/school';
 
@@ -44,6 +45,8 @@ const faqSchema = {
     eyebrow="Daycare & Early Years Care"
     title="Daycare near Madeenaguda for growing families."
     lead="Families looking for daycare near Madeenaguda, Miyapur, Hafeezpet, or Chandanagar can speak with Arkley Schools about current early-years care availability and the right school stage for their child."
+    image={IMAGES.pageDaycareMadeenaguda}
+    actions={[{ label: 'Enquire About Daycare', href: '/contact/?interest=daycare' }]}
   />
 
   <section class="section" aria-labelledby="care-heading">
@@ -69,7 +72,7 @@ const faqSchema = {
         </div>
       </div>
       <SchoolPhoto
-        src="/images/school/home-painting.jpg"
+        {...IMAGES.daycareInMadeenaguda1}
         alt="Children learning with a teacher in an Arkley classroom"
       />
     </div>

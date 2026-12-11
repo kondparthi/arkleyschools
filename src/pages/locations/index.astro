@@ -1,4 +1,5 @@
 ---
+import { IMAGES } from '../../data/images';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { AREA_SERVED, LOCATION_PAGES, MADEENAGUDA_ADDRESS_LINES } from '../../data/school';
@@ -37,6 +38,7 @@ const breadcrumbSchema = {
     eyebrow="Our Locations"
     title="Preschool and play school near Miyapur, Hafeezpet and Chandanagar."
     lead="Arkley has one Madeenaguda campus for Playgroup, Nursery, LKG, UKG and Grades 1–2. Use these neighbourhood guides to plan a visit from across west Hyderabad."
+    image={IMAGES.pageLocations}
   />
 
   <section class="section section--soft" aria-labelledby="hyderabad-heading">

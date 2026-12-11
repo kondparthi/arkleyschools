@@ -5,38 +5,53 @@
 --------------------------------------------------------------------------- */
 
 :root {
-  /* Color tokens */
-  --ivory: #f2f1ea; /* warm stone page ground */
-  --ivory-soft: #e9ebdd; /* sage-tinted section ground */
-  --ivory-deep: #dcdfc9;
-  --surface: #faf9f4; /* raised cards */
-  --pine: #3d4a35; /* primary brand green */
-  --pine-deep: #2f3a29;
-  --pine-soft: #55604a;
-  --sage: #a8b18c;
-  --sage-soft: #d9ddc4;
-  --ink: #33382e;
-  --ink-muted: #55604a;
-  --clay: #b4632e; /* warm CTA clay */
-  --clay-deep: #9d5526;
-  --clay-tint: #f0e2d2;
-  --gold: #8f7a33; /* straw gold accents */
-  --gold-soft: #b9a45e;
-  --line: rgba(61, 74, 53, 0.2);
-  --line-soft: rgba(61, 74, 53, 0.11);
+  /* Color tokens: brand pine + clay, refreshed with brighter, playful accents */
+  --ivory: #fbf8f1; /* warm cream page ground */
+  --ivory-soft: #f3f0e4; /* soft section ground */
+  --ivory-deep: #e6e2cf;
+  --surface: #ffffff; /* raised cards */
+  --pine: #2f4a3a; /* primary brand green */
+  --pine-deep: #1f3328;
+  --pine-soft: #4f6a58;
+  --sage: #9fbf9a;
+  --sage-soft: #e3efdc;
+  --ink: #263229;
+  --ink-muted: #56645a;
+  --clay: #d9663b; /* warm CTA coral-clay */
+  --clay-deep: #bb522b;
+  --clay-tint: #fde6da;
+  --gold: #b7862a; /* sunny gold accents */
+  --gold-soft: #f1c75b;
+
+  /* Playful accents for cards, badges and blobs */
+  --sun: #f6c445;
+  --sun-tint: #fff4cf;
+  --sky: #6fb4d8;
+  --sky-tint: #e2f2fa;
+  --berry: #e06a8c;
+  --berry-tint: #fde4ec;
+  --mint: #7cc6a4;
+  --mint-tint: #def4e9;
+  --lilac: #9a8fd8;
+  --lilac-tint: #ece9fb;
+
+  --line: rgba(47, 74, 58, 0.18);
+  --line-soft: rgba(47, 74, 58, 0.1);
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
 
   /* Layout rhythm */
-  --container: 76rem;
+  --container: 78rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --section-y: clamp(2.5rem, 4vw, 4rem);
-  --radius: 0.875rem;
-  --radius-lg: 1.15rem;
+  --section-y: clamp(3.25rem, 6vw, 5.5rem);
+  --radius: 1rem;
+  --radius-lg: 1.6rem;
+  --radius-xl: 2.25rem;
 
-  --shadow-card: 0 1px 2px rgba(47, 58, 41, 0.04), 0 16px 36px -18px rgba(47, 58, 41, 0.22);
+  --shadow-card: 0 1px 2px rgba(31, 51, 40, 0.04), 0 22px 44px -24px rgba(31, 51, 40, 0.28);
+  --shadow-lift: 0 30px 60px -28px rgba(31, 51, 40, 0.38);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -83,7 +98,7 @@ button {
 
 h1, h2, h3 {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--pine);
   line-height: 1.08;
   letter-spacing: -0.01em;
@@ -204,8 +219,8 @@ h4, h5, h6 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.9rem 1.75rem;
-  border-radius: var(--radius);
+  padding: 0.95rem 1.85rem;
+  border-radius: 999px;
   border: 1px solid transparent;
   font-family: var(--font-sans);
   font-size: 0.9375rem;
@@ -215,6 +230,10 @@ h4, h5, h6 {
   cursor: pointer;
   transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out),
     color 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
 }
 
 .btn:active {
@@ -369,4 +388,325 @@ h4, h5, h6 {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ===========================================================================
+   Redesign utilities (2026): playful accents, blobs, wave dividers, badges
+=========================================================================== */
+
+.text-accent {
+  font-style: italic;
+  color: var(--clay);
+}
+
+.section--cream {
+  background: var(--ivory-soft);
+}
+
+.section--sun {
+  background: var(--sun-tint);
+}
+
+.section--sky {
+  background: var(--sky-tint);
+}
+
+.section--dark {
+  background: var(--pine-deep);
+  color: #e9f0e6;
+}
+
+.section--dark h2,
+.section--dark h3 {
+  color: #fff;
+}
+
+.section--dark .lead {
+  color: #c8d6c9;
+}
+
+.section--dark .eyebrow {
+  color: var(--sun);
+}
+
+/* Soft wave edge at the top of a section */
+.wave-top {
+  position: relative;
+}
+
+.wave-top::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: clamp(1.5rem, 4vw, 3rem);
+  background: var(--ivory);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1440v20c-120 26-240 40-360 40S840 30 720 30 480 60 360 60 120 46 0 20Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1440v20c-120 26-240 40-360 40S840 30 720 30 480 60 360 60 120 46 0 20Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  background: var(--sun-tint);
+  color: #7a5a12;
+}
+
+.badge--new {
+  background: var(--berry);
+  color: #fff;
+}
+
+.badge--mint {
+  background: var(--mint-tint);
+  color: #1f6b4a;
+}
+
+.badge--sky {
+  background: var(--sky-tint);
+  color: #1f5a7a;
+}
+
+.btn--sun {
+  background: var(--sun);
+  color: var(--pine-deep);
+}
+
+.btn--sun:hover {
+  background: #eab52c;
+}
+
+.btn--white-outline {
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+  background: transparent;
+}
+
+.btn--white-outline:hover {
+  background: #fff;
+  color: var(--pine-deep);
+}
+
+.card--hover {
+  transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+}
+
+.card--hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+.card--hover:hover .school-photo img {
+  transform: scale(1.05);
+}
+
+/* Check-mark list */
+.tick-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.tick-list li {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.tick-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--mint-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f6b4a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 0.8rem no-repeat;
+}
+
+.section--dark .tick-list li::before {
+  background-color: rgba(246, 196, 69, 0.2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6c445' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E");
+}
+
+/* FAQ accordion (native details/summary) */
+.faq {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.faq details {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 0 1.35rem;
+  box-shadow: 0 10px 24px -22px rgba(31, 51, 40, 0.35);
+}
+
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.15rem 2rem 1.15rem 0;
+  position: relative;
+  font-weight: 650;
+  color: var(--pine-deep);
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sun-tint);
+  color: var(--pine-deep);
+  font-size: 1.15rem;
+  transition: rotate 250ms var(--ease-out);
+}
+
+.faq details[open] summary::after {
+  rotate: 45deg;
+}
+
+.faq details > p,
+.faq details > div {
+  padding-bottom: 1.2rem;
+  color: var(--ink-muted);
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* Icon tile */
+.icon-tile {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1.1rem;
+  display: grid;
+  place-items: center;
+  background: var(--sun-tint);
+  color: var(--pine-deep);
+  flex: none;
+}
+
+.icon-tile svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.icon-tile--sky { background: var(--sky-tint); }
+.icon-tile--berry { background: var(--berry-tint); }
+.icon-tile--mint { background: var(--mint-tint); }
+.icon-tile--lilac { background: var(--lilac-tint); }
+.icon-tile--clay { background: var(--clay-tint); }
+
+/* ===========================================================================
+   Inner-page uplift (all pages): colourful CTA panels, softer photos, cards
+=========================================================================== */
+
+/* Closing "Book a Visit" strip used on most inner pages -> coral panel */
+body main div.cta-strip__inner.cta-strip__inner {
+  position: relative;
+  overflow: hidden;
+  border-top: 0;
+  padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 3rem);
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--container) - 2 * var(--gutter));
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--clay), #c4502c);
+  color: #fff;
+  box-shadow: var(--shadow-lift);
+}
+
+body main div.cta-strip__inner.cta-strip__inner::after {
+  content: '';
+  position: absolute;
+  width: 18rem;
+  height: 18rem;
+  right: -6rem;
+  top: -8rem;
+  border-radius: 50%;
+  background: var(--sun);
+  opacity: 0.35;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+body main div.cta-strip__inner.cta-strip__inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+body main div.cta-strip__inner.cta-strip__inner h2,
+body main div.cta-strip__inner.cta-strip__inner h3 {
+  color: #fff;
+}
+
+body main div.cta-strip__inner.cta-strip__inner p {
+  color: #ffe9de;
+}
+
+body main div.cta-strip__inner.cta-strip__inner a:not(.btn) {
+  color: #fff;
+}
+
+body main div.cta-strip__inner.cta-strip__inner .btn--primary {
+  background: var(--sun);
+  color: var(--pine-deep);
+}
+
+body main div.cta-strip__inner.cta-strip__inner .btn--primary:hover {
+  background: #eab52c;
+}
+
+body main div.cta-strip__inner.cta-strip__inner .btn--outline,
+body main div.cta-strip__inner.cta-strip__inner .btn--ghost {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+  background: transparent;
+}
+
+body main div.cta-strip__inner.cta-strip__inner .btn--outline:hover,
+body main div.cta-strip__inner.cta-strip__inner .btn--ghost:hover {
+  background: #fff;
+  color: var(--pine-deep);
+}
+
+/* Photos on inner pages: white frame + soft shadow */
+main .section .school-photo {
+  border: 5px solid #fff;
+  box-shadow: var(--shadow-card);
+}
+
+/* Cards everywhere lift slightly on hover */
+main .card {
+  transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+}
+
+main a.card:hover,
+main .card:has(a):hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Alternate soft sections get the warm cream tone */
+.section--soft {
+  background: var(--ivory-soft);
 }

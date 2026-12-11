@@ -14,6 +14,7 @@ const MAX_LENGTHS = {
   email: 254,
   phone: 40,
   childAge: 40,
+  interest: 60,
   visitDate: 10,
   message: 4000,
 };
@@ -151,6 +152,8 @@ export default async function handler(req, res) {
   const email = clean(body.email, MAX_LENGTHS.email).toLowerCase();
   const phone = clean(body.phone, MAX_LENGTHS.phone);
   const childAge = clean(body.childAge, MAX_LENGTHS.childAge);
+  // Optional server-side so older cached forms without this field still send.
+  const interest = clean(body.interest, MAX_LENGTHS.interest);
   const visitDate = clean(body.visitDate, MAX_LENGTHS.visitDate);
   const message = clean(body.message, MAX_LENGTHS.message);
 
@@ -178,6 +181,7 @@ export default async function handler(req, res) {
   const safeEmail = escapeHtml(email);
   const safePhone = escapeHtml(phone);
   const safeChildAge = escapeHtml(childAge);
+  const safeInterest = escapeHtml(interest || 'Not specified');
   const safeVisitDate = escapeHtml(visitDate || 'Not provided');
   const safeMessage = escapeHtml(message || 'No message provided').replace(/\n/g, '<br />');
 
@@ -185,7 +189,7 @@ export default async function handler(req, res) {
     from: sender,
     to: [recipient],
     reply_to: email,
-    subject: 'New Arkley Schools enquiry from ' + parentName,
+    subject: 'New Arkley Schools enquiry' + (interest ? ' (' + interest + ')' : '') + ' from ' + parentName,
     text: [
       'New Arkley Schools enquiry',
       '',
@@ -193,6 +197,7 @@ export default async function handler(req, res) {
       'Email: ' + email,
       'Phone: ' + phone,
       'Child age: ' + childAge,
+      'Interested in: ' + (interest || 'Not specified'),
       'Preferred visit date: ' + (visitDate || 'Not provided'),
       '',
       'Message:',
@@ -204,6 +209,7 @@ export default async function handler(req, res) {
       '<p><strong>Email:</strong> ' + safeEmail + '</p>' +
       '<p><strong>Phone:</strong> ' + safePhone + '</p>' +
       '<p><strong>Child age:</strong> ' + safeChildAge + '</p>' +
+      '<p><strong>Interested in:</strong> ' + safeInterest + '</p>' +
       '<p><strong>Preferred visit date:</strong> ' + safeVisitDate + '</p>' +
       '<p><strong>Message:</strong><br />' + safeMessage + '</p>',
   };

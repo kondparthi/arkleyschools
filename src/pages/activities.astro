@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import { IMAGES } from '../data/images';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
 import { ACTIVITIES } from '../data/school';
 ---
@@ -13,6 +14,7 @@ import { ACTIVITIES } from '../data/school';
     eyebrow="Activities"
     title="Learning beyond the classroom."
     lead="Alongside everyday classroom learning, children at Arkley enjoy activities that support movement, focus, creativity, and confidence. All of them happen here at school, as part of the Arkley experience."
+    image={IMAGES.pageActivities}
   />
 
   <section class="section" aria-labelledby="activities-heading">
@@ -60,7 +62,7 @@ import { ACTIVITIES } from '../data/school';
       </div>
       <div class="reveal">
         <SchoolPhoto
-          src="/images/school/home-music.jpg"
+          {...IMAGES.activities1}
           alt="Children moving to music with a teacher in an Arkley classroom"
         />
       </div>
@@ -87,15 +89,30 @@ import { ACTIVITIES } from '../data/school';
 <style>
   .activities {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.75rem, 3.5vw, 3rem) clamp(2rem, 5vw, 5rem);
-    max-width: 68rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
   }
 
   .activity {
-    border-top: 1px solid var(--line);
-    padding-top: 1.1rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--sun-tint);
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+    transition: transform 300ms var(--ease-out);
   }
+
+  .activity:hover {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+
+  .activity:nth-child(7n + 2) { background: var(--mint-tint); }
+  .activity:nth-child(7n + 3) { background: var(--lilac-tint); }
+  .activity:nth-child(7n + 4) { background: var(--berry-tint); }
+  .activity:nth-child(7n + 5) { background: var(--sky-tint); }
+  .activity:nth-child(7n + 6) { background: var(--clay-tint); }
+  .activity:nth-child(7n + 7) { background: var(--ivory-soft); }
 
   .activity__name {
     font-size: 1.5rem;
@@ -156,6 +173,12 @@ import { ACTIVITIES } from '../data/school';
     display: flex;
     flex-wrap: wrap;
     gap: 0.9rem;
+  }
+
+  @media (max-width: 64rem) {
+    .activities {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 56rem) {

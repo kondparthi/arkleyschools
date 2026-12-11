@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import { IMAGES } from '../data/images';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
 
 const rhythms = [
@@ -32,22 +33,22 @@ const rhythms = [
 
 const gallery = [
   {
-    src: '/images/school/home-child-learning.jpg',
+    src: IMAGES.lifeAtArkley1.src,
     alt: 'A child exploring learning materials with a teacher',
     caption: 'A place to learn, belong, and grow.',
   },
   {
-    src: '/images/school/home-painting.jpg',
+    src: IMAGES.lifeAtArkley2.src,
     alt: 'Children painting with a teacher in the classroom',
     caption: 'Learning through making',
   },
   {
-    src: '/images/school/home-story-time.jpg',
+    src: IMAGES.lifeAtArkley3.src,
     alt: 'Children listening to a story together in the classroom',
     caption: 'Stories shared together',
   },
   {
-    src: '/images/school/home-music.jpg',
+    src: IMAGES.lifeAtArkley4.src,
     alt: 'Children exploring music together in the classroom',
     caption: 'Music, movement, and joy',
   },
@@ -63,6 +64,7 @@ const gallery = [
     eyebrow="Life at Arkley"
     title="See how an Arkley day unfolds."
     lead="No two days are identical, but every day has a reassuring rhythm: a calm welcome, long stretches for play and discovery, time outdoors, and quiet moments to rest and listen."
+    image={IMAGES.pageLife}
   />
 
   <section class="section" aria-labelledby="rhythm-heading">

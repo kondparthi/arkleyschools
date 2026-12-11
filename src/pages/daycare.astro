@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import { IMAGES } from '../data/images';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
 import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
 
@@ -76,6 +77,8 @@ const careSchema = {
     eyebrow="Early Years Care"
     title="A gentle beginning, with care and learning held together."
     lead="Arkley’s early years care is designed for children from around 18 months: a calm, nurturing start for families who want more than supervision and a smoother path into Nursery."
+    image={IMAGES.pageDaycare}
+    actions={[{ label: 'Enquire About Daycare', href: '/contact/?interest=daycare' }, { label: 'Book a Visit', href: '/contact/', style: 'outline' }]}
   />
 
   <section class="section section--soft" aria-labelledby="intro-heading">
@@ -97,7 +100,7 @@ const careSchema = {
       </div>
       <div class="care-intro__media reveal">
         <SchoolPhoto
-          src="/images/school/home-child-learning.jpg"
+          {...IMAGES.daycare1}
           alt="A young child exploring learning materials with an educator"
         />
         <p class="photo-caption">A calm start, close to the adults who know them.</p>
@@ -119,7 +122,7 @@ const careSchema = {
       <div class="care-scenes">
         <figure class="care-scene reveal">
           <SchoolPhoto
-            src="/images/school/home-child-learning.jpg"
+            {...IMAGES.daycare2}
             alt="A young child exploring learning materials with an educator"
           />
           <figcaption>
@@ -129,7 +132,7 @@ const careSchema = {
         </figure>
         <figure class="care-scene reveal">
           <SchoolPhoto
-            src="/images/school/home-story-time.jpg"
+            {...IMAGES.daycare3}
             alt="Young children listening to a story together in the classroom"
           />
           <figcaption>
@@ -139,7 +142,7 @@ const careSchema = {
         </figure>
         <figure class="care-scene reveal">
           <SchoolPhoto
-            src="/images/school/home-painting.jpg"
+            {...IMAGES.daycare4}
             alt="Children creating with paint alongside an educator"
           />
           <figcaption>
@@ -182,7 +185,7 @@ const careSchema = {
     <div class="container rhythm">
       <div class="rhythm__media reveal">
         <SchoolPhoto
-          src="/images/school/home-story-time.jpg"
+          {...IMAGES.daycare5}
           alt="Children listening to a story together in an Arkley classroom"
         />
       </div>

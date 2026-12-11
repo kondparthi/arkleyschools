@@ -1,4 +1,5 @@
 ---
+import { IMAGES } from '../../data/images';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SchoolPhoto from '../../components/SchoolPhoto.astro';
@@ -85,7 +86,7 @@ const faqs = [
       </div>
       <div class="reveal">
         <SchoolPhoto
-          src="/images/school/home-child-learning.jpg"
+          {...IMAGES.locMiyapur1}
           alt="A child working with hands-on learning materials at Arkley Schools"
         />
       </div>
@@ -137,7 +138,7 @@ const faqs = [
       </div>
       <div class="reveal">
         <SchoolPhoto
-          src="/images/school/child-reading.jpg"
+          {...IMAGES.locMiyapur2}
           alt="A child reading independently in an Arkley classroom"
         />
       </div>

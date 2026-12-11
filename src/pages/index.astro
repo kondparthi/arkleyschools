@@ -1,913 +1,1490 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BrandArt from '../components/BrandArt.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
-import { PROGRAMS } from '../data/programs';
+import { PROGRAMS, DAYCARE_PROGRAM } from '../data/programs';
+import { IMAGES, GALLERY } from '../data/images';
 import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
 
-const trustSignals = [
-  { label: 'Montessori-inspired learning', tone: 'sage' },
-  { label: 'No screens in classrooms', tone: 'clay' },
-  { label: 'Safe, intentional spaces', tone: 'pine' },
-];
+/* Simple line icons (24x24, stroke) */
+const ICONS = {
+  leaf: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10ZM2 21c0-3 1.85-5.36 5.08-6',
+  noScreen: 'M2 2l20 20M9 17v4M15 17v4M7 21h10M20 15V5a2 2 0 0 0-2-2H8M4 4.5V15a2 2 0 0 0 2 2h11',
+  heart: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10ZM9 12l2 2 4-4',
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41',
+  moon: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z',
+  book: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2ZM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7Z',
+  palette: 'M12 22a10 10 0 1 1 10-10c0 2.5-2 3.5-4 3.5h-2a2 2 0 0 0-1.5 3.3c.5.6.5 1.4 0 2-.6.8-1.5 1.2-2.5 1.2ZM7.5 10.5h.01M10.5 7h.01M15 7.5h.01M17 11h.01',
+  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+  tree: 'M12 22v-7M9 9a3 3 0 1 1 6 0 4 4 0 0 1 1 7.9H8A4 4 0 0 1 9 9Z',
+  music: 'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  yoga: 'M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM4 20l4-1 4-6 4 6 4 1M6 11l6 2 6-2',
+  calm: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01',
+  zap: 'M13 2 3 14h9l-1 8 10-12h-9l1-8Z',
+  abacus: 'M4 3v18M20 3v18M4 7h16M4 12h16M4 17h16M8 7h.01M11 7h.01M14 12h.01M17 12h.01M8 17h.01M16 17h.01',
+  chess: 'M8 21h8M9 17h6l1 4H8l1-4ZM10 17V9h4v8M9 9h6M12 3v3M10.5 4.5h3',
+  calendar: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+  chat: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z',
+  home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z',
+  pin: 'M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+} as const;
 
-
-const classroomPhotos = [
-  {
-    src: '/images/school/home-creative-play.webp',
-    alt: 'A child smiling with paint-covered hands during a classroom art activity',
-    caption: 'Learning with their whole selves',
-  },
-  {
-    src: '/images/school/home-block-building.webp',
-    alt: 'Children building together with wooden blocks in the classroom',
-    caption: 'Building ideas together',
-  },
+const features = [
+  { icon: 'leaf', tone: 'mint', title: 'Montessori-inspired learning', text: 'Prepared spaces and purposeful materials' },
+  { icon: 'noScreen', tone: 'sky', title: 'Screen-free classrooms', text: 'Real materials, real conversation' },
+  { icon: 'heart', tone: 'berry', title: 'Thoughtfully designed daycare', text: 'Nurturing care beyond school hours' },
+  { icon: 'shield', tone: 'sun', title: 'Safe, intentional spaces', text: 'Carefully supervised environments' },
 ] as const;
 
+const facts = [
+  { title: 'Playgroup to Grade 2', text: 'Early years through primary' },
+  { title: 'Nurturing Daycare', text: 'Care beyond school hours' },
+  { title: 'Screen-free environments', text: 'Meaningful, hands-on experiences' },
+  { title: 'Madeenaguda, Hyderabad', text: 'One welcoming campus' },
+];
 
-const pillars = [
+const daycarePoints = [
+  'Purposeful play and gentle exploration',
+  'Time to rest, unwind and recharge',
+  'Caring, attentive supervision',
+  'Familiar surroundings and a reassuring rhythm',
+];
+
+const approach = [
   {
     title: 'Learning through play',
-    shape: 'circle',
-    body: 'Purposeful, hands-on play is how young children make sense of the world. Every material in our rooms is chosen to invite curiosity and reward real effort.',
+    body: 'Purposeful play is the foundation of early learning. Carefully chosen materials invite curiosity, exploration and discovery.',
+    image: IMAGES.approachPlay,
+    tone: 'sun',
   },
   {
     title: 'Creativity & independence',
-    shape: 'triangle',
-    body: 'Children paint, build, sing, and solve problems for themselves. We prepare the environment, then step back so confidence can grow from doing.',
+    body: 'Through art, music, building and everyday activities, children learn to express themselves, solve problems and take initiative.',
+    image: IMAGES.approachCreative,
+    tone: 'mint',
   },
   {
     title: 'Social & emotional growth',
-    shape: 'square',
-    body: 'Small groups and unhurried days give children room to practise kindness, patience, and friendship, guided gently by educators who know them well.',
+    body: 'Small groups and unhurried days create room for friendship, empathy, patience and confidence, guided by educators who understand each child.',
+    image: IMAGES.approachSocial,
+    tone: 'sky',
+  },
+] as const;
+
+const day = [
+  { icon: 'sun', title: 'Morning circle', text: 'A warm welcome, songs and a shared start to the day.' },
+  { icon: 'book', title: 'Focused activities', text: 'Hands-on materials and unhurried time to concentrate.' },
+  { icon: 'palette', title: 'Creative exploration', text: 'Art, music, building and making.' },
+  { icon: 'tree', title: 'Outdoor play', text: 'Fresh air, movement and nature every day.' },
+  { icon: 'users', title: 'Stories & rest', text: 'Quiet moments, books and time to recharge.' },
+  { icon: 'heart', title: 'Daycare continues', text: 'Familiar surroundings and time to unwind.' },
+] as const;
+
+const activities = [
+  { icon: 'yoga', tone: 'mint', name: 'Yoga', text: 'Stretch, balance and breathe.' },
+  { icon: 'calm', tone: 'lilac', name: 'Meditation', text: 'Calm, quiet focus.' },
+  { icon: 'zap', tone: 'sun', name: 'Zumba', text: 'High-energy fun to music.' },
+  { icon: 'music', tone: 'berry', name: 'Dance', text: 'Rhythm and expression.' },
+  { icon: 'abacus', tone: 'sky', name: 'Abacus', text: 'Playful number sense.' },
+  { icon: 'chess', tone: 'clay', name: 'Chess', text: 'Think ahead, enjoy a challenge.' },
+] as const;
+
+const steps = [
+  { icon: 'calendar', title: 'Book a visit', text: 'Explore our classrooms and outdoor spaces, meet our educators and bring your child along.' },
+  { icon: 'chat', title: 'Meet and talk', text: 'Tell us about your child. We walk you through programs, daycare, fees and admission.' },
+  { icon: 'home', title: 'Enrol and settle in', text: 'We plan a gentle transition so the first days feel comfortable and reassuring.' },
+] as const;
+
+const faqs = [
+  {
+    q: 'Is Arkley a Montessori school?',
+    a: 'Arkley is Montessori-inspired rather than a formally certified Montessori school. Our approach draws on Montessori principles such as prepared environments, hands-on materials, freedom within clear limits and uninterrupted time for focused work.',
+  },
+  {
+    q: 'What does screen-free actually mean?',
+    a: 'Our classrooms do not use screens for teaching or learning: no tablets, smartboard lessons or videos. Children engage with real materials, conversations, movement, stories and hands-on experiences.',
+  },
+  {
+    q: 'Does Arkley offer daycare?',
+    a: 'Yes. Arkley offers daycare for families seeking a nurturing environment beyond regular school hours, with thoughtful care, purposeful play, familiar surroundings and a reassuring daily rhythm. Contact us for age eligibility, availability and timings.',
+  },
+  {
+    q: 'Which age groups do you welcome?',
+    a: 'We welcome children from Playgroup and Nursery through LKG, UKG, Grade 1 and Grade 2, alongside daycare for families looking for care beyond school hours.',
   },
 ];
+
+const areas = [
+  { name: 'Madeenaguda', href: '/locations/madeenaguda/' },
+  { name: 'Hafeezpet', href: '/locations/hafeezpet/' },
+  { name: 'Miyapur', href: '/locations/miyapur/' },
+  { name: 'Chandanagar', href: '/locations/chandanagar/' },
+  { name: 'Bachupally', href: '/locations/bachupally/' },
+  { name: 'Nizampet', href: '/locations/nizampet/' },
+  { name: 'Serilingampally', href: '/locations/serilingampally/' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
 <BaseLayout
-  title="Arkley Schools | Preschool & Primary in Madeenaguda, Hyderabad"
-  description="Discover Arkley Schools in Madeenaguda, Hyderabad, offering preschool and primary education from Playgroup to Grade 2 through screen-free, hands-on learning."
-  keywords="Preschool in Madeenaguda, Primary School in Madeenaguda, Best Preschool in Madeenaguda, Hyderabad, Preschool & Primary in Madeenaguda, Hyderabad, Play School in Madeenaguda, Best Play School in Madeenaguda, Nursery School in Madeenaguda"
+  title="Arkley Schools | Preschool, Primary School & Daycare in Madeenaguda, Hyderabad"
+  description="Arkley Schools in Madeenaguda, Hyderabad: a Montessori-inspired, screen-free preschool and primary school from Playgroup to Grade 2, with thoughtfully designed daycare."
+  keywords="Preschool in Madeenaguda, Primary School in Madeenaguda, Daycare in Madeenaguda, Best Preschool in Madeenaguda, Play School in Madeenaguda, Best Play School in Madeenaguda, Nursery School in Madeenaguda, Montessori preschool Hyderabad"
 >
-  <!-- Hero -->
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <!-- ============ HERO ============ -->
   <section class="hero" aria-labelledby="hero-heading">
+    <span class="blob blob--sun" aria-hidden="true"></span>
+    <span class="blob blob--mint" aria-hidden="true"></span>
     <div class="container hero__grid">
-      <div class="hero__card">
-        <p class="chip chip--clay hero__kicker">Slow down. Grow strong.</p>
-        <h1 id="hero-heading" class="display">
-          A Montessori-inspired preschool and primary school in Madeenaguda.
+      <div class="hero__copy">
+        <p class="badge badge--mint hero__kicker">Montessori-inspired · Screen-free · Daycare</p>
+        <h1 id="hero-heading" class="hero__title">
+          Slow down.<br /><span class="text-accent">Grow strong.</span>
         </h1>
-        <p class="lead hero__lead hero__lead--full">
-          Arkley welcomes children from Playgroup and Nursery through LKG,
-          UKG, Grade 1 and Grade 2 in calm, screen-free classrooms built around
-          play, conversation, creativity, and hands-on discovery.
+        <p class="hero__sub">
+          A Montessori-inspired preschool, primary school &amp; daycare in Madeenaguda.
         </p>
-        <p class="lead hero__lead hero__lead--compact">
-          A calm, screen-free school for children from Playgroup through Grade 2,
-          where learning grows through play, conversation, and hands-on discovery.
+        <p class="lead hero__lead">
+          At Arkley, childhood unfolds at its own pace. We welcome children from
+          Playgroup and Nursery through LKG, UKG, Grade 1 and Grade 2, alongside
+          thoughtfully designed daycare for families seeking a nurturing space
+          beyond school hours.
         </p>
         <div class="hero__actions">
           <a href="/contact/" class="btn btn--primary">Book a Visit</a>
-          <a href="/approach/" class="btn btn--outline hero__secondary">Explore Our Approach</a>
+          <a href="/approach/" class="btn btn--outline">Explore Our Approach</a>
         </div>
-        <p class="hero__location">
-          Families looking for a preschool or play school visit our
-          <a href="/locations/madeenaguda/">Madeenaguda campus</a> from
-          <a href="/locations/miyapur/">Miyapur</a>,
-          <a href="/locations/hafeezpet/">Hafeezpet</a>,
-          <a href="/locations/chandanagar/">Chandanagar</a>, and
-          <a href="/locations/serilingampally/">Serilingampally</a>.
-          <a href="/preschool-in-hyderabad/">See Arkley across Hyderabad</a>.
-        </p>
+        <a href={`tel:${SCHOOL_PHONE_TEL}`} class="hero__call">
+          <span class="icon-tile icon-tile--sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          </span>
+          <span>
+            <small>Visits by appointment</small>
+            <strong>{SCHOOL_PHONE_DISPLAY}</strong>
+          </span>
+        </a>
       </div>
-      <div class="hero__media">
-        <div class="photo-carousel" aria-label="Scenes from Arkley classrooms">
-          <div class="photo-carousel__track" tabindex="0">
-            {classroomPhotos.map((photo, index) => (
-              <figure class="photo-carousel__slide">
-                <SchoolPhoto
-                  src={photo.src}
-                  alt={photo.alt}
-                  ratio="7 / 5"
-                  eager={index === 0}
-                />
-                <figcaption>{photo.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <div class="photo-carousel__dots" aria-hidden="true">
-            {classroomPhotos.map((_, index) => (
-              <span class:list={['photo-carousel__dot', { 'photo-carousel__dot--active': index === 0 }]} />
-            ))}
-          </div>
+
+      <div class="hero__media" aria-label="Scenes from early years learning">
+        <div class="hero__main">
+          <SchoolPhoto {...IMAGES.heroMain} ratio="4 / 5" eager />
+        </div>
+        <div class="hero__small hero__small--1">
+          <SchoolPhoto {...IMAGES.heroSmall1} ratio="1 / 1" eager />
+          <span>Learning with their whole selves</span>
+        </div>
+        <div class="hero__small hero__small--2">
+          <SchoolPhoto {...IMAGES.heroSmall2} ratio="1 / 1" />
+          <span>Building ideas together</span>
+        </div>
+        <a href="/daycare/" class="hero__float hero__float--daycare">
+          <span class="icon-tile icon-tile--berry" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS.heart} /></svg>
+          </span>
+          <span><strong>Nurturing Daycare</strong><small>Care beyond school hours →</small></span>
+        </a>
+        <div class="hero__float hero__float--screen">
+          <span class="icon-tile icon-tile--sky" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS.noScreen} /></svg>
+          </span>
+          <span><strong>100% screen-free</strong><small>classrooms</small></span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Trust bar -->
-  <section class="trust" aria-label="What families can count on">
+  <!-- ============ FEATURE STRIP ============ -->
+  <section class="features" aria-label="What makes Arkley different">
     <div class="container">
-      <ul class="trust__list">
-        {
-          trustSignals.map((signal) => (
-            <li class={`trust__item trust__item--${signal.tone}`}>{signal.label}</li>
-          ))
-        }
+      <ul class="features__grid">
+        {features.map((f) => (
+          <li class="features__item reveal">
+            <span class={`icon-tile icon-tile--${f.tone}`} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS[f.icon]} /></svg>
+            </span>
+            <span><strong>{f.title}</strong><small>{f.text}</small></span>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
 
-  <!-- Defined school facts -->
-  <section class="school-facts" aria-label="Arkley Schools at a glance">
-    <div class="container school-facts__grid">
-      <div class="school-fact">
-        <strong>Playgroup to Grade 2</strong>
-        <span>Early years through primary</span>
-      </div>
-      <div class="school-fact">
-        <strong>Screen-free classrooms</strong>
-        <span>Hands-on learning every day</span>
-      </div>
-      <div class="school-fact">
-        <strong>Madeenaguda, Hyderabad</strong>
-        <span>One current campus</span>
-      </div>
-      <div class="school-fact">
-        <strong>Visits by appointment</strong>
-        <span><a href="/contact/">Plan your visit</a></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Programs -->
-  <section class="section section--soft" aria-labelledby="programs-heading">
+  <!-- ============ PROGRAMS ============ -->
+  <section class="section" aria-labelledby="programs-heading">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head section-head--center">
         <p class="eyebrow">Programs & Age Groups</p>
-        <h2 id="programs-heading" class="title-lg">A place for every stage.</h2>
+        <h2 id="programs-heading" class="title-lg">A place for <span class="text-accent">every stage.</span></h2>
         <p class="lead">
-          From first steps away from home through Grade 2, each stage is designed
-          around the child’s growing independence, curiosity, and confidence.
+          From first steps away from home to the primary years, every stage
+          nurtures independence, curiosity and confidence.
         </p>
       </div>
+
       <div class="programs">
-        {PROGRAMS.map((program) => (
-          <article class="card program-card reveal">
-            <p class="program-card__ages">{program.ages}</p>
-            <h3>{program.name}</h3>
-            <p>{program.body}</p>
+        {PROGRAMS.map((p) => (
+          <article class={`card card--hover program reveal program--${p.tone}`}>
+            <SchoolPhoto {...p.image} ratio="16 / 11" />
+            <div class="program__body">
+              <p class="program__ages">{p.ages}</p>
+              <h3>{p.name}</h3>
+              <p>{p.body}</p>
+            </div>
           </article>
         ))}
+
+        <article class="card card--hover program program--daycare reveal">
+          <SchoolPhoto {...DAYCARE_PROGRAM.image} ratio="16 / 10" />
+          <div class="program__body">
+            <p class="badge badge--new">For growing families</p>
+            <h3>{DAYCARE_PROGRAM.name}</h3>
+            <p class="program__ages">{DAYCARE_PROGRAM.ages}</p>
+            <p>{DAYCARE_PROGRAM.body}</p>
+            <div class="program__actions">
+              <a href="/daycare/" class="btn btn--sun">Explore Daycare</a>
+              <a href="/contact/?interest=daycare" class="btn btn--white-outline">Enquire Now</a>
+            </div>
+          </div>
+        </article>
       </div>
-      <div class="programs__footer">
-        <a href="/admissions/" class="btn btn--outline">See Admissions & Age Guidance</a>
+
+      <p class="center-cta reveal">
+        <a href="/admissions/" class="btn btn--outline">Explore Admissions & Age Guidance</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ DAYCARE SPOTLIGHT ============ -->
+  <section class="section section--dark daycare" aria-labelledby="daycare-heading">
+    <span class="daycare__ring" aria-hidden="true"></span>
+    <div class="container daycare__grid">
+      <div class="daycare__media reveal">
+        <div class="daycare__img daycare__img--a">
+          <SchoolPhoto {...IMAGES.daycarePlay} ratio="4 / 5" />
+        </div>
+        <div class="daycare__img daycare__img--b">
+          <SchoolPhoto {...IMAGES.daycareRest} ratio="1 / 1" />
+        </div>
+        <div class="daycare__sticker" aria-hidden="true">
+          <strong>Daycare</strong>
+          <span>at Arkley</span>
+        </div>
+      </div>
+      <div class="daycare__copy reveal">
+        <p class="eyebrow">Daycare at Arkley</p>
+        <h2 id="daycare-heading" class="title-lg">
+          A little more time.<br /><span class="daycare__accent">A little more care.</span>
+        </h2>
+        <p class="lead">
+          Some families need a little more than the school day. Our daycare offers
+          a welcoming extension of the Arkley environment, where children can play,
+          rest, explore and feel at home in familiar surroundings.
+        </p>
+        <p class="daycare__text">
+          Thoughtful care, meaningful activities and a reassuring daily rhythm make
+          the hours beyond school just as considered.
+        </p>
+        <ul class="tick-list daycare__list">
+          {daycarePoints.map((point) => <li>{point}</li>)}
+        </ul>
+        <div class="daycare__actions">
+          <a href="/contact/?interest=daycare" class="btn btn--sun">Enquire About Daycare</a>
+          <a href="/daycare/" class="btn btn--white-outline">Learn More</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Purpose -->
-  <section class="section section--leafy" aria-labelledby="purpose-heading">
-    <div class="container purpose__grid">
+  <!-- ============ WHY ARKLEY ============ -->
+  <section class="section" aria-labelledby="why-heading">
+    <div class="container why__grid">
+      <div class="why__media reveal">
+        <SchoolPhoto {...IMAGES.whyArkley} ratio="5 / 6" />
+        <div class="why__badge">
+          <strong>Small, attentive groups</strong>
+          <span>Educators who know every child</span>
+        </div>
+        <span class="why__dots" aria-hidden="true"></span>
+      </div>
       <div class="reveal">
         <p class="eyebrow">Why Arkley</p>
-        <h2 id="purpose-heading" class="title-lg">A strong start begins with being known.</h2>
-        <p class="purpose__body">
-          Arkley gives children the time, attention, and encouragement to become
-          confident learners. We care about the whole child: how they think,
-          feel, communicate, and take their next step.
+        <h2 id="why-heading" class="title-lg">A strong start begins with <span class="text-accent">being known.</span></h2>
+        <p class="why__text">
+          Every child deserves to feel seen, safe and encouraged. At Arkley, we
+          create the time and space for children to grow into confident, capable
+          individuals.
         </p>
-        <p class="purpose__body">
-          Our days are unhurried and hands-on. Children work with real materials,
-          play in safe, supervised spaces, and are known by the adults who guide
-          them. It is a childhood built with intention.
+        <p class="why__text">
+          Our days are purposeful yet unhurried. Children explore real materials,
+          build friendships, spend time outdoors and learn alongside educators who
+          know them well.
         </p>
-        <ul class="purpose__chips" aria-label="How our days are shaped">
-          <li class="chip">Hands-on learning</li>
-          <li class="chip">Small groups</li>
-          <li class="chip chip--clay">Daily time outdoors</li>
+        <ul class="why__chips">
+          <li><span class="icon-tile icon-tile--sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS.palette} /></svg></span>Hands-on learning</li>
+          <li><span class="icon-tile icon-tile--mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS.users} /></svg></span>Small, attentive groups</li>
+          <li><span class="icon-tile icon-tile--sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS.tree} /></svg></span>Daily outdoor experiences</li>
+          <li><span class="icon-tile icon-tile--berry" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS.heart} /></svg></span>Care that feels personal</li>
         </ul>
-        <a href="/about/" class="purpose__link">Read our story</a>
-      </div>
-      <div class="reveal">
-        <BrandArt
-          motif="sprout"
-          label="Illustration of a young seedling growing from a clay pot, framed by a golden circle"
-        />
+        <a href="/about/" class="btn btn--outline">Read Our Story</a>
       </div>
     </div>
   </section>
 
-  <!-- Approach preview -->
-  <section class="section section--soft" aria-labelledby="pillars-heading">
+  <!-- ============ APPROACH ============ -->
+  <section class="section section--cream wave-top" aria-labelledby="approach-heading">
     <div class="container">
       <div class="section-head section-head--center">
         <p class="eyebrow">Our Approach</p>
-        <h2 id="pillars-heading" class="title-lg">
-          A calm place to grow capable.
-        </h2>
+        <h2 id="approach-heading" class="title-lg">A calm place to <span class="text-accent">grow capable.</span></h2>
         <p class="lead">
-          We create the conditions for children to concentrate, make choices,
-          ask questions, and try again, with a caring educator close by.
+          We prepare environments where children can concentrate, make choices,
+          ask questions and discover what they can do, with a caring educator
+          always close by.
         </p>
       </div>
-      <div class="pillars">
-        {
-          pillars.map((pillar) => (
-            <article class="card pillar reveal">
-              <span class="shape-mark" aria-hidden="true">
-                {pillar.shape === 'circle' && (
-                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#b4632e" /></svg>
-                )}
-                {pillar.shape === 'triangle' && (
-                  <svg viewBox="0 0 24 24"><path d="M12 3 22 21 H2 Z" fill="#3d4a35" /></svg>
-                )}
-                {pillar.shape === 'square' && (
-                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="#8f7a33" /></svg>
-                )}
-              </span>
-              <h3 class="pillar__title">{pillar.title}</h3>
-              <p>{pillar.body}</p>
-            </article>
-          ))
-        }
+      <div class="approach">
+        {approach.map((a, i) => (
+          <article class={`card card--hover approach__card approach__card--${a.tone} reveal`}>
+            <SchoolPhoto {...a.image} ratio="4 / 3" />
+            <div class="approach__body">
+              <span class="approach__num">0{i + 1}</span>
+              <h3>{a.title}</h3>
+              <p>{a.body}</p>
+            </div>
+          </article>
+        ))}
       </div>
-      <p class="pillars__more reveal">
-        <a href="/approach/" class="btn btn--outline">Explore Our Approach</a>
+      <p class="center-cta reveal">
+        <a href="/approach/" class="btn btn--primary">Explore Our Approach</a>
       </p>
     </div>
   </section>
 
-  <!-- Life preview -->
-  <section class="section section--leafy" aria-labelledby="life-heading">
+  <!-- ============ LIFE AT ARKLEY (DAY RHYTHM) ============ -->
+  <section class="section" aria-labelledby="life-heading">
     <div class="container life__grid">
-      <div class="reveal life__media">
-        <SchoolPhoto
-          src="/images/school/home-story-time.jpg"
-          alt="Children listening to a story together in the classroom"
-        />
-        <div class="life__badge card">
-          <p class="hero__badge-title">Every day</p>
-          <p class="hero__badge-text">Stories, music, gardens, and mud. Never a rushed minute.</p>
-        </div>
-      </div>
       <div class="reveal">
         <p class="eyebrow">Life at Arkley</p>
-        <h2 id="life-heading" class="title-lg">See how an Arkley day unfolds.</h2>
-        <p class="purpose__body">
-          From arrival and morning circle to creative work, outdoor play, stories,
-          and rest, the day has a reassuring rhythm. Children have time to become
-          absorbed in what they are doing.
+        <h2 id="life-heading" class="title-lg">A day with rhythm, purpose and <span class="text-accent">room to grow.</span></h2>
+        <p class="lead">
+          From morning circle and focused activities to creative exploration,
+          outdoor play, stories and rest, every part of the day has its place.
         </p>
-        <a href="/life-at-arkley/" class="purpose__link">See a day at Arkley</a>
+        <p class="life__text">
+          For children attending daycare, the experience continues with familiar
+          surroundings, reassuring routines and time to unwind.
+        </p>
+        <a href="/life-at-arkley/" class="btn btn--outline">Discover Life at Arkley</a>
+      </div>
+      <ol class="timeline reveal">
+        {day.map((d, i) => (
+          <li class:list={['timeline__item', { 'timeline__item--daycare': i === day.length - 1 }]}>
+            <span class="timeline__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS[d.icon]} /></svg>
+            </span>
+            <div>
+              <h3>{d.title}</h3>
+              <p>{d.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section section--sun gallery" aria-labelledby="gallery-heading">
+    <div class="container">
+      <div class="gallery__head">
+        <div>
+          <p class="eyebrow">Every day</p>
+          <h2 id="gallery-heading" class="title-lg">Childhood deserves room to unfold.</h2>
+        </div>
+        <p class="lead">Stories, music, gardens, creative work and outdoor play.</p>
+      </div>
+      <div class="gallery__grid">
+        {GALLERY.map((img, i) => (
+          <figure class={`gallery__item gallery__item--${i + 1} reveal`}>
+            <SchoolPhoto {...img} ratio={i === 0 || i === 3 ? '3 / 4' : '4 / 3'} />
+          </figure>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Activities preview -->
+  <!-- ============ ACTIVITIES ============ -->
   <section class="section" aria-labelledby="activities-heading">
-    <div class="container">
-      <div class="section-head">
+    <div class="container activities__wrap">
+      <div class="activities__intro reveal">
         <p class="eyebrow">School Activities</p>
-        <h2 id="activities-heading" class="title-lg">Beyond the classroom.</h2>
+        <h2 id="activities-heading" class="title-lg">More ways to <span class="text-accent">discover and grow.</span></h2>
         <p class="lead">
-          Yoga, meditation, Zumba, dance, abacus, chess, and tuitions are part
-          of the Arkley experience: activities that give children more ways to
-          move, focus, create, and grow in confidence.
+          Yoga, meditation, Zumba, dance, abacus and chess introduce children to
+          new interests, develop focus and encourage expression.
         </p>
+        <a href="/activities/" class="btn btn--primary">Explore Activities</a>
       </div>
-      <p class="reveal">
-        <a href="/activities/" class="btn btn--outline">Explore Activities</a>
+      <ul class="activities">
+        {activities.map((a) => (
+          <li class={`activity activity--${a.tone} reveal`}>
+            <span class={`icon-tile icon-tile--${a.tone}`} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS[a.icon]} /></svg>
+            </span>
+            <h3>{a.name}</h3>
+            <p>{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ADMISSION STEPS ============ -->
+  <section class="section section--cream wave-top" aria-labelledby="steps-heading">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">How It Works</p>
+        <h2 id="steps-heading" class="title-lg">Three steps to a <span class="text-accent">good beginning.</span></h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="card steps__item reveal">
+            <span class="steps__num">{i + 1}</span>
+            <span class="icon-tile icon-tile--clay" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS[s.icon]} /></svg>
+            </span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="center-cta reveal">
+        <a href="/admissions/" class="btn btn--outline">Admissions Details</a>
       </p>
     </div>
   </section>
 
-  <!-- CTA panel -->
-  <section class="section" aria-labelledby="cta-heading">
+  <!-- ============ FAQ + LOCATIONS ============ -->
+  <section class="section" aria-labelledby="faq-heading">
+    <div class="container faqwrap">
+      <div class="reveal">
+        <p class="eyebrow">Common Questions</p>
+        <h2 id="faq-heading" class="title-lg">Good to know.</h2>
+        <p class="lead">Montessori, screen-free learning, daycare and what it all means at Arkley.</p>
+        <div class="locations card">
+          <p class="locations__title">
+            <span class="icon-tile icon-tile--mint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS.pin} /></svg>
+            </span>
+            <span>
+              <strong>Manjeera Pipeline Road, Madeenaguda</strong>
+              <small>Beside Vijetha Super Market, Hyderabad</small>
+            </span>
+          </p>
+          <p class="locations__label">Families visit us from</p>
+          <ul class="locations__list">
+            {areas.map((a) => <li><a href={a.href}>{a.name}</a></li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="faq reveal">
+        {faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}</summary>
+            <div><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section cta" aria-labelledby="cta-heading">
     <div class="container">
-      <div class="cta-panel reveal">
-        <div class="cta-panel__glow" aria-hidden="true"></div>
-        <h2 id="cta-heading" class="title-md">Come and see Arkley in person.</h2>
-        <p class="cta-panel__text">
-          Walk through the classrooms, see the daily rhythm, and ask the questions
-          that matter to your family. We would love to welcome you.
-        </p>
-        <div class="cta-panel__actions">
-          <a href="/contact/" class="btn btn--ivory">Book a Visit</a>
-          <a href={`tel:${SCHOOL_PHONE_TEL}`} class="cta-panel__phone">{SCHOOL_PHONE_DISPLAY}</a>
+      <div class="cta__panel reveal">
+        <span class="blob blob--sun cta__blob" aria-hidden="true"></span>
+        <div class="cta__copy">
+          <h2 id="cta-heading" class="title-lg">Come and experience Arkley.</h2>
+          <p>
+            Step into our classrooms, discover our approach and see the environment
+            your child could grow in. We would love to welcome your family.
+          </p>
+          <div class="cta__actions">
+            <a href="/contact/" class="btn btn--sun">Book a Visit</a>
+            <a href={`tel:${SCHOOL_PHONE_TEL}`} class="btn btn--white-outline">Call {SCHOOL_PHONE_DISPLAY}</a>
+          </div>
+        </div>
+        <div class="cta__img">
+          <SchoolPhoto {...IMAGES.homeCta} ratio="4 / 3" />
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
 
-<script>
-  // Keep the carousel dots in sync with the scrolled slide.
-  const track = document.querySelector<HTMLElement>('.photo-carousel__track');
-  const dots = document.querySelectorAll<HTMLElement>('.photo-carousel__dot');
-
-  if (track && dots.length) {
-    const slides = Array.from(track.children) as HTMLElement[];
-    let ticking = false;
-    let activeIndex = 0;
-    let autoAdvance: number | undefined;
-    let paused = false;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    const update = () => {
-      ticking = false;
-      const position = track.scrollLeft + track.clientWidth * 0.25;
-      slides.forEach((slide, index) => {
-        if (slide.offsetLeft <= position) activeIndex = index;
-      });
-      dots.forEach((dot, index) =>
-        dot.classList.toggle('photo-carousel__dot--active', index === activeIndex)
-      );
-    };
-
-    const stopAutoAdvance = () => {
-      if (autoAdvance !== undefined) {
-        window.clearInterval(autoAdvance);
-        autoAdvance = undefined;
-      }
-    };
-
-    const startAutoAdvance = () => {
-      stopAutoAdvance();
-      if (slides.length < 2 || reduceMotion.matches) return;
-      autoAdvance = window.setInterval(() => {
-        if (paused || document.hidden) return;
-        activeIndex = (activeIndex + 1) % slides.length;
-        track.scrollTo({
-          left: slides[activeIndex].offsetLeft,
-          behavior: 'smooth',
-        });
-      }, 5000);
-    };
-
-    track.addEventListener(
-      'scroll',
-      () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(update);
-        }
-      },
-      { passive: true }
-    );
-
-    track.addEventListener('mouseenter', () => {
-      paused = true;
-    });
-    track.addEventListener('mouseleave', () => {
-      paused = false;
-    });
-    track.addEventListener('focusin', () => {
-      paused = true;
-    });
-    track.addEventListener('focusout', () => {
-      paused = false;
-    });
-    document.addEventListener('visibilitychange', () => {
-      paused = document.hidden;
-    });
-    reduceMotion.addEventListener?.('change', startAutoAdvance);
-
-    update();
-    startAutoAdvance();
-  }
-</script>
-
 <style>
+  /* ---------- shared ---------- */
+  .center-cta {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .blob--sun {
+    width: 26rem;
+    height: 26rem;
+    background: var(--sun);
+    top: -8rem;
+    right: -6rem;
+    opacity: 0.35;
+  }
+
+  .blob--mint {
+    width: 20rem;
+    height: 20rem;
+    background: var(--mint);
+    bottom: -6rem;
+    left: -8rem;
+    opacity: 0.3;
+  }
+
+  /* ---------- hero ---------- */
   .hero {
-    padding-block: clamp(1.25rem, 3vw, 2.75rem);
+    position: relative;
     overflow: hidden;
+    padding-block: clamp(2rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5rem);
   }
 
   .hero__grid {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 2.5vw, 2.25rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
     align-items: center;
   }
 
-  .hero__card {
-    background: transparent;
-    border-left: 1px solid var(--gold-soft);
-    border-radius: 0;
-    padding: clamp(1rem, 2vw, 1.75rem) 0 clamp(1rem, 2vw, 1.75rem) clamp(1.5rem, 3.5vw, 3rem);
+  .hero__copy {
     display: grid;
-    gap: 1.35rem;
-    align-content: center;
+    gap: 1.25rem;
     justify-items: start;
   }
 
-  .hero__kicker {
-    font-weight: 600;
+  .hero__title {
+    font-size: clamp(3.2rem, 7.5vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
   }
 
-  .hero__card h1 {
-    font-size: clamp(2.55rem, 4.8vw, 3.8rem);
-    line-height: 1.02;
+  .hero__sub {
+    font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+    font-weight: 650;
+    color: var(--pine-deep);
+    max-width: 32rem;
   }
 
-  .hero__card .lead {
-    max-width: 30rem;
-  }
-
-  .hero__lead--compact {
-    display: none;
+  .hero__lead {
+    max-width: 34rem;
+    font-size: 1.075rem;
   }
 
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.85rem;
   }
 
-  .hero__location {
-    font-size: 0.9375rem;
+  .hero__call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+    color: var(--pine-deep);
+    margin-top: 0.25rem;
+  }
+
+  .hero__call small {
+    display: block;
+    font-size: 0.8rem;
     color: var(--ink-muted);
   }
 
-  .hero__location a {
-    color: var(--clay);
-    font-weight: 550;
-    text-decoration: none;
-    border-bottom: 1.5px solid var(--gold-soft);
-    padding-bottom: 0.1rem;
-  }
-
-  .hero__location a:hover {
-    color: var(--clay-deep);
-    border-bottom-color: var(--clay);
+  .hero__call strong {
+    font-size: 1.1rem;
   }
 
   .hero__media {
     position: relative;
-    display: block;
-    min-width: 0;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1rem;
   }
 
-  .photo-carousel {
+  .hero__main {
+    grid-row: span 2;
+  }
+
+  .hero__main :global(.school-photo) {
+    border-radius: 12rem 12rem var(--radius-xl) var(--radius-xl);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .hero__small {
     position: relative;
+    align-self: end;
   }
 
-  .photo-carousel__track {
-    display: flex;
-    gap: 0;
-    overflow-x: auto;
-    padding: 0 0 0.45rem;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-inline: contain;
-    scrollbar-color: var(--sage) transparent;
-    scrollbar-width: thin;
-    -webkit-overflow-scrolling: touch;
+  .hero__small--2 {
+    align-self: start;
   }
 
-  .photo-carousel__track:focus-visible {
-    outline: 2px solid var(--clay);
-    outline-offset: 0.35rem;
-    border-radius: var(--radius-lg);
+  .hero__small :global(.school-photo) {
+    border-radius: var(--radius-xl);
+    border: 6px solid #fff;
+    box-shadow: var(--shadow-card);
   }
 
-  .photo-carousel__slide {
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-    margin: 0;
+  .hero__small--1 :global(.school-photo) {
+    border-radius: 50%;
   }
 
-  .photo-carousel__slide :global(.school-photo) {
-    box-shadow: 0 0.8rem 2rem rgba(47, 58, 41, 0.12);
-  }
-
-  .photo-carousel__slide figcaption {
-    margin-top: 0.7rem;
-    color: var(--pine-soft);
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
-    font-style: italic;
-  }
-
-  .photo-carousel__dots {
-    display: flex;
-    gap: 0.35rem;
-    margin-top: 0.45rem;
-  }
-
-  .photo-carousel__dot {
+  .hero__small span {
     display: block;
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 999px;
-    background: var(--sage);
-    transition: width 250ms var(--ease-out), background-color 250ms var(--ease-out);
-  }
-
-  .photo-carousel__dot--active {
-    width: 1.4rem;
-    background: var(--clay);
-  }
-
-  .hero__badge,
-  .life__badge {
-    position: absolute;
-    right: clamp(-0.75rem, -1vw, -0.5rem);
-    bottom: 1.75rem;
-    max-width: 16rem;
-    padding: 1.2rem 1.4rem;
-  }
-
-  .hero__badge-title {
-    font-weight: 650;
-    color: var(--pine-deep);
-    margin-bottom: 0.2rem;
-  }
-
-  .hero__badge-text {
-    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
     color: var(--ink-muted);
-    line-height: 1.5;
+    text-align: center;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .hero__card,
-    .hero__media {
-      animation: hero-in 800ms var(--ease-out) both;
-    }
-
-    .hero__media {
-      animation-delay: 120ms;
-    }
-
-    @keyframes hero-in {
-      from {
-        opacity: 0;
-        transform: translateY(1.25rem);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
+  .hero__float {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.1rem 0.75rem 0.75rem;
+    background: #fff;
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-lift);
+    text-decoration: none;
+    color: var(--pine-deep);
   }
 
-  .school-facts {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line-soft);
-  }
-
-  .school-facts__grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .school-fact {
-    display: grid;
-    gap: 0.2rem;
-    padding: 1.35rem 1.25rem;
-    border-right: 1px solid var(--line-soft);
-  }
-
-  .school-fact:first-child {
-    padding-left: 0;
-  }
-
-  .school-fact:last-child {
-    border-right: 0;
-    padding-right: 0;
-  }
-
-  .school-fact strong {
-    color: var(--pine);
+  .hero__float strong {
+    display: block;
     font-size: 0.95rem;
   }
 
-  .school-fact span {
+  .hero__float small {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .hero__float--daycare {
+    left: -1.5rem;
+    bottom: 2rem;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .hero__float--daycare:hover {
+    outline: 2px solid var(--berry);
+  }
+
+  .hero__float--screen {
+    right: -0.5rem;
+    top: 42%;
+    animation: float 6s ease-in-out 1.5s infinite;
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* ---------- features ---------- */
+  .features__grid {
+    list-style: none;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    background: #fff;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--line-soft);
+  }
+
+  .features__item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .features__item strong {
+    display: block;
+    color: var(--pine-deep);
+    font-size: 0.98rem;
+    line-height: 1.3;
+  }
+
+  .features__item small {
     color: var(--ink-muted);
     font-size: 0.85rem;
   }
 
-  .school-fact a {
-    color: var(--clay);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
+  /* ---------- programs ---------- */
   .programs {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    gap: clamp(1rem, 2vw, 1.5rem);
   }
 
-  .program-card {
+  .program {
+    padding: 0.6rem;
     display: grid;
     align-content: start;
-    gap: 0.7rem;
+    overflow: hidden;
   }
 
-  .program-card__ages {
-    color: var(--gold);
-    font-size: 0.78rem;
-    font-weight: 650;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .program :global(.school-photo) {
+    border-radius: calc(var(--radius-lg) - 0.4rem);
   }
 
-  .program-card h3 {
-    font-size: 1.55rem;
+  .program__body {
+    padding: 1.15rem 0.9rem 0.9rem;
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
   }
 
-  .program-card p:last-child {
+  .program__body h3 {
+    font-size: 1.85rem;
+  }
+
+  .program__body p:not(.program__ages):not(.badge) {
     color: var(--ink-muted);
-    font-size: 0.95rem;
+    font-size: 0.97rem;
   }
 
-  .programs__footer {
-    margin-top: 2rem;
-    text-align: center;
-  }
-
-  .expectations {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: 0.75rem;
-    align-content: center;
-  }
-
-  .expectations li {
-    display: flex;
-    gap: 0.7rem;
-    align-items: flex-start;
-    color: var(--pine-deep);
-    font-weight: 550;
-  }
-
-  .expectations li::before {
-    content: '✓';
-    display: grid;
-    place-items: center;
-    flex: 0 0 1.35rem;
-    height: 1.35rem;
-    border-radius: 50%;
-    background: var(--clay-tint);
-    color: var(--clay);
-    font-size: 0.8rem;
+  .program__ages {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
     font-weight: 700;
-  }
-
-  .cta-panel__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-  }
-
-  .cta-panel__phone {
-    color: var(--surface);
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px solid var(--gold-soft);
-    padding-bottom: 0.15rem;
-  }
-
-  .trust {
-    background: var(--ivory-soft);
-    border-block: 1px solid var(--line-soft);
-    padding-block: 1.3rem;
-  }
-
-  .trust__list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.6rem clamp(1.75rem, 4vw, 3.5rem);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .trust__item {
-    font-family: var(--font-serif);
-    font-size: clamp(1.125rem, 2vw, 1.3125rem);
-    font-weight: 500;
+    letter-spacing: 0.03em;
+    background: var(--sun-tint);
     color: var(--pine-deep);
-    display: flex;
+  }
+
+  .program--mint .program__ages { background: var(--mint-tint); }
+  .program--sky .program__ages { background: var(--sky-tint); }
+  .program--berry .program__ages { background: var(--berry-tint); }
+  .program--lilac .program__ages { background: var(--lilac-tint); }
+  .program--clay .program__ages { background: var(--clay-tint); }
+
+  .program--daycare {
+    grid-column: 1 / -1;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 1rem;
     align-items: center;
-    gap: 0.65rem;
+    background: linear-gradient(135deg, var(--pine-deep), var(--pine));
+    border: none;
+    color: #e5eee6;
   }
 
-  .trust__item::before {
-    content: '';
-    width: 0.6rem;
-    height: 0.6rem;
+  .program--daycare h3 {
+    color: #fff;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+  }
+
+  .program--daycare .program__ages {
+    background: rgba(246, 196, 69, 0.18);
+    color: var(--sun);
+  }
+
+  .program--daycare .program__body p:not(.program__ages):not(.badge) {
+    color: #d3e0d5;
+    font-size: 1.05rem;
+  }
+
+  .program--daycare .program__body {
+    padding: clamp(1rem, 3vw, 2.25rem);
+    gap: 0.8rem;
+  }
+
+  .program__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  /* ---------- daycare spotlight ---------- */
+  .daycare {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .daycare__ring {
+    position: absolute;
+    width: 40rem;
+    height: 40rem;
     border-radius: 50%;
+    border: 2px dashed rgba(246, 196, 69, 0.25);
+    right: -14rem;
+    top: -14rem;
   }
 
-  .trust__item--sage::before {
-    background: var(--sage);
-  }
-
-  .trust__item--clay::before {
-    background: var(--clay);
-  }
-
-  .trust__item--pine::before {
-    background: var(--pine);
-  }
-
-  .purpose__grid,
-  .life__grid {
+  .daycare__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 6vw, 5.5rem);
+    gap: clamp(2rem, 5vw, 4.5rem);
     align-items: center;
   }
 
-  .purpose__grid .eyebrow,
-  .life__grid .eyebrow {
-    margin-bottom: 1rem;
+  .daycare__media {
+    position: relative;
+    padding: 0 3rem 3rem 0;
   }
 
-  .purpose__grid h2,
-  .life__grid h2 {
-    margin-bottom: 1.25rem;
+  .daycare__img--a :global(.school-photo) {
+    border-radius: var(--radius-xl);
   }
 
-  .purpose__body {
+  .daycare__img--b {
+    position: absolute;
+    width: 46%;
+    right: 0;
+    bottom: 0;
+  }
+
+  .daycare__img--b :global(.school-photo) {
+    border-radius: 50%;
+    border: 8px solid var(--pine-deep);
+  }
+
+  .daycare__sticker {
+    position: absolute;
+    top: 1.5rem;
+    left: -1rem;
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: 50%;
+    background: var(--sun);
+    color: var(--pine-deep);
+    display: grid;
+    place-content: center;
+    text-align: center;
+    rotate: -12deg;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .daycare__sticker strong {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .daycare__sticker span {
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .daycare__copy {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+
+  .daycare__accent {
+    color: var(--sun);
+    font-style: italic;
+  }
+
+  .daycare__text {
+    color: #c8d6c9;
+  }
+
+  .daycare__list {
+    color: #eef4ee;
+    font-weight: 550;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .daycare__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  /* ---------- why ---------- */
+  .why__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .why__media {
+    position: relative;
+  }
+
+  .why__media :global(.school-photo) {
+    border-radius: var(--radius-xl) 10rem var(--radius-xl) var(--radius-xl);
+  }
+
+  .why__badge {
+    position: absolute;
+    right: -1.5rem;
+    bottom: 2rem;
+    background: var(--clay);
+    color: #fff;
+    padding: 1rem 1.3rem;
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-lift);
+    display: grid;
+    max-width: 14rem;
+  }
+
+  .why__badge span {
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+
+  .why__dots {
+    position: absolute;
+    left: -1.5rem;
+    top: -1.5rem;
+    width: 7rem;
+    height: 7rem;
+    background-image: radial-gradient(var(--sun) 2px, transparent 2.5px);
+    background-size: 14px 14px;
+    z-index: -1;
+  }
+
+  .why__text {
     color: var(--ink-muted);
-    max-width: 34rem;
-  }
-
-  .purpose__body + .purpose__body {
     margin-top: 1rem;
   }
 
-  .purpose__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+  .why__chips {
     list-style: none;
     padding: 0;
-    margin: 1.5rem 0 0;
+    margin: 1.75rem 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
   }
 
-  .purpose__link {
-    display: inline-block;
-    margin-top: 1.6rem;
-    font-weight: 550;
-    color: var(--clay);
-    text-decoration: none;
-    border-bottom: 1.5px solid var(--gold-soft);
-    padding-bottom: 0.15rem;
+  .why__chips li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    color: var(--pine-deep);
+    background: #fff;
+    border: 1px solid var(--line-soft);
+    border-radius: 1.1rem;
+    padding: 0.55rem;
   }
 
-  .purpose__link:hover {
-    color: var(--clay-deep);
-    border-bottom-color: var(--clay);
+  .why__chips .icon-tile {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.8rem;
   }
 
-  .life__media {
-    position: relative;
+  .why__chips .icon-tile svg {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
-  .pillars {
+  /* ---------- approach ---------- */
+  .approach {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.25rem, 2.5vw, 2rem);
+    gap: clamp(1rem, 2vw, 1.5rem);
   }
 
-  .pillar__title {
-    font-size: 1.5rem;
-    margin-bottom: 0.85rem;
+  .approach__card {
+    padding: 0.6rem;
   }
 
-  .pillar p {
+  .approach__card :global(.school-photo) {
+    border-radius: calc(var(--radius-lg) - 0.4rem);
+  }
+
+  .approach__body {
+    padding: 1.25rem 0.9rem 0.9rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .approach__body p {
     color: var(--ink-muted);
+  }
+
+  .approach__num {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    line-height: 1;
+    font-weight: 600;
+    color: var(--gold-soft);
+  }
+
+  .approach__card--mint .approach__num { color: var(--mint); }
+  .approach__card--sky .approach__num { color: var(--sky); }
+
+  .approach__body h3 {
+    font-size: 1.75rem;
+  }
+
+  /* ---------- life timeline ---------- */
+  .life__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .life__grid > div:first-child {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+
+  .life__text {
+    color: var(--ink-muted);
+  }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .timeline__item {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    padding: 1.15rem;
+    background: #fff;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 14px 30px -26px rgba(31, 51, 40, 0.45);
+  }
+
+  .timeline__item h3 {
+    font-family: var(--font-sans);
     font-size: 1rem;
+    font-weight: 700;
+    color: var(--pine-deep);
   }
 
-  .pillars__more {
-    text-align: center;
-    margin-top: clamp(2rem, 4vw, 3rem);
+  .timeline__item p {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    margin-top: 0.2rem;
   }
 
-  .cta-panel {
+  .timeline__icon {
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--sun-tint);
+    color: var(--pine-deep);
+  }
+
+  .timeline__icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .timeline__item--daycare {
+    background: var(--pine-deep);
+    border-color: transparent;
+  }
+
+  .timeline__item--daycare h3 {
+    color: #fff;
+  }
+
+  .timeline__item--daycare p {
+    color: #c8d6c9;
+  }
+
+  .timeline__item--daycare .timeline__icon {
+    background: var(--sun);
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .gallery__head .lead {
+    max-width: 22rem;
+  }
+
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(9rem, 15vw, 13rem);
+    grid-auto-flow: dense;
+    gap: 1rem;
+  }
+
+  .gallery__item {
+    margin: 0;
+    min-height: 0;
+  }
+
+  .gallery__item--1,
+  .gallery__item--4 {
+    grid-row: span 2;
+  }
+
+  .gallery__item :global(.school-photo) {
+    height: 100%;
+    aspect-ratio: auto !important;
+  }
+
+  .gallery__item:hover :global(img) {
+    transform: scale(1.05);
+  }
+
+  /* ---------- activities ---------- */
+  .activities__wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .activities__intro {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+
+  .activities {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .activity {
+    padding: 1.35rem;
+    border-radius: var(--radius-lg);
+    background: var(--sun-tint);
+    display: grid;
+    gap: 0.4rem;
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .activity:hover {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+
+  .activity .icon-tile {
+    background: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .activity h3 {
+    font-size: 1.5rem;
+  }
+
+  .activity p {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  .activity--mint { background: var(--mint-tint); }
+  .activity--lilac { background: var(--lilac-tint); }
+  .activity--berry { background: var(--berry-tint); }
+  .activity--sky { background: var(--sky-tint); }
+  .activity--clay { background: var(--clay-tint); }
+
+  /* ---------- steps ---------- */
+  .steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    counter-reset: none;
+  }
+
+  .steps__item {
+    position: relative;
+    display: grid;
+    gap: 0.7rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    overflow: hidden;
+  }
+
+  .steps__num {
+    position: absolute;
+    right: 1.25rem;
+    top: 0.25rem;
+    font-family: var(--font-serif);
+    font-size: 5.5rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--clay-tint);
+  }
+
+  .steps__item h3 {
+    font-size: 1.75rem;
+  }
+
+  .steps__item p {
+    color: var(--ink-muted);
+  }
+
+  /* ---------- faq + locations ---------- */
+  .faqwrap {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .faqwrap > div:first-child {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .locations {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .locations__title {
+    display: flex;
+    gap: 0.85rem;
+    align-items: center;
+  }
+
+  .locations__title strong {
+    display: block;
+    color: var(--pine-deep);
+  }
+
+  .locations__title small {
+    color: var(--ink-muted);
+  }
+
+  .locations__label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .locations__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .locations__list a {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: var(--ivory-soft);
+    color: var(--pine-deep);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .locations__list a:hover {
+    background: var(--pine);
+    color: #fff;
+  }
+
+  /* ---------- cta ---------- */
+  .cta__panel {
     position: relative;
     overflow: hidden;
-    background: var(--pine);
-    border-radius: var(--radius-lg);
-    padding: clamp(3rem, 6vw, 5rem);
     display: grid;
-    gap: 1.25rem;
-    justify-items: center;
-    text-align: center;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, var(--clay), #c4502c);
+    color: #fff;
   }
 
-  .cta-panel h2 {
-    color: var(--surface);
+  .cta__panel h2 {
+    color: #fff;
   }
 
-  .cta-panel__glow {
-    position: absolute;
-    right: -8rem;
-    top: -8rem;
-    width: 22rem;
-    height: 22rem;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(168, 177, 140, 0.35), transparent 68%);
-    pointer-events: none;
+  .cta__copy {
+    position: relative;
+    display: grid;
+    gap: 1rem;
   }
 
-  .cta-panel__text {
-    color: rgba(250, 249, 244, 0.82);
-    max-width: 34rem;
+  .cta__copy p {
+    color: #ffe9de;
+    font-size: 1.1rem;
+    max-width: 32rem;
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .cta__img {
+    position: relative;
+    rotate: 2deg;
+  }
+
+  .cta__img :global(.school-photo) {
+    border: 8px solid rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-xl);
+  }
+
+  .cta__blob {
+    top: auto;
+    bottom: -12rem;
+    right: auto;
+    left: -8rem;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 64rem) {
+    .features__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .programs,
+    .approach {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .activities__wrap,
+    .faqwrap {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 56rem) {
     .hero__grid,
-    .purpose__grid,
+    .daycare__grid,
+    .why__grid,
     .life__grid,
-    .pillars,
-    .programs {
+    .cta__panel {
       grid-template-columns: 1fr;
     }
 
-    .school-facts__grid {
+    .hero__media {
+      max-width: 34rem;
+      margin-inline: auto;
+      width: 100%;
+    }
+
+    .hero__float--daycare {
+      left: 0.5rem;
+    }
+
+    .hero__float--screen {
+      right: 0.5rem;
+    }
+
+    .program--daycare {
+      grid-template-columns: 1fr;
+    }
+
+    .why__badge {
+      right: 1rem;
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .school-fact,
-    .school-fact:first-child,
-    .school-fact:last-child {
-      padding: 1rem 0.75rem;
-      border-right: 0;
-      border-bottom: 1px solid var(--line-soft);
+    .gallery__head {
+      flex-direction: column;
+      align-items: start;
+      gap: 0.75rem;
+    }
+  }
+
+  @media (max-width: 38rem) {
+    .features__grid,
+    .programs,
+    .approach,
+    .timeline,
+    .daycare__list,
+    .why__chips {
+      grid-template-columns: 1fr;
     }
 
-    .school-fact:nth-child(odd) {
-      border-right: 1px solid var(--line-soft);
+    .activities {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .school-fact:nth-last-child(-n + 2) {
-      border-bottom: 0;
-    }
-
-    .hero {
-      padding-block: 1rem 2.25rem;
-    }
-
-    .hero__card {
-      padding: 0.75rem 0;
-      border-left: 0;
-      gap: 0.85rem;
-    }
-
-    .hero__kicker {
-      padding: 0.65rem 1rem;
-      font-size: 0.9rem;
-    }
-
-    .hero__card h1 {
-      font-size: clamp(2.35rem, 9.6vw, 3.3rem);
-      line-height: 0.98;
-      letter-spacing: -0.02em;
-    }
-
-    .hero__lead--full,
-    .hero__secondary,
-    .hero__location {
+    .hero__float--screen {
       display: none;
     }
 
-    .hero__lead--compact {
-      display: block;
+    .daycare__media {
+      padding: 0 2rem 2rem 0;
     }
 
-    .hero__actions {
-      display: none;
-    }
-
-    .hero__media {
-      margin-top: 0.75rem;
-    }
-
-    .life__media {
-      order: 1;
-    }
-
-    .life__grid > div:last-child {
-      order: 0;
-    }
-
-    .hero__badge,
-    .life__badge {
-      right: 0.75rem;
-      bottom: 0.75rem;
+    .daycare__sticker {
+      width: 6rem;
+      height: 6rem;
+      left: 0.5rem;
     }
   }
 </style>

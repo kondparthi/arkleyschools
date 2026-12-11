@@ -1,4 +1,5 @@
 ---
+import { IMAGES } from '../../data/images';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { blogPosts } from '../../data/blog';
@@ -12,6 +13,7 @@ import { blogPosts } from '../../data/blog';
     eyebrow="Parent Resources"
     title="Thoughtful guidance for the early years."
     lead="Clear, practical answers for families choosing a school, preparing for preschool, and supporting confident learning from Playgroup through Grade 2."
+    image={IMAGES.pageBlog}
   />
 
   <section class="section" aria-labelledby="latest-guides">

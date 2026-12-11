@@ -1,4 +1,5 @@
 ---
+import { IMAGES } from '../../data/images';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SchoolPhoto from '../../components/SchoolPhoto.astro';
@@ -145,7 +146,7 @@ const reasons = [
       </div>
       <div class="reveal">
         <SchoolPhoto
-          src="/images/school/child-reading.jpg"
+          {...IMAGES.locBachupally1}
           alt="A child absorbed in a book at Arkley Schools"
         />
       </div>

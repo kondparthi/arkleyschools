@@ -2,44 +2,51 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
+import { IMAGES } from '../data/images';
 ---
 
 <BaseLayout
-  title="Contact Arkley Schools | Preschool in Hyderabad"
-  description="Contact Arkley Schools in Hyderabad to enquire about preschool and primary school admissions. Call us or book a visit to our Madeenaguda campus."
+  title="Contact Arkley Schools | Preschool, Primary & Daycare in Madeenaguda"
+  description="Contact Arkley Schools in Madeenaguda, Hyderabad to enquire about preschool, primary school and daycare admissions. Call us or book a visit."
   keywords="Contact Arkley School in Hyderabad, Arkley Schools Contact Details, Nursery School in Hyderabad, Contact Preschool in Hyderabad, Preschool in Hyderabad"
 >
   <PageHero
     eyebrow="Contact & Book a Visit"
-    title="Contact Arkley Schools and plan your visit."
-    lead="Tell us a little about your child, what you are looking for, and when you would like to visit. We will help you take the next step."
+    title="Let's take the first step together."
+    lead="Looking for the right preschool, primary school or daycare in Madeenaguda? We'd love to hear from you. Tell us a little about your child, what you are looking for and when you would like to visit. Our team will help you explore Arkley and find the right fit for your family."
+    image={IMAGES.pageContact}
   />
 
   <section class="section" aria-labelledby="form-heading">
     <div class="container contact">
       <div class="contact__aside reveal">
-        <h2 id="form-heading" class="title-md">Plan your visit</h2>
+        <h2 id="form-heading" class="title-md">Plan your visit.</h2>
         <p class="contact__note">
-          Share what matters to your family and what you would like to see.
-          A member of the team can help you plan a visit and answer questions
-          about the school day.
+          Come experience the Arkley environment firsthand. Explore our
+          classrooms, meet our educators and discover how we make every day
+          meaningful for children.
         </p>
         <ul class="contact__points">
-          <li>Personal tours by appointment</li>
-          <li>Bring your child if you would like</li>
-          <li>Questions are always welcome</li>
+          <li>Personal campus tours by appointment.</li>
+          <li>Bring your child along and explore together.</li>
+          <li>Learn about our preschool, primary programs and daycare.</li>
+          <li>Get clear answers to your questions about admissions, fees and daily routines.</li>
         </ul>
-        <p class="contact__phone">
-          Prefer to talk? Call us on
-          <a href={`tel:${SCHOOL_PHONE_TEL}`}>{SCHOOL_PHONE_DISPLAY}</a>.
-        </p>
+        <div class="contact__call">
+          <p class="contact__call-label">Prefer to talk?</p>
+          <a href={`tel:${SCHOOL_PHONE_TEL}`} class="contact__call-number">{SCHOOL_PHONE_DISPLAY}</a>
+        </div>
         <p class="contact__location">
-          We are in <a href="/locations/madeenaguda/">Madeenaguda, Hyderabad</a>;
-          you will find the full address and directions on our location page.
+          We are located in <a href="/locations/madeenaguda/">Madeenaguda, Hyderabad</a>.
+          Find our complete address and directions on the campus page.
         </p>
       </div>
 
       <form class="card contact__form" id="enquiry-form" novalidate>
+        <div class="contact__form-head">
+          <h2 class="title-md">Tell us about your family.</h2>
+          <p>Share a few details and our team will get in touch to help you with the next steps.</p>
+        </div>
         <div class="field contact__trap" aria-hidden="true">
           <label for="website">Website</label>
           <!-- autocomplete="one-time-code" prevents browser autofill from
@@ -82,9 +89,22 @@ import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
           </div>
         </div>
 
-        <div class="field">
-          <label for="visit-date">Preferred visit date</label>
-          <input type="date" id="visit-date" name="visitDate" />
+        <div class="field-row">
+          <div class="field">
+            <label for="interest">What are you interested in? <span aria-hidden="true">*</span></label>
+            <select id="interest" name="interest" required>
+              <option value="">Please choose…</option>
+              <option value="Preschool / Early Years">Preschool / Early Years</option>
+              <option value="Primary School">Primary School</option>
+              <option value="Daycare">Daycare</option>
+              <option value="Preschool + Daycare">Preschool + Daycare</option>
+              <option value="General Enquiry">General Enquiry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="visit-date">Preferred visit date</label>
+            <input type="date" id="visit-date" name="visitDate" />
+          </div>
         </div>
 
         <div class="field">
@@ -93,7 +113,7 @@ import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
             id="message"
             name="message"
             rows="5"
-            placeholder="Tell us what you would like to see or ask during your visit."
+            placeholder="Tell us anything else you'd like us to know about your child or your family's requirements."
           ></textarea>
         </div>
 
@@ -133,6 +153,13 @@ import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
 </BaseLayout>
 
 <script>
+  // Pre-select "Daycare" when arriving from a daycare button (/contact/?interest=daycare).
+  const interestSelect = document.getElementById('interest') as HTMLSelectElement | null;
+  const interestParam = new URLSearchParams(window.location.search).get('interest');
+  if (interestSelect && interestParam?.toLowerCase() === 'daycare') {
+    interestSelect.value = 'Daycare';
+  }
+
   const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
   const success = document.getElementById('enquiry-success');
   const errorNote = document.getElementById('form-error');
@@ -375,5 +402,39 @@ import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
     .field-row {
       grid-template-columns: 1fr;
     }
+  }
+
+  .contact__form-head {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact__form-head p {
+    color: var(--ink-muted);
+  }
+
+  .contact__call {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 0.15rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--sun-tint);
+    border: 1.5px solid var(--sun);
+  }
+
+  .contact__call-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .contact__call-number {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--pine-deep);
+    text-decoration: none;
   }
 </style>

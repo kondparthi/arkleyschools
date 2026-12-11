@@ -8,6 +8,17 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { AREA_SERVED, SCHOOL_PHONE_TEL } from '../data/school';
 
+/** Google Search Console + Tag Manager IDs live in src/data/analytics.ts. */
+import { GOOGLE_SITE_VERIFICATION, GTM_CONTAINER_ID } from '../data/analytics';
+
+/**
+ * Preview mode: set PUBLIC_PREVIEW_SITE=true in a Vercel project's
+ * Environment Variables (e.g. a client-review copy). The site then tells
+ * Google not to index it and skips Search Console / Tag Manager, so the
+ * preview never competes with arkleyschools.com or pollutes its analytics.
+ */
+const IS_PREVIEW = import.meta.env.PUBLIC_PREVIEW_SITE === 'true';
+
 interface Props {
   title: string;
   description: string;
@@ -57,7 +68,8 @@ const websiteSchema = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="google-site-verification" content="x6ui4Bf8uyuXpPzVaylO-IgTa1zEWTAZReiAHndEnN0" />
+    {IS_PREVIEW && <meta name="robots" content="noindex, nofollow" />}
+    {!IS_PREVIEW && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
     <meta name="description" content={description} />
     {keywords && <meta name="keywords" content={keywords} />}
     <link rel="canonical" href={canonical} />
@@ -76,25 +88,21 @@ const websiteSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />\
-    <meta name="google-site-verification" content="x6ui4Bf8uyuXpPzVaylO-IgTa1zEWTAZReiAHndEnN0" />
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N3RM6QD2"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
-    <script is:inline>
-  (function(w,d,s,l,i){
-    w[l]=w[l]||[];
-    w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
-    var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-    j.async=true;
-    j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-    f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-N3RM6QD2');
-</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    {!IS_PREVIEW && (
+      <script is:inline define:vars={{ gtmId: GTM_CONTAINER_ID }}>
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != 'dataLayer' ? '&l=' + l : '';
+          j.async = true;
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+          f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', gtmId);
+      </script>
+    )}
     <slot name="head" />
     <script is:inline>
       document.documentElement.classList.add('js');
@@ -150,6 +158,16 @@ const websiteSchema = {
     </style>
   </head>
   <body>
+    {!IS_PREVIEW && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${GTM_CONTAINER_ID}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+        ></iframe>
+      </noscript>
+    )}
     <a href="#main" class="skip-link">Skip to main content</a>
     <Header />
     <main id="main">

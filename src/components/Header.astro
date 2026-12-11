@@ -1,16 +1,32 @@
 ---
 import Logo from './Logo.astro';
+import { SCHOOL_PHONE_DISPLAY, SCHOOL_PHONE_TEL } from '../data/school';
 
 const navItems = [
   { href: '/approach/', label: 'Our Approach' },
   { href: '/admissions/#programs-heading', label: 'Programs' },
+  { href: '/daycare/', label: 'Daycare', highlight: true },
   { href: '/life-at-arkley/', label: 'Life at Arkley' },
+  { href: '/activities/', label: 'Activities' },
   { href: '/admissions/', label: 'Admissions' },
   { href: '/contact/', label: 'Contact' },
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 ---
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <p class="topbar__msg">
+      <span class="topbar__dot" aria-hidden="true"></span>
+      Admissions enquiries welcome: Playgroup to Grade 2 &amp; <a href="/daycare/">Daycare</a>
+    </p>
+    <div class="topbar__links">
+      <a href="/locations/madeenaguda/">Madeenaguda, Hyderabad</a>
+      <a href={`tel:${SCHOOL_PHONE_TEL}`}>{SCHOOL_PHONE_DISPLAY}</a>
+    </div>
+  </div>
+</div>
 
 <header class="header">
   <div class="container header__inner">
@@ -25,7 +41,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
             <li>
               <a
                 href={item.href}
-                class="header__link"
+                class:list={['header__link', { 'header__link--highlight': item.highlight }]}
                 aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
               >
                 {item.label}
@@ -62,6 +78,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
                 aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
               >
                 {item.label}
+                {item.highlight && <span class="badge badge--new mobile-menu__badge">Now open</span>}
               </a>
             </li>
           ))
@@ -83,6 +100,8 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
   function setOpen(open: boolean) {
     if (!toggle || !menu || !header) return;
     toggle.setAttribute('aria-expanded', String(open));
+    // The top bar scrolls away, so start the menu right under the header.
+    if (open) menu.style.top = `${header.getBoundingClientRect().bottom}px`;
     menu.hidden = !open;
     header.classList.toggle('is-open', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
@@ -110,11 +129,94 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 </script>
 
 <style>
+  .topbar {
+    background: var(--pine-deep);
+    color: #dfe9df;
+    font-size: 0.8125rem;
+  }
+
+  .topbar__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.5rem;
+  }
+
+  .topbar__msg {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .topbar__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 0 4px rgba(246, 196, 69, 0.25);
+  }
+
+  .topbar a {
+    color: var(--sun);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .topbar__links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .topbar__links a {
+    color: #dfe9df;
+    font-weight: 500;
+  }
+
+  .topbar__links a:hover {
+    color: var(--sun);
+  }
+
+  @media (max-width: 56rem) {
+    .topbar__links {
+      display: none;
+    }
+
+    .topbar__inner {
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  .header__link--highlight {
+    padding: 0.4rem 0.9rem !important;
+    border-radius: 999px;
+    background: var(--sun-tint);
+    border: 1.5px solid var(--sun) !important;
+    font-weight: 650 !important;
+  }
+
+  .header__link--highlight:hover {
+    background: var(--sun);
+    color: var(--pine-deep) !important;
+  }
+
+  .mobile-menu__link {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mobile-menu__badge {
+    font-family: var(--font-sans);
+  }
+
   .header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--ivory);
+    background: rgba(251, 248, 241, 0.92);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid transparent;
     transition: border-color 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
   }

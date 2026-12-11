@@ -1,9 +1,10 @@
 ---
 /**
- * School photography frame. Images are committed in /public/images/school/
- * and served same-origin. A fixed aspect ratio with object-fit: cover keeps
- * layouts stable regardless of the source photo's dimensions, and avoids
- * layout shift while loading.
+ * School photography frame. A fixed aspect ratio with object-fit: cover keeps
+ * layouts stable regardless of the source photo's dimensions.
+ *
+ * `fallback`: optional local image used if `src` (e.g. a temporary online
+ * photo from src/data/images.ts) fails to load.
  */
 interface Props {
   src: string;
@@ -12,10 +13,12 @@ interface Props {
   ratio?: string;
   /** Set for above-the-fold images to prioritise loading. */
   eager?: boolean;
+  fallback?: string;
   class?: string;
 }
 
-const { src, alt, ratio = '4 / 3', eager = false, class: className } = Astro.props;
+const { src, alt, ratio = '4 / 3', eager = false, fallback, class: className } = Astro.props;
+const onError = fallback ? `this.onerror=null;this.src='${fallback}'` : undefined;
 ---
 
 <div class:list={['school-photo', className]} style={`aspect-ratio: ${ratio};`}>
@@ -25,6 +28,7 @@ const { src, alt, ratio = '4 / 3', eager = false, class: className } = Astro.pro
     loading={eager ? 'eager' : 'lazy'}
     fetchpriority={eager ? 'high' : 'auto'}
     decoding="async"
+    onerror={onError}
   />
 </div>
 
@@ -39,5 +43,6 @@ const { src, alt, ratio = '4 / 3', eager = false, class: className } = Astro.pro
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 700ms var(--ease-out);
   }
 </style>

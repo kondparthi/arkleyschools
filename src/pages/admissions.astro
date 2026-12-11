@@ -2,30 +2,32 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
-import { PROGRAMS } from '../data/programs';
+import { PROGRAMS, DAYCARE_PROGRAM } from '../data/programs';
+import { IMAGES } from '../data/images';
 
 const steps = [
   {
     title: 'Book a visit',
-    body: 'Walk through the classrooms and garden, meet our educators, and see how the day feels. Bring your child and take the time to ask every question.',
+    body: 'Explore our classrooms and outdoor spaces, meet our educators and experience the Arkley environment. Bring your child along and take your time to ask questions.',
   },
   {
     title: 'Meet and talk',
-    body: 'Tell us about your child, their routines, and what matters to your family. We will explain the program, daily care, and next steps clearly.',
+    body: "Tell us about your child, their interests, routines and your family's needs. We will walk you through the programs, daycare arrangements, fees and admission process.",
   },
   {
     title: 'Enrol and settle in',
-    body: 'Once you choose a place, we plan a gentle start around your child. Familiar faces, clear communication, and a settling-in rhythm help the first days feel secure.',
+    body: 'Once you decide to join us, we plan a gentle transition for your child. Familiar faces, thoughtful guidance and clear communication help make the first days comfortable and reassuring.',
   },
 ];
 
 const programs = PROGRAMS;
 
 const expectations = [
-  'A personal tour with time for your questions',
-  'Clear answers about our approach, fees, and daily care',
-  'A gradual settling-in plan shaped around your child',
-  'Regular updates and easy appointments once you join',
+  'A personal campus tour and time with our educators.',
+  'Clear information about programs, fees and daycare arrangements.',
+  'An understanding of our learning approach and daily routines.',
+  'A thoughtful settling-in process for your child.',
+  'Open communication and convenient appointments.',
 ];
 
 /**
@@ -41,27 +43,35 @@ const ageSummary = programs
 const faqs = [
   {
     q: 'What age can my child start at Arkley?',
-    a: `Our stages run by approximate age rather than a hard cut-off: ${ageSummary}. Grade 1 and Grade 2 follow in the primary years. Children develop at different rates, so if your child sits near a boundary we will talk it through with you rather than going by the date alone.`,
+    a: `Our programs are organised around approximate age groups: ${ageSummary}. Grade 1 and Grade 2 follow in the primary years. Children develop at different rates, so if your child is close to an age boundary, our team will help you understand the most appropriate starting point.`,
   },
   {
     q: 'Which grades does Arkley currently offer?',
-    a: 'Playgroup, Nursery, LKG / PP1, UKG / PP2, Grade 1, and Grade 2. Grade 2 is the highest grade we offer today, and the school is designed to extend further into the primary years as our children grow.',
+    a: 'We currently offer Playgroup, Nursery, LKG / PP1, UKG / PP2, Grade 1 and Grade 2. Grade 2 is our highest grade at present, with plans to grow further into the primary years.',
   },
   {
-    q: 'What are the fees?',
-    a: 'We share the current fee structure directly with families when you visit or send an enquiry, so we can explain exactly what it covers for your child’s stage. It is one of the things we make sure you leave a visit knowing.',
+    q: 'Does Arkley offer daycare?',
+    a: 'Yes. Arkley offers daycare for families seeking a nurturing environment for their children beyond regular school hours. Our approach focuses on thoughtful care, purposeful play, familiar surroundings and a reassuring daily rhythm. Contact our team to understand current age eligibility, availability, timings and daycare arrangements.',
+  },
+  {
+    q: 'Can my child attend daycare without enrolling in the preschool?',
+    a: 'Please speak with our admissions team about daycare-only enrolment, age eligibility and current availability. We will help you understand the available arrangements.',
+  },
+  {
+    q: 'What are the school and daycare fees?',
+    a: "We share the current fee structure directly with families so that you understand the costs and what is included for your child's program. Please contact us or arrange a visit for details about school and daycare fees.",
   },
   {
     q: 'How do I apply for admission?',
-    a: 'There are three steps: book a visit and walk through the classrooms, meet and talk with us about your child, then enrol and settle in with a gentle start planned around them. There is no application to fill in before you have seen the school.',
+    a: "Getting started is simple: book a visit and explore our campus, meet our team and discuss your child's needs, then complete the enrolment process and plan a comfortable settling-in period. Our team will guide you through each step.",
   },
   {
-    q: 'Do we have to visit before enrolling?',
-    a: 'We strongly encourage it. A school is difficult to judge from a website, and a normal morning tells you more than any brochure. Visits are by appointment so we can give your family our full attention.',
+    q: 'Do we need to visit before enrolling?',
+    a: 'We strongly encourage a personal visit. Seeing the classrooms, meeting the educators and experiencing the environment can help you make a confident decision. Visits are by appointment so we can give every family our full attention.',
   },
   {
-    q: 'Where is the school?',
-    a: 'Arkley Schools is on Manjeera Pipeline Road in Madeenaguda, Hyderabad, beside Vijetha Super Market. Families travel to us from Hafeezpet, Miyapur, Bachupally, Chandanagar, Nizampet, and Serilingampally.',
+    q: 'Where is Arkley Schools located?',
+    a: 'Arkley Schools is located on Manjeera Pipeline Road in Madeenaguda, Hyderabad, beside Vijetha Super Market. Families visit us from Hafeezpet, Miyapur, Bachupally, Chandanagar, Nizampet and Serilingampally.',
   },
 ];
 
@@ -85,8 +95,10 @@ const faqSchema = {
 
   <PageHero
     eyebrow="Admissions"
-    title="Preschool admissions in Madeenaguda for Playgroup through Grade 2."
-    lead="Admissions at Arkley Schools in Madeenaguda run from Playgroup, at around 1.5 years, through Nursery, LKG, UKG and Grade 2. Visit the school, talk with our team, and decide together whether Arkley is the right fit for your child."
+    title="Preschool, Primary School & Daycare Admissions in Madeenaguda."
+    lead="At Arkley Schools, we welcome children from Playgroup and Nursery through LKG, UKG, Grade 1 and Grade 2, alongside thoughtfully designed daycare for families seeking care beyond school hours. Visit our Madeenaguda campus, meet our educators, explore our approach and discover the right experience for your child."
+    image={IMAGES.pageAdmissions}
+    actions={[{ label: 'Book a Visit', href: '/contact/' }, { label: 'Send an Enquiry', href: '/contact/', style: 'outline' }]}
   />
 
   <section class="section" aria-labelledby="steps-heading">
@@ -119,26 +131,28 @@ const faqSchema = {
         <p class="eyebrow">Programs & Age Groups</p>
         <h2 id="programs-heading" class="title-lg">A place for every stage.</h2>
         <p class="lead">
-          Arkley currently welcomes children from playgroup through Grade 2 at
-          our <a href="/locations/madeenaguda/">Madeenaguda, Hyderabad</a> school.
-          We will help you understand the right starting point for your child,
-          the daily rhythm, and what to expect during the first weeks. School
-          <a href="/activities/">activities</a>, from yoga and dance to abacus
-          and chess, are part of the experience across the grades. If you are
-          deciding between stages, compare <a href="/blog/playgroup-vs-nursery/"
-            >Playgroup and Nursery</a
-          >. Families also exploring early-years care can <a href="/daycare-in-madeenaguda/">ask about daycare near Madeenaguda</a> before choosing the right starting point, or read our guide to <a href="/blog/lkg-vs-ukg-pp1-vs-pp2/"
-            >LKG vs UKG (PP1 vs PP2)</a
-          >. Before your visit, use the <a href="/blog/preschool-fees-hyderabad-parent-checklist/">preschool
-          fees checklist</a> and <a href="/blog/preschool-admission-documents-hyderabad-checklist/">admission
-          documents checklist</a> to prepare questions and confirm current
-          details directly with the school.
+          Arkley welcomes children from Playgroup through Grade 2 at our
+          <a href="/locations/madeenaguda/">Madeenaguda, Hyderabad campus</a>. We
+          also offer daycare for families looking for a nurturing environment
+          beyond regular school hours. Our team will help you understand the right
+          starting point, daily routines and what to expect as your child settles in.
+        </p>
+        <p class="programs__links">
+          From early learning to primary education, our
+          <a href="/activities/">school activities</a>, including yoga, dance,
+          abacus and chess, offer children more opportunities to discover their
+          interests. Explore our guides to
+          <a href="/blog/playgroup-vs-nursery/">Playgroup vs Nursery</a> and
+          <a href="/blog/lkg-vs-ukg-pp1-vs-pp2/">LKG vs UKG (PP1 vs PP2)</a>.
+          Families considering extended care can also
+          <a href="/daycare-in-madeenaguda/">explore daycare in Madeenaguda</a>.
         </p>
       </div>
       <div class="programs">
         {
           programs.map((program) => (
             <article class="program reveal">
+              <SchoolPhoto {...program.admissionsImage} ratio="16 / 10" />
               <div class="program__head">
                 <h3 class="program__name">{program.name}</h3>
                 <p class="program__ages">{program.ages}</p>
@@ -147,31 +161,45 @@ const faqSchema = {
             </article>
           ))
         }
+        <article class="program program--daycare reveal">
+          <SchoolPhoto {...DAYCARE_PROGRAM.admissionsImage} ratio="16 / 10" />
+          <div class="program__head">
+            <h3 class="program__name">{DAYCARE_PROGRAM.name}</h3>
+            <p class="program__ages">{DAYCARE_PROGRAM.ages}</p>
+          </div>
+          <p class="program__body">
+            A warm and reassuring extension of the Arkley experience. Children have
+            time for purposeful play, relaxation, exploration and rest in a familiar,
+            thoughtfully supervised environment.
+          </p>
+          <a href="/daycare-in-madeenaguda/" class="btn btn--sun program__cta">Explore Daycare in Madeenaguda</a>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section section--soft" aria-labelledby="decision-heading">
+  <section class="section" aria-labelledby="decision-heading">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Make the Shortlist Useful</p>
-        <h2 id="decision-heading" class="title-lg">The answers parents usually need before they visit.</h2>
+        <h2 id="decision-heading" class="title-lg">Everything you need to make an informed choice.</h2>
         <p class="lead">
-          Compare the stage, the daily care question, and the practical steps in one place—then bring the questions that still matter to your visit.
+          Choosing the right school or daycare involves more than finding an
+          available place. Here are a few things to explore before your visit.
         </p>
       </div>
       <div class="feature-grid">
         <article class="card feature reveal">
-          <h3>Choose the stage</h3>
-          <p>Start with <a href="#programs-heading">Playgroup, Nursery, LKG / PP1, UKG / PP2, Grade 1, and Grade 2</a>, then use our <a href="/blog/playgroup-vs-nursery/">stage guide</a> if you are deciding between early-years options.</p>
+          <h3>Choose the right stage</h3>
+          <p>Explore <a href="#programs-heading">Playgroup, Nursery, LKG / PP1, UKG / PP2, Grade 1 and Grade 2</a>. If you are deciding between early-years stages, our <a href="/blog/playgroup-vs-nursery/">Playgroup vs Nursery guide</a> can help.</p>
         </article>
         <article class="card feature reveal">
-          <h3>Ask about care</h3>
-          <p>If your family needs early-years care alongside school, read the <a href="/daycare-in-madeenaguda/">daycare information</a> and ask Arkley to confirm current availability, age, timings, and arrangements.</p>
+          <h3>Explore daycare</h3>
+          <p>If your family needs care beyond school hours, visit our <a href="/daycare/">daycare information page</a>. Speak with our team about age eligibility, availability, timings and daily arrangements.</p>
         </article>
         <article class="card feature reveal">
-          <h3>Plan the visit</h3>
-          <p>Use the <a href="/blog/when-to-start-preschool-admissions-hyderabad/">Hyderabad admissions timeline</a> and <a href="/blog/preschool-admission-documents-hyderabad-checklist/">documents checklist</a>, then <a href="/contact/">book a visit</a> to confirm the details for your child.</p>
+          <h3>Prepare for admission</h3>
+          <p>Make your visit more productive with our <a href="/blog/preschool-fees-hyderabad-parent-checklist/">preschool fees checklist</a>, <a href="/blog/preschool-admission-documents-hyderabad-checklist/">admission documents checklist</a> and <a href="/blog/when-to-start-preschool-admissions-hyderabad/">Hyderabad admissions timeline</a>.</p>
         </article>
       </div>
     </div>
@@ -181,15 +209,20 @@ const faqSchema = {
     <div class="container expect">
       <div class="reveal">
         <p class="eyebrow">What Parents Can Expect</p>
-        <h2 id="expect-heading" class="title-lg">What parents should leave knowing.</h2>
+        <h2 id="expect-heading" class="title-lg">Clarity, care and a personal beginning.</h2>
+        <p class="expect__intro">
+          Every family's needs are different. We want you to leave your visit with
+          a clear understanding of what life at Arkley looks like.
+        </p>
         <ul class="expect__list">
           {expectations.map((item) => <li>{item}</li>)}
         </ul>
       </div>
       <div class="reveal">
         <SchoolPhoto
-          src="/images/school/home-painting.jpg"
+          {...IMAGES.admissions1}
           alt="Children painting with a teacher in an Arkley classroom"
+          ratio="4 / 3"
         />
       </div>
     </div>
@@ -199,7 +232,7 @@ const faqSchema = {
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Admission Questions</p>
-        <h2 id="faq-heading" class="title-lg">Ages, fees, and how to start.</h2>
+        <h2 id="faq-heading" class="title-lg">Ages, fees, daycare and how to get started.</h2>
       </div>
       <div class="faq reveal">
         {
@@ -228,8 +261,9 @@ const faqSchema = {
       <div>
         <h2 id="admissions-cta" class="title-md">Ready to take the next step?</h2>
         <p class="cta-strip__note">
-          Book a visit or send us an enquiry; we usually respond within one
-          working day.
+          Whether you are exploring preschool, primary education or daycare, we
+          would love to meet your family. Book a personal visit or send us an
+          enquiry.
         </p>
       </div>
       <div class="cta-strip__actions">
@@ -285,13 +319,102 @@ const faqSchema = {
 
   .programs {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.75rem, 3.5vw, 3rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .programs__links {
+    color: var(--ink-muted);
   }
 
   .program {
-    border-top: 1px solid var(--line);
-    padding-top: 1.15rem;
+    background: #fff;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    padding: 0.6rem 0.6rem 1.25rem;
+    box-shadow: var(--shadow-card);
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .program:hover {
+    transform: translateY(-5px);
+  }
+
+  .program :global(.school-photo) {
+    border-radius: calc(var(--radius-lg) - 0.4rem);
+    margin-bottom: 1rem;
+  }
+
+  .program__head,
+  .program__body {
+    padding-inline: 0.65rem;
+  }
+
+  .program--daycare {
+    grid-column: span 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 1.5rem;
+    align-items: start;
+    background: linear-gradient(135deg, var(--pine-deep), var(--pine));
+    border: none;
+    color: #fff;
+  }
+
+  .program--daycare :global(.school-photo) {
+    grid-row: 1 / span 3;
+    margin-bottom: 0;
+  }
+
+  .program--daycare .program__head {
+    padding-top: 1.5rem;
+  }
+
+  .program--daycare .program__name {
+    color: #fff;
+    font-size: 2.4rem;
+  }
+
+  .program--daycare .program__ages {
+    color: var(--sun);
+  }
+
+  .program--daycare .program__body {
+    color: #d3e0d5;
+    font-size: 1.05rem;
+  }
+
+  .program__cta {
+    justify-self: start;
+    margin: 1.25rem 0.65rem 0;
+  }
+
+  @media (max-width: 64rem) {
+    .programs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .program--daycare {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .programs,
+    .program--daycare {
+      grid-template-columns: 1fr;
+    }
+
+    .program--daycare :global(.school-photo) {
+      grid-row: auto;
+      margin-bottom: 1rem;
+    }
+  }
+
+  .expect__intro {
+    color: var(--ink-muted);
+    margin-bottom: 1.25rem;
   }
 
   .program__head {
@@ -352,40 +475,22 @@ const faqSchema = {
   }
 
   .expect__list li::before {
-    content: '';
+    content: '✓';
     flex-shrink: 0;
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 50%;
-    background: var(--gold-soft);
-    transform: translateY(-0.1rem);
-  }
-
-  .faq {
     display: grid;
-    gap: 0.75rem;
-    max-width: 48rem;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: var(--mint-tint);
+    color: #1f6b4a;
+    font-size: 0.8rem;
+    font-weight: 700;
   }
 
-  .faq__item {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-    padding: 1rem 1.25rem;
-  }
 
-  .faq__q {
-    font-family: var(--font-serif);
-    font-size: 1.125rem;
-    font-weight: 550;
-    color: var(--pine);
-    cursor: pointer;
-  }
 
-  .faq__a {
-    color: var(--ink-muted);
-    margin-top: 0.75rem;
-  }
+
 
   .faq__more {
     color: var(--ink-muted);

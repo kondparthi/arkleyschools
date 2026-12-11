@@ -1,4 +1,5 @@
 ---
+import { IMAGES } from '../data/images';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
@@ -21,6 +22,7 @@ const neighbourhoods = [
     eyebrow="Arkley Schools in Hyderabad"
     title="A thoughtful preschool and primary school in Hyderabad."
     lead="Arkley Schools is building a trusted Hyderabad school community from its current Madeenaguda campus, with learning from Playgroup through Grade 2. We welcome families from across west Hyderabad and will announce future campuses when they are open."
+    image={IMAGES.pagePreschoolHyderabad}
   />
 
   <section class="section" aria-labelledby="current-campus-heading">
@@ -47,7 +49,7 @@ const neighbourhoods = [
       </div>
       <div class="reveal">
         <SchoolPhoto
-          src="/images/school/home-child-learning.jpg"
+          {...IMAGES.preschoolInHyderabad1}
           alt="A child working with hands-on learning materials at Arkley Schools"
         />
       </div>

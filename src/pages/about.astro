@@ -1,4 +1,5 @@
 ---
+import { IMAGES } from '../data/images';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
@@ -30,6 +31,7 @@ const horizons = [
     eyebrow="About Arkley"
     title="A new name for a place families already trust."
     lead="Arkley Schools is the next chapter of The Paatashala: the same nurturing community, carried forward with a renewed identity and a bigger ambition for what a school can be."
+    image={IMAGES.pageAbout}
   />
 
   <section class="section" aria-labelledby="story-heading">
@@ -58,7 +60,7 @@ const horizons = [
       </div>
       <div class="reveal story__media">
         <SchoolPhoto
-          src="/images/school/home-story-time.jpg"
+          {...IMAGES.about1}
           alt="Children listening to a story with their teacher at Arkley"
         />
       </div>
@@ -89,7 +91,7 @@ const horizons = [
     <div class="container values">
       <div class="reveal values__media">
         <SchoolPhoto
-          src="/images/school/home-music.jpg"
+          {...IMAGES.about2}
           alt="Children enjoying music and movement with a teacher at Arkley"
         />
       </div>

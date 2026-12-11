@@ -2,50 +2,51 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SchoolPhoto from '../components/SchoolPhoto.astro';
+import { IMAGES } from '../data/images';
 
 const principles = [
   {
     title: 'Montessori-inspired learning',
-    body: 'Our classrooms draw on Montessori principles: beautiful, ordered environments, real materials, and freedom within clear limits. Children choose meaningful work, repeat it, and build confidence through practice.',
+    body: 'Our classrooms draw on Montessori principles: thoughtfully arranged spaces, purposeful materials and freedom within clear boundaries. Children choose meaningful activities, explore at their own pace and build confidence through repetition and discovery.',
   },
   {
     title: 'Learning through play',
-    body: 'Play is not separate from learning; it is how learning happens at this age. Blocks invite early mathematics, pretend play builds language and empathy, and sand and water invite first science.',
+    body: 'Play is at the heart of early learning. Building blocks introduce mathematical thinking, imaginative play develops language and empathy, while sand, water and nature inspire curiosity and exploration.',
   },
   {
     title: 'Real materials, real conversation',
-    body: 'Our classrooms are intentionally screen-free. Young children grow through conversation, movement, and real materials in their hands, so that is what fills their day.',
+    body: 'Our classrooms are intentionally screen-free. Children learn through meaningful conversations, movement, hands-on experiences and real materials. Every day offers opportunities to explore, question and discover.',
   },
   {
     title: 'Creativity & independence',
-    body: 'Children pour their own water, care for their work, and make meaningful choices throughout the day. Art, music, and movement give them ways to express ideas and grow confident in their own abilities.',
+    body: 'From pouring their own water to caring for their belongings, children take an active role in everyday life. Art, music, movement and purposeful activities encourage self-expression, initiative and confidence.',
   },
   {
     title: 'Social & emotional development',
-    body: 'Kindness, patience, and resilience are skills to practise. Educators help children name feelings, repair relationships after conflict, and find words for what is happening inside them.',
+    body: 'Growing up also means learning to understand feelings, build friendships and navigate challenges. Our educators gently guide children in developing kindness, patience, empathy and resilience.',
   },
   {
     title: 'Safe, intentional spaces',
-    body: 'Every room and garden is arranged for supervised, unhurried exploration: child-scaled furniture, purposeful materials, and clear sightlines for educators. Safety is quiet, consistent, and built into the day.',
+    body: 'Every classroom and outdoor space is thoughtfully prepared for exploration. Child-sized furniture, accessible materials and carefully supervised environments allow children to move, discover and grow with confidence.',
   },
 ];
 
 const faqs = [
   {
     q: 'Is Arkley a Montessori school?',
-    a: 'We describe ourselves as Montessori-inspired rather than as a certified Montessori school, and the distinction matters to us. Our classrooms draw on Montessori principles — ordered environments, real materials, freedom within clear limits, long uninterrupted stretches of work — alongside other things we believe in for this age group.',
+    a: 'Arkley is Montessori-inspired rather than a formally certified Montessori school. Our approach draws on Montessori principles such as prepared environments, hands-on materials, freedom within clear limits and uninterrupted opportunities for focused work, alongside our own understanding of how young children learn best.',
   },
   {
-    q: 'What does screen-free actually mean day to day?',
-    a: 'There are no screens used for teaching in our classrooms. Children learn through conversation, movement, and materials they can hold. No tablets in laps, no smartboard lessons, no videos to fill a gap in the timetable.',
+    q: 'What does screen-free actually mean?',
+    a: 'Our classrooms do not use screens for teaching or learning. There are no tablets, smartboard lessons or videos as part of the classroom routine. Instead, children engage with real materials, meaningful conversations, movement, stories and hands-on experiences.',
   },
   {
-    q: 'Why no screens at this age?',
-    a: 'Because what young children need most is the thing a screen cannot give them: real objects to manipulate, real faces to read, and unhurried back-and-forth conversation with an adult who knows them. There is time enough for screens later. The early years are short.',
+    q: 'Why are classrooms screen-free?',
+    a: 'The early years are a time for building essential connections with the world. Children benefit from handling real objects, reading facial expressions, moving freely and engaging in conversations with adults and other children. We believe these experiences deserve priority during childhood.',
   },
   {
-    q: 'Where is the school, and which ages do you take?',
-    a: 'Arkley is on Manjeera Pipeline Road in Madeenaguda, Hyderabad, beside Vijetha Super Market. We currently run Playgroup through Grade 2.',
+    q: 'Where is Arkley located, and which age groups do you welcome?',
+    a: 'Arkley is located on Manjeera Pipeline Road, Madeenaguda, Hyderabad, beside Vijetha Super Market. We welcome children from Playgroup and Nursery through LKG, UKG, Grade 1 and Grade 2. We also offer daycare for families looking for nurturing care beyond school hours.',
   },
 ];
 
@@ -70,7 +71,9 @@ const faqSchema = {
   <PageHero
     eyebrow="Our Approach"
     title="Montessori-inspired. Entirely screen-free."
-    lead="Arkley is a Montessori-inspired preschool in Madeenaguda, Hyderabad, and our classrooms have no screens in them. Young children get time to concentrate, room to make choices, and caring educators close by. Six commitments shape the way learning feels here."
+    lead="Arkley is a Montessori-inspired preschool and primary school in Madeenaguda, Hyderabad, with thoughtfully designed daycare. Our classrooms are entirely screen-free, giving children the freedom to explore, concentrate, make choices and learn at their own pace. Through meaningful experiences, real materials and caring guidance, six core principles shape the way children learn and grow at Arkley."
+    image={IMAGES.pageApproach}
+    actions={[{ label: 'Book a Visit', href: '/contact/' }, { label: 'Explore Daycare', href: '/daycare/', style: 'outline' }]}
   />
 
   <section class="section" aria-label="Our six commitments">
@@ -99,22 +102,20 @@ const faqSchema = {
         <p class="eyebrow">The Prepared Environment</p>
         <h2 id="environment-heading" class="title-lg">The room is the third teacher.</h2>
         <p class="environment__body">
-          Walk into an Arkley classroom and you will notice the calm: child-height
-          shelves, purposeful materials, natural light, and space to concentrate.
-          The room is arranged so children can see what is available and take an
-          active role in their own learning.
+          Step into an Arkley classroom and discover an environment designed with
+          purpose. Child-height shelves, thoughtfully selected materials, natural
+          light and uncluttered spaces create room for concentration, exploration
+          and independent learning.
         </p>
         <p class="environment__body">
-          A thoughtful environment supports thoughtful learning. When children
-          are trusted with real materials and meaningful responsibility, they begin
-          to see themselves as capable.
+          A well-prepared environment encourages children to take initiative, make
+          choices and care for their surroundings. When children are trusted with
+          meaningful responsibilities, they begin to recognise just how capable
+          they are.
         </p>
       </div>
       <div class="reveal">
-        <SchoolPhoto
-          src="/images/school/home-child-learning.jpg"
-          alt="A child exploring learning materials with a teacher at Arkley"
-        />
+        <SchoolPhoto {...IMAGES.approachEnvironment} />
       </div>
     </div>
   </section>
@@ -123,7 +124,7 @@ const faqSchema = {
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Common Questions</p>
-        <h2 id="faq-heading" class="title-lg">Montessori, screens, and what we mean by both.</h2>
+        <h2 id="faq-heading" class="title-lg">Montessori, screen-free learning and what it means at Arkley.</h2>
       </div>
       <div class="faq reveal">
         {
@@ -154,7 +155,7 @@ const faqSchema = {
   .principles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2rem, 4vw, 3.25rem) clamp(2rem, 5vw, 5rem);
+    gap: clamp(1rem, 2vw, 1.5rem);
     max-width: 68rem;
     margin-inline: auto;
   }
@@ -162,19 +163,39 @@ const faqSchema = {
   .principle {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 0.75rem 1rem;
+    gap: 0.75rem 1.1rem;
     align-items: start;
+    padding: clamp(1.35rem, 2.5vw, 1.9rem);
+    background: #fff;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .principle:hover {
+    transform: translateY(-4px);
   }
 
   .principle__number {
-    padding-top: 0.3rem;
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    font-weight: 650;
-    letter-spacing: 0.12em;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    background: var(--sun-tint);
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
     color: var(--clay);
-    line-height: 1.2;
+    line-height: 1;
   }
+
+  .principle:nth-child(2) .principle__number { background: var(--mint-tint); }
+  .principle:nth-child(3) .principle__number { background: var(--sky-tint); }
+  .principle:nth-child(4) .principle__number { background: var(--berry-tint); }
+  .principle:nth-child(5) .principle__number { background: var(--lilac-tint); }
+  .principle:nth-child(6) .principle__number { background: var(--clay-tint); }
 
   .principle__title {
     font-size: clamp(1.4rem, 2.2vw, 1.8rem);
@@ -210,31 +231,9 @@ const faqSchema = {
     margin-top: 1rem;
   }
 
-  .faq {
-    display: grid;
-    gap: 0.75rem;
-    max-width: 48rem;
-  }
 
-  .faq__item {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-    padding: 1rem 1.25rem;
-  }
 
-  .faq__q {
-    font-family: var(--font-serif);
-    font-size: 1.125rem;
-    font-weight: 550;
-    color: var(--pine);
-    cursor: pointer;
-  }
 
-  .faq__a {
-    color: var(--ink-muted);
-    margin-top: 0.75rem;
-  }
 
   .faq__more {
     color: var(--ink-muted);
